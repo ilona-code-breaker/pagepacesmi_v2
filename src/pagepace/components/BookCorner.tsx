@@ -359,7 +359,7 @@ export const BookCorner: React.FC<Props> = ({ owned, onChange, completed, queue 
         </div>
         {owned.length === 0 ? <p className="text-sm text-muted-foreground">No books yet. Add some above.</p> : (() => {
           const f = listFilter.toLowerCase();
-          const shown = sorted.filter((b) => readFilter === 'all' || (readFilter === 'read') === readSet.has(b.id)).filter((b) => !f || b.title.toLowerCase().includes(f) || b.alternativeTitle?.toLowerCase().includes(f) || b.author.toLowerCase().includes(f));
+          const shown = owned.filter((b) => readFilter === 'all' || (readFilter === 'read') === readSet.has(b.id)).filter((b) => !f || b.title.toLowerCase().includes(f) || b.alternativeTitle?.toLowerCase().includes(f) || b.author.toLowerCase().includes(f));
           const allOn = shown.length > 0 && shown.every((b) => selected.has(b.id));
           return (<>
             <div className="flex flex-wrap items-center gap-3">
