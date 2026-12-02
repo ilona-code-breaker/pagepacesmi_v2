@@ -101,6 +101,7 @@ export const BookCorner: React.FC<Props> = ({ owned, onChange, completed, queue 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [owned, completed]);
   const [confirmDel, setConfirmDel] = useState(false);
+  const [confirmAddFinished, setConfirmAddFinished] = useState(false);
 
   const { reads, dropped } = useReadingLists();
   /** Active reading intentions take priority, including when re-reading a finished book. */
@@ -241,10 +242,28 @@ export const BookCorner: React.FC<Props> = ({ owned, onChange, completed, queue 
               {confirmSync ? 'Tap again to sync with Archive' : 'Sync with Archive'}
             </button>
           )}
-          {completed.length > 0 && (
-            <button type="button" className="underline" onClick={() => add(completed.map((c) => ({ title: c.title, author: c.author, totalPages: c.totalPages, genre: c.genre, coverUrl: c.coverUrl, isbn: c.isbn, format: c.format })))}>
+          {completed.length > 0 && !confirmAddFinished && (
+            <button type="button" className="underline" onClick={() => setConfirmAddFinished(true)}>
               Add all my finished books
             </button>
+          )}
+          {completed.length > 0 && confirmAddFinished && (
+            <span className="inline-flex flex-wrap items-center gap-2 text-foreground">
+              <span>Copy all {completed.length} finished book{completed.length === 1 ? '' : 's'} from Archive to My Library?</span>
+              <button
+                type="button"
+                className="underline font-semibold text-primary"
+                onClick={() => {
+                  add(completed.map((c) => ({ title: c.title, author: c.author, totalPages: c.totalPages, genre: c.genre, coverUrl: c.coverUrl, isbn: c.isbn, format: c.format })));
+                  setConfirmAddFinished(false);
+                }}
+              >
+                Yes, add all
+              </button>
+              <button type="button" className="underline text-muted-foreground" onClick={() => setConfirmAddFinished(false)}>
+                Cancel
+              </button>
+            </span>
           )}
         </div>
         {note && <p className="text-sm text-primary" role="status">{note}</p>}
