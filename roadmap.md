@@ -41,3 +41,9 @@
 - [x] Remove live telemetry from monthly goal setup.
 - [x] Remove archetype quick presets from monthly goal setup.
 - [x] Open the monthly goal editor directly from Edit Goal and verify save/reopen.
+
+# Recommendation and progress fixes
+- [x] Prefill pages using reliable book metadata when starting a recommendation.
+- [x] Exclude Want to read books from new recommendations on client and server.
+- [x] Allow progress inputs to clear before entering a new value.
+- [x] Run focused tests and verify the three flows in the preview.

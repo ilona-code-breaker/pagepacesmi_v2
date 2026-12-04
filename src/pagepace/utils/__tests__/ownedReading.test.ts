@@ -6,7 +6,8 @@ const owned = { id: 'owned-1', title: 'Dune', author: 'Frank Herbert', totalPage
 it('puts an owned book on Want to read only once', () => {
   const first = moveOwnedToReadingList(owned, 'want', [], [], '2026-11-15', 'q1');
   const again = moveOwnedToReadingList(owned, 'want', [], first.queue, '2026-11-15', 'q2');
-  expect(again.queue).toEqual([{ id: 'q1', title: 'Dune', author: 'Frank Herbert', genre: undefined, ownedBookId: 'owned-1' }]);
+  expect(again.queue).toHaveLength(1);
+  expect(again.queue[0]).toMatchObject({ id: 'q1', title: 'Dune', author: 'Frank Herbert', ownedBookId: 'owned-1', totalPages: 400, format: 'E-Reader', isbn: owned.isbn });
   expect(again.reads).toEqual([]);
 });
 it('starts an owned book with its details and removes it from Want to read', () => {

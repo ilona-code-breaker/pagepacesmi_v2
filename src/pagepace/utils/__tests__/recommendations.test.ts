@@ -33,4 +33,12 @@ describe('recommendation history', () => {
     ];
     expect(selectRecommendations(candidates, [{ title: 'Hobbit' }, { title: 'Dune' }])).toEqual([]);
   });
+  it('excludes books already saved in Want to read', () => {
+    const candidates: Recommendation[] = [
+      { title: 'The Hobbit: Illustrated', author: 'Tolkien', reason: '', basedOn: 'year' },
+      { title: 'The Name of the Wind', author: 'Patrick Rothfuss', reason: '', basedOn: 'year' },
+    ];
+    const selected = selectRecommendations(candidates, [{ title: 'Hobbit' }]);
+    expect(selected.map((book) => book.title)).toEqual(['The Name of the Wind']);
+  });
 });

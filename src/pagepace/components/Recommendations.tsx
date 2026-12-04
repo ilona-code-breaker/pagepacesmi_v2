@@ -11,12 +11,13 @@ import { BarcodeScannerModal } from './BarcodeScannerModal';
 
 const SECTION = { year: 'Based on your past 12 months', recent: 'Based on your past 3 months' };
 
-function buildPayload(books: BookEntry[]) {
+function buildPayload(books: BookEntry[], queue: QueuedBook[]) {
   let current: any[] = [];
   try { current = JSON.parse(localStorage.getItem('pagepace_current_reads') || '[]'); } catch {}
   const sorted = [...books].sort((a, b) => (b.finishDate || '').localeCompare(a.finishDate || ''));
   return {
     current: current.map((r) => ({ title: r.title, author: r.author, genre: r.genre })),
+    queue: queue.map((book) => ({ title: book.title, author: book.author, genre: book.genre })),
     history: sorted.map((b) => ({ title: b.title, author: b.author, genre: b.genre, rating: b.rating, finishDate: b.finishDate })),
   };
 }
@@ -57,16 +58,17 @@ export const Recommendations: React.FC<{
   const run = async () => {
     setLoading(true); setError('');
     try {
-      const res = await fetch('/api/recommend-books', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildPayload(books)) });
+      const payload = buildPayload(books, queue);
+      const res = await fetch('/api/recommend-books', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       const data = await res.json();
-      if (!data.recommendations?.length) setError(data.error || 'No picks available yet. Add books finished in the past year.');
-      const p = buildPayload(books);
-      const fresh = selectRecommendations(data.recommendations || [], [...p.history, ...p.current]);
-      if (data.recommendations?.length && !fresh.length) setError('All picks were books you already have. Tap Refresh to try again.');
+      if (!data.recommendations?.length) setError(data.error || 'No new picks available yet. Try again or add books finished in the past year.');
+      const excluded = [...payload.history, ...payload.current, ...payload.queue];
+      const fresh = selectRecommendations(data.recommendations || [], excluded);
+      if (data.recommendations?.length && !fresh.length) setError('These picks are already in your reading lists. Tap New picks to try again.');
       setRecs(fresh);
       if (fresh.length) {
         const enriched = await Promise.all(fresh.map(enrichRecommendation));
-        setRecs(enriched);
+        setRecs(selectRecommendations(enriched, excluded));
       }
     } catch { setError('Could not get recommendations right now.'); }
     setLoading(false);

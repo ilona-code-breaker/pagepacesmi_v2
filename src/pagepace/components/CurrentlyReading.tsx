@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, BookOpen, Check, Plus, Trash2, CircleStop } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { RatingInput } from './RatingInput';
+import { ProgressNumberInput } from './ProgressNumberInput';
 import { useReadingLists } from '../hooks/useReadingLists';
 export { addCurrentRead } from '../hooks/useReadingLists';
 import { BookEntry } from '../types/book';
@@ -242,22 +243,20 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
                 return (
                   <>
                     <div className="flex items-center gap-1">
-                      <input
-                        type="number"
+                      <ProgressNumberInput
                         min={0}
                         aria-label={`Current hours for ${r.title}`}
                         value={curH}
-                        onChange={(e) => updateMinutes(r, (Math.max(0, parseInt(e.target.value, 10) || 0)) * 60 + curM)}
+                        onChange={(hours) => updateMinutes(r, hours * 60 + curM)}
                         className="w-12 px-1.5 py-1 rounded-md bg-stone-900 border border-stone-800 text-stone-100"
                       />
                       <span>h</span>
-                      <input
-                        type="number"
+                      <ProgressNumberInput
                         min={0}
                         max={59}
                         aria-label={`Current minutes for ${r.title}`}
                         value={curM}
-                        onChange={(e) => updateMinutes(r, curH * 60 + Math.min(59, Math.max(0, parseInt(e.target.value, 10) || 0)))}
+                        onChange={(minutes) => updateMinutes(r, curH * 60 + minutes)}
                         className="w-12 px-1.5 py-1 rounded-md bg-stone-900 border border-stone-800 text-stone-100"
                       />
                       <span>m / {formatDuration(totalMin)} <span className="text-amber-400 font-semibold">({p.percent}%)</span></span>
@@ -273,13 +272,12 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
               })() : p.unit === 'percent' ? (
                 <>
                   <label className="flex items-center gap-1.5">
-                    <input
-                      type="number"
+                    <ProgressNumberInput
                       min={0}
                       max={100}
                       aria-label={`Current percent for ${r.title}`}
                       value={Math.min(100, Math.max(0, Math.round(r.percentRead ?? 0)))}
-                      onChange={(e) => updatePercent(r, parseInt(e.target.value, 10) || 0)}
+                      onChange={(percent) => updatePercent(r, percent)}
                       className="w-16 px-2 py-1 rounded-md bg-stone-900 border border-stone-800 text-stone-100"
                     />
                     <span className="text-amber-400 font-semibold">% completed</span>
@@ -295,13 +293,12 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
                 <>
                   <label className="flex items-center gap-1.5">
                     Page
-                    <input
-                      type="number"
+                    <ProgressNumberInput
                       min={0}
                       max={r.totalPages}
+                      aria-label={`Current page for ${r.title}`}
                       value={r.currentPage}
-                      onChange={(e) => {
-                        const nextPage = Math.min(r.totalPages, Math.max(0, parseInt(e.target.value, 10) || 0));
+                      onChange={(nextPage) => {
                         update(r.id, {
                           currentPage: nextPage,
                           ...(nextPage > 0 ? { lastProgressDate: today, progressDates: recordProgressDate(r.progressDates, today, r.lastProgressDate) } : {}),

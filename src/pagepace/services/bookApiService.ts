@@ -159,10 +159,64 @@ export async function searchOpenLibrary(query: string): Promise<ApiBookMetadata[
   }
 }
 
+function normalizeServerResult(book: any): ApiBookMetadata | null {
+  if (!book?.title || !book?.author) return null;
+  const source = book.source === 'Google Books API'
+    ? 'google_books'
+    : book.source === 'Open Library API'
+    ? 'open_library'
+    : 'combined';
+  return {
+    title: String(book.title),
+    author: String(book.author),
+    totalPages: Math.max(10, Number(book.totalPages) || 350),
+    genre: String(book.genre || 'Unassigned'),
+    coverUrl: book.coverUrl,
+    isbn: book.isbn,
+    publishedYear: book.publishedYear,
+    publisher: book.publisher,
+    source,
+  };
+}
+
+async function searchBooksOnServer(query: string): Promise<ApiBookMetadata[]> {
+  try {
+    const res = await fetch('/api/search-books', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query }),
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    const rawResults: any[] = Array.isArray(data?.results) ? data.results : [];
+    return rawResults
+      .map(normalizeServerResult)
+      .filter((book): book is ApiBookMetadata => book !== null);
+  } catch {
+    return [];
+  }
+}
+
+async function lookupBookOnServer(query: string): Promise<ApiBookMetadata[]> {
+  try {
+    const res = await fetch('/api/book-lookup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query }),
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return data?.found ? [normalizeServerResult(data)].filter((book): book is ApiBookMetadata => book !== null) : [];
+  } catch {
+    return [];
+  }
+}
+
 /**
  * Unified Book Search:
  * Concurrently queries Google Books API and Open Library API,
  * merges complementary data (covers, pages, publisher), dedupes, and ranks results.
+ * If browser requests are blocked or rate-limited, retries through PagePace's server APIs.
  */
 export async function searchBooksUnified(query: string): Promise<ApiBookMetadata[]> {
   const clean = query.trim();
@@ -205,5 +259,8 @@ export async function searchBooksUnified(query: string): Promise<ApiBookMetadata
     }
   }
 
-  return combined.slice(0, 8);
+  if (combined.length) return combined.slice(0, 8);
+  const serverResults = await searchBooksOnServer(clean);
+  if (serverResults.length) return serverResults.slice(0, 8);
+  return lookupBookOnServer(clean);
 }
