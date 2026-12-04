@@ -5,7 +5,7 @@ import { RatingInput } from './RatingInput';
 import { useReadingLists } from '../hooks/useReadingLists';
 export { addCurrentRead } from '../hooks/useReadingLists';
 import { BookEntry } from '../types/book';
-import { CurrentRead, ProgressUnit, computeProgress, formatDuration } from '../utils/currentReading';
+import { CurrentRead, ProgressUnit, computeProgress, formatDuration, recordProgressDate } from '../utils/currentReading';
 import { projectedArchetype, nextTierPace } from '../utils/archetypeProgress';
 import { calculateElapsedDays, calculatePPD, getArchetypeByPPD } from '../utils/calculator';
 import { todayIso } from '../utils/readingStats';
@@ -50,13 +50,21 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
     const totalMin = Math.max(1, r.totalMinutes || 1);
     const clamped = Math.min(totalMin, Math.max(0, Math.round(nextMins)));
     const syncedPage = Math.round((clamped / totalMin) * Math.max(1, r.totalPages || 1));
-    update(r.id, { currentMinutes: clamped, currentPage: syncedPage, ...(clamped > 0 ? { lastProgressDate: today } : {}) });
+    update(r.id, {
+      currentMinutes: clamped,
+      currentPage: syncedPage,
+      ...(clamped > 0 ? { lastProgressDate: today, progressDates: recordProgressDate(r.progressDates, today, r.lastProgressDate) } : {}),
+    });
   };
 
   const updatePercent = (r: CurrentRead, nextPct: number) => {
     const clamped = Math.min(100, Math.max(0, Math.round(nextPct)));
     const syncedPage = Math.round((clamped / 100) * Math.max(1, r.totalPages || 1));
-    update(r.id, { percentRead: clamped, currentPage: syncedPage, ...(clamped > 0 ? { lastProgressDate: today } : {}) });
+    update(r.id, {
+      percentRead: clamped,
+      currentPage: syncedPage,
+      ...(clamped > 0 ? { lastProgressDate: today, progressDates: recordProgressDate(r.progressDates, today, r.lastProgressDate) } : {}),
+    });
   };
 
   const add = (e: React.FormEvent) => {
@@ -78,7 +86,7 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
         currentMinutes: curMin,
         format: 'Audiobook',
         startDate: form.startDate || today,
-        ...(curMin > 0 ? { lastProgressDate: today } : {}),
+        ...(curMin > 0 ? { lastProgressDate: today, progressDates: [today] } : {}),
       }, ...rs]);
     } else if (form.unit === 'percent') {
       const totalPages = parseInt(form.totalPages, 10) || 300;
@@ -93,7 +101,7 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
         percentRead: pct,
         format: 'E-Reader',
         startDate: form.startDate || today,
-        ...(pct > 0 ? { lastProgressDate: today } : {}),
+        ...(pct > 0 ? { lastProgressDate: today, progressDates: [today] } : {}),
       }, ...rs]);
     } else {
       const totalPages = parseInt(form.totalPages, 10);
@@ -107,7 +115,7 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
         currentPage: curPage,
         progressUnit: 'pages',
         startDate: form.startDate || today,
-        ...(curPage > 0 ? { lastProgressDate: today } : {}),
+        ...(curPage > 0 ? { lastProgressDate: today, progressDates: [today] } : {}),
       }, ...rs]);
     }
     setForm({ title: '', author: '', unit: 'pages', totalPages: '', currentPage: '', percentRead: '', totalHours: '', totalMins: '', currentHours: '', currentMins: '', startDate: today });
@@ -138,6 +146,7 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
       archetypeId: getArchetypeByPPD(ppd).id,
       rating,
       review,
+      progressDates: recordProgressDate(r.progressDates, today, r.lastProgressDate),
       createdAt: Date.now(),
     });
     setReads((rs) => rs.filter((x) => x.id !== r.id));
@@ -293,7 +302,10 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
                       value={r.currentPage}
                       onChange={(e) => {
                         const nextPage = Math.min(r.totalPages, Math.max(0, parseInt(e.target.value, 10) || 0));
-                        update(r.id, { currentPage: nextPage, ...(nextPage > 0 ? { lastProgressDate: today } : {}) });
+                        update(r.id, {
+                          currentPage: nextPage,
+                          ...(nextPage > 0 ? { lastProgressDate: today, progressDates: recordProgressDate(r.progressDates, today, r.lastProgressDate) } : {}),
+                        });
                       }}
                       className="w-16 px-2 py-1 rounded-md bg-stone-900 border border-stone-800 text-stone-100"
                     />
@@ -301,7 +313,15 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
                   </label>
                   <span className="flex items-center gap-1">
                     {[10, 25, 50].map((n) => (
-                      <button key={n} type="button" aria-label={`Add ${n} pages to ${r.title}`} onClick={() => update(r.id, { currentPage: Math.min(r.totalPages, r.currentPage + n), lastProgressDate: today })} className="px-2 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30">+{n}</button>
+                      <button
+                        key={n}
+                        type="button"
+                        aria-label={`Add ${n} pages to ${r.title}`}
+                        onClick={() => update(r.id, { currentPage: Math.min(r.totalPages, r.currentPage + n), lastProgressDate: today, progressDates: recordProgressDate(r.progressDates, today, r.lastProgressDate) })}
+                        className="px-2 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                      >
+                        +{n}
+                      </button>
                     ))}
                   </span>
                   <span>{p.pace} pages/day</span>

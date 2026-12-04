@@ -61,6 +61,8 @@ export interface BookEntry {
   quotes?: string[];
   /** Finish dates of additional reads of the same book (re-reads) */
   rereadDates?: string[];
+  /** Actual calendar dates (YYYY-MM-DD) reading progress was logged for this book */
+  progressDates?: string[];
   createdAt: number;
 }
 

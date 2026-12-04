@@ -21,6 +21,15 @@ export const todayIso = () => {
 export function readingDays(books: BookEntry[]): Set<number> {
   const days = new Set<number>();
   for (const b of books) {
+    if (b.progressDates && b.progressDates.length > 0) {
+      for (const iso of b.progressDates) {
+        const idx = toDayIndex(iso);
+        if (idx !== null) days.add(idx);
+      }
+      const f = toDayIndex(b.finishDate);
+      if (f !== null) days.add(f);
+      continue;
+    }
     const s = toDayIndex(b.startDate);
     const f = toDayIndex(b.finishDate);
     if (s === null && f === null) continue;
@@ -40,11 +49,12 @@ export interface StreakInfo {
   totalReadingDays: number;
 }
 
-/** Days covered by active reads updated within the recent 2-day window (today or yesterday), capped per book. */
+/** Actual calendar days on which progress was logged for active reads (never retroactively paints from startDate). */
 export function activeReadingDays(
   reads: {
     startDate: string;
     lastProgressDate?: string;
+    progressDates?: string[];
     currentPage: number;
     progressUnit?: ProgressUnit;
     currentMinutes?: number;
@@ -56,14 +66,17 @@ export function activeReadingDays(
   const t = toDayIndex(today);
   if (t === null) return days;
   for (const r of reads) {
-    const s = toDayIndex(r.startDate);
-    if (s === null || !hasLoggedProgress(r) || s > t) continue;
-    const lastActive = toDayIndex(r.lastProgressDate ?? r.startDate);
-    if (lastActive === null || lastActive < t - 1) continue;
-    const end = Math.min(lastActive, t);
-    if (s > end) continue;
-    const start = Math.max(s, end - MAX_BOOK_SPAN_DAYS + 1);
-    for (let d = start; d <= end; d++) days.add(d);
+    if (!hasLoggedProgress(r)) continue;
+    const logged =
+      r.progressDates && r.progressDates.length > 0
+        ? r.progressDates
+        : r.lastProgressDate
+          ? [r.lastProgressDate]
+          : [];
+    for (const iso of logged) {
+      const idx = toDayIndex(iso);
+      if (idx !== null && idx <= t) days.add(idx);
+    }
   }
   return days;
 }

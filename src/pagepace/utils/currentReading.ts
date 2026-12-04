@@ -17,6 +17,8 @@ export interface CurrentRead {
   startDate: string; // YYYY-MM-DD
   /** Last calendar date (YYYY-MM-DD) progress was logged or incremented. */
   lastProgressDate?: string;
+  /** Actual calendar dates (YYYY-MM-DD) on which reading progress was logged. */
+  progressDates?: string[];
   genre?: string;
   format?: 'Physical' | 'E-Reader' | 'Audiobook' | 'Hybrid';
   coverUrl?: string;
@@ -59,6 +61,12 @@ export function hasLoggedProgress(r: Pick<CurrentRead, 'progressUnit' | 'current
   if (r.progressUnit === 'audiobook') return (r.currentMinutes ?? 0) > 0;
   if (r.progressUnit === 'percent') return (r.percentRead ?? 0) > 0;
   return (r.currentPage ?? 0) > 0;
+}
+
+export function recordProgressDate(existing: string[] | undefined, date: string, fallbackLastDate?: string): string[] {
+  const dates = new Set<string>(existing && existing.length > 0 ? existing : fallbackLastDate ? [fallbackLastDate] : []);
+  if (date) dates.add(date);
+  return Array.from(dates).sort();
 }
 
 export function formatStoppedProgress(r: CurrentRead): string {
