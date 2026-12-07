@@ -109,7 +109,7 @@ export const ShareableArchetypeCardModal: React.FC<ShareableArchetypeCardModalPr
 
     // Archetype Title
     const titleY = badgeY + 90;
-    ctx.font = '800 58px "Plus Jakarta Sans", sans-serif';
+    ctx.font = '800 58px "Fraunces", Georgia, serif';
     ctx.fillStyle = '#f8fafc';
     ctx.textAlign = 'center';
     ctx.fillText(archetype.name.toUpperCase(), width / 2, titleY);
@@ -124,7 +124,7 @@ export const ShareableArchetypeCardModal: React.FC<ShareableArchetypeCardModalPr
     );
 
     // Tagline in Quotes
-    ctx.font = 'italic 26px "Plus Jakarta Sans", sans-serif';
+    ctx.font = 'italic 26px "Fraunces", Georgia, serif';
     ctx.fillStyle = '#94a3b8';
     ctx.fillText(`“${archetype.tagline}”`, width / 2, titleY + 95);
 
@@ -209,7 +209,7 @@ export const ShareableArchetypeCardModal: React.FC<ShareableArchetypeCardModalPr
     // 7. Philosophy / Insight quote (shown predominantly in 9:16 story layout)
     if (isStory && archetype.celebrationPhilosophy) {
       const philY = genreY + 160;
-      ctx.font = 'italic 22px "Plus Jakarta Sans", sans-serif';
+      ctx.font = 'italic 22px "Fraunces", Georgia, serif';
       ctx.fillStyle = '#cbd5e1';
       ctx.textAlign = 'center';
 

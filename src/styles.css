@@ -171,9 +171,9 @@
 
 /* ---- PagePace styles ---- */
 /* Headings and book titles stay crisp bold sans (user preference); the serif
-   token is aliased to the sans stack so existing font-serif utilities pop. */
+   token uses Fraunces for bold display numbers and titles. */
 @theme {
-  --font-serif: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Fraunces", Georgia, Cambria, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }

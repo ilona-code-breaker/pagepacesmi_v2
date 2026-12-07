@@ -43,4 +43,4 @@ use the editor.
 - Monthly goal summary editing opens the shared GoalEditModal directly; Monthly overview retains month navigation and historical progress so editing never requires an intermediate dashboard.
 
 - PagePace UI colors use semantic tokens in src/styles.css, including neutral surfaces and brass accents; preserve layout classes when updating the palette so theme changes do not alter navigation or reading flows.
-- Headings, book titles, and share-card text use the crisp bold sans stack; the serif token is aliased to it so font-serif utilities stay sans, and opt-in binding utilities add non-interactive accents without layout space.
+- Display numbers, titles and share-card text use Fraunces via the serif token (user restored it); body stays Plus Jakarta Sans; Cormorant Garamond was rejected.
