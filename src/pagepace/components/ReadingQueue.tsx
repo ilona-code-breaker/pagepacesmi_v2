@@ -19,7 +19,7 @@ export function ReadingQueue({ queue, onStart, onRemove, fullShelf = false }: {
     setSelected(new Set()); setConfirm(null);
   };
   return (
-    <section aria-label="Want to read" className="dark border-t border-border pt-4">
+    <section aria-label="Want to read" className="chapter-rule dark border-t border-border pt-4">
       <h3 className="flex items-center gap-2 font-serif text-lg text-foreground"><Bookmark className="h-4 w-4 text-chart-5" />Want to read <span className="text-xs font-sans text-muted-foreground">{queue.length}</span></h3>
       {queue.length > 0 && (
         <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
@@ -43,7 +43,7 @@ export function ReadingQueue({ queue, onStart, onRemove, fullShelf = false }: {
                   </div>
                 )}
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold text-foreground break-words">{book.title}</p>
+                  <p className="font-serif text-sm font-semibold text-foreground break-words">{book.title}</p>
                   <p className="text-xs text-muted-foreground break-words">{book.author}</p>
                   {(book.totalPages || book.genre) && (
                     <p className="text-[11px] font-mono text-muted-foreground mt-0.5">

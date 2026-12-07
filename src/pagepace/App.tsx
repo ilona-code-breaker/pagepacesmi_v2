@@ -316,7 +316,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
+    <div className="pagepace min-h-screen bg-background text-foreground flex flex-col font-sans">
       <Navbar
         currentTab={currentTab}
         onTabChange={(tab) => {
@@ -581,7 +581,7 @@ export default function App() {
       />
 
       {/* Footer */}
-      <footer className="border-t border-border/80 py-8 text-center text-xs text-foreground-subtle space-y-4">
+      <footer className="chapter-rule border-t border-border/80 py-8 text-center text-xs text-foreground-subtle space-y-4">
         <div className="flex items-center justify-center gap-2 flex-wrap text-[11px] text-muted-foreground font-mono">
           <StorageBadge />
         </div>
@@ -614,7 +614,7 @@ export default function App() {
 
       {trackOpen && createPortal(
         <div className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-background/80 backdrop-blur-sm" onClick={() => setTrackOpen(false)}>
-          <div role="dialog" aria-modal="true" aria-labelledby="track-books-title" onClick={(e) => e.stopPropagation()} className="w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto bg-card border border-border rounded-t-3xl sm:rounded-2xl p-5 sm:p-8 space-y-6 animate-in slide-in-from-bottom-8 sm:zoom-in-95 fade-in duration-300">
+          <div role="dialog" aria-modal="true" aria-labelledby="track-books-title" onClick={(e) => e.stopPropagation()} className="paper-modal w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto bg-card border border-border rounded-t-3xl sm:rounded-2xl p-5 sm:p-8 space-y-6 animate-in slide-in-from-bottom-8 sm:zoom-in-95 fade-in duration-300">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h1 id="track-books-title" className="text-2xl sm:text-3xl font-serif font-bold text-foreground">Track Books</h1>

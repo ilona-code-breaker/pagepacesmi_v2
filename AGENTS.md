@@ -43,3 +43,4 @@ use the editor.
 - Monthly goal summary editing opens the shared GoalEditModal directly; Monthly overview retains month navigation and historical progress so editing never requires an intermediate dashboard.
 
 - PagePace UI colors use semantic tokens in src/styles.css, including neutral surfaces and brass accents; preserve layout classes when updating the palette so theme changes do not alter navigation or reading flows.
+- Literary typography uses the shared serif token for headings and book titles; controls stay sans/mono, and opt-in binding utilities add non-interactive accents without layout space.

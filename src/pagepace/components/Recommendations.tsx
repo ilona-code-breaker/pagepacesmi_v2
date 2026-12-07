@@ -119,7 +119,7 @@ export const Recommendations: React.FC<{
   });
 
   return (
-    <section className="rounded-2xl border border-border bg-card/60 p-5">
+    <section className="bound-panel rounded-2xl border border-border bg-card/60 p-5">
       <div className="flex items-center justify-between gap-3 mb-3">
         <div>
           <h3 className="font-serif text-lg text-foreground flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" />What to read next</h3>
@@ -228,7 +228,7 @@ export const Recommendations: React.FC<{
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-foreground">{r.title} <span className="font-normal text-muted-foreground">by {r.author}</span></p>
+                      <p className="font-serif text-sm font-semibold text-foreground">{r.title} <span className="font-sans font-normal text-muted-foreground">by {r.author}</span></p>
                       {(r.genre || r.totalPages) && (
                         <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
                           {r.totalPages ? `${r.totalPages} pages` : ''}{r.totalPages && r.genre ? ' · ' : ''}{r.genre || ''}

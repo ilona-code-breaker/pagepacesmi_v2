@@ -57,7 +57,7 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
 
   return (
     <div className="dark fixed inset-0 z-[70] flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-in fade-in duration-200" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-labelledby="monthly-goal-title" onClick={(event) => event.stopPropagation()} className="relative w-full max-w-lg bg-card text-card-foreground border border-border rounded-2xl shadow-2xl p-6 sm:p-7 space-y-6 overflow-hidden max-h-[90dvh] overflow-y-auto">
+      <div role="dialog" aria-modal="true" aria-labelledby="monthly-goal-title" onClick={(event) => event.stopPropagation()} className="paper-modal relative w-full max-w-lg bg-card text-card-foreground border border-border rounded-2xl shadow-2xl p-6 sm:p-7 space-y-6 overflow-hidden max-h-[90dvh] overflow-y-auto">
         {/* Header */}
         <div className="flex items-start justify-between">
           <div className="space-y-1">

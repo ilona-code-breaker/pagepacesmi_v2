@@ -47,3 +47,8 @@
 - [x] Exclude Want to read books from new recommendations on client and server.
 - [x] Allow progress inputs to clear before entering a new value.
 - [x] Run focused tests and verify the three flows in the preview.
+
+# Literary design
+- [x] Add literary serif typography while keeping controls and statistics readable.
+- [x] Add restrained paper, embossed-edge, bookmark, and chapter-rule accents without changing reading flows.
+- [x] Check desktop and phone pages and popups.

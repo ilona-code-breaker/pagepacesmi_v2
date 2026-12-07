@@ -42,7 +42,7 @@ export const ArchetypeCodex: React.FC<{ books?: BookEntry[] }> = ({ books = [] }
   return (
     <div className="space-y-10 animate-in fade-in duration-200">
       {/* Intro Philosophy Header */}
-      <div className="p-6 sm:p-8 rounded-2xl bg-card/60 border border-border space-y-4">
+      <div className="bound-panel p-6 sm:p-8 rounded-2xl bg-card/60 border border-border space-y-4">
         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-primary font-semibold">
           <Heart className="w-4 h-4 text-rose-400" />
           The PagePace Philosophy
@@ -64,7 +64,7 @@ export const ArchetypeCodex: React.FC<{ books?: BookEntry[] }> = ({ books = [] }
         {archetypeList.map((arch) => { const count = collected.get(arch.id) ?? 0; const locked = count === 0; return (
           <div
             key={arch.id}
-            className={`relative p-6 rounded-2xl bg-card/80 border transition-all space-y-4 flex flex-col justify-between ${locked ? 'border-border opacity-80' : 'border-input'}`}
+            className={`bound-panel relative p-6 rounded-2xl bg-card/80 border transition-all space-y-4 flex flex-col justify-between ${locked ? 'border-border opacity-80' : 'border-input'}`}
             style={locked ? undefined : { borderColor: arch.accentHex + '88' }}
           >
             <div className={`text-[11px] font-mono font-semibold ${locked ? 'text-muted-foreground' : ''}`} style={locked ? undefined : { color: arch.accentHex }}>
