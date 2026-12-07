@@ -53,23 +53,23 @@ export function ReadingBadgesGuide({ ctx, onBirthday }: { ctx: ReadingContext; o
     onBirthday(v);
   };
   return (
-    <div className="p-5 rounded-2xl bg-stone-900/60 border border-stone-800 space-y-4">
+    <div className="p-5 rounded-2xl bg-card/60 border border-border space-y-4">
       <div className="flex items-center justify-between text-sm">
-        <span className="font-serif font-bold text-stone-100">Reading badges</span>
-        <span className="font-mono text-amber-400">{earned.size} / {READING_BADGES.length} earned</span>
+        <span className="font-serif font-bold text-foreground">Reading badges</span>
+        <span className="font-mono text-primary">{earned.size} / {READING_BADGES.length} earned</span>
       </div>
-      <p className="text-xs text-stone-400">Earned from the books you finish in your Archive. Dated re-reads count as finished books. Set a book's format when you track or edit it.</p>
+      <p className="text-xs text-muted-foreground">Earned from the books you finish in your Archive. Dated re-reads count as finished books. Set a book's format when you track or edit it.</p>
       {READING_GROUPS.map(([kind, title, desc]) => (
-        <details key={kind} className="group rounded-xl border border-stone-800 bg-stone-950/30 p-3 space-y-2">
+        <details key={kind} className="group rounded-xl border border-border bg-background/30 p-3 space-y-2">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden">
-            <div><div className="text-xs font-mono uppercase tracking-wider text-stone-300">{title}</div><p className="text-xs text-stone-400">{desc}</p></div>
-            <span className="flex shrink-0 items-center gap-2 text-xs font-mono text-amber-400">{READING_BADGES.filter((a) => a.kind === kind && earned.has(a.id)).length}/{READING_BADGES.filter((a) => a.kind === kind).length}<span className="transition-transform group-open:rotate-180">▾</span></span>
+            <div><div className="text-xs font-mono uppercase tracking-wider text-foreground-soft">{title}</div><p className="text-xs text-muted-foreground">{desc}</p></div>
+            <span className="flex shrink-0 items-center gap-2 text-xs font-mono text-primary">{READING_BADGES.filter((a) => a.kind === kind && earned.has(a.id)).length}/{READING_BADGES.filter((a) => a.kind === kind).length}<span className="transition-transform group-open:rotate-180">▾</span></span>
           </summary>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
             {READING_BADGES.filter((a) => a.kind === kind).map((a) => { const got = earned.has(a.id); return (
-              <div key={a.id} className={`p-2.5 rounded-xl border border-stone-800 bg-stone-950/60 ${got ? '' : 'opacity-50 grayscale'}`}>
-                <div className="text-sm font-bold text-stone-200">{got ? a.emoji : '🔒'} {a.name}</div>
-                <div className="text-[11px] text-stone-400">{a.goal}</div>
+              <div key={a.id} className={`p-2.5 rounded-xl border border-border bg-background/60 ${got ? '' : 'opacity-50 grayscale'}`}>
+                <div className="text-sm font-bold text-foreground">{got ? a.emoji : '🔒'} {a.name}</div>
+                <div className="text-[11px] text-muted-foreground">{a.goal}</div>
               </div>); })}
           </div>
           {kind === 'season' && (() => {
@@ -77,19 +77,19 @@ export function ReadingBadgesGuide({ ctx, onBirthday }: { ctx: ReadingContext; o
             const day = bd.d;
             const max = month ? daysInMonth(month) : 31;
             return (
-              <div className="flex flex-wrap items-center gap-2 text-xs text-stone-300">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-foreground-soft">
                 <span>🎂 Your birthday (for Birthday Book):</span>
-                <select aria-label="Birthday month" className="rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-stone-200"
+                <select aria-label="Birthday month" className="rounded-md border border-input bg-background px-2 py-1 text-foreground"
                   value={month || ''} onChange={(e) => saveBirthday(Number(e.target.value), day)}>
                   <option value="">Month</option>
                   {MONTHS.map((name, i) => <option key={name} value={i + 1}>{name}</option>)}
                 </select>
-                <select aria-label="Birthday day" className="rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-stone-200"
+                <select aria-label="Birthday day" className="rounded-md border border-input bg-background px-2 py-1 text-foreground"
                   value={day || ''} onChange={(e) => saveBirthday(month, Number(e.target.value))}>
                   <option value="">Day</option>
                   {Array.from({ length: max }, (_, i) => i + 1).map((d) => <option key={d} value={d}>{d}</option>)}
                 </select>
-                <span className="text-stone-500">Day and month only — no year needed.</span>
+                <span className="text-foreground-subtle">Day and month only — no year needed.</span>
               </div>
             );
           })()}

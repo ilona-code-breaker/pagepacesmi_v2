@@ -52,22 +52,22 @@ export function LibraryAchievementsGuide() {
     ['format', 'Formats', 'Earned by the format you set on owned books (Physical, E-Reader, Audiobook, Hybrid).'],
   ];
   return (
-    <div className="p-5 rounded-2xl bg-stone-900/60 border border-stone-800 space-y-4">
+    <div className="p-5 rounded-2xl bg-card/60 border border-border space-y-4">
       <div className="flex items-center justify-between text-sm">
-        <span className="font-serif font-bold text-stone-100">Library badges</span>
-        <span className="font-mono text-amber-400">{earned.length} / {LIBRARY_ACHIEVEMENTS.length} earned</span>
+        <span className="font-serif font-bold text-foreground">Library badges</span>
+        <span className="font-mono text-primary">{earned.length} / {LIBRARY_ACHIEVEMENTS.length} earned</span>
       </div>
       {groups.map(([kind, title, desc]) => (
-        <details key={kind} className="group rounded-xl border border-stone-800 bg-stone-950/30 p-3 space-y-2">
+        <details key={kind} className="group rounded-xl border border-border bg-background/30 p-3 space-y-2">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-2 [&::-webkit-details-marker]:hidden">
-            <div><div className="text-xs font-mono uppercase tracking-wider text-stone-300">{title}</div><p className="text-xs text-stone-400">{desc}</p></div>
-            <span className="flex shrink-0 items-center gap-2 text-xs font-mono text-amber-400">{LIBRARY_ACHIEVEMENTS.filter((a) => a.kind === kind && earned.includes(a.id)).length}/{LIBRARY_ACHIEVEMENTS.filter((a) => a.kind === kind).length}<span className="transition-transform group-open:rotate-180">▾</span></span>
+            <div><div className="text-xs font-mono uppercase tracking-wider text-foreground-soft">{title}</div><p className="text-xs text-muted-foreground">{desc}</p></div>
+            <span className="flex shrink-0 items-center gap-2 text-xs font-mono text-primary">{LIBRARY_ACHIEVEMENTS.filter((a) => a.kind === kind && earned.includes(a.id)).length}/{LIBRARY_ACHIEVEMENTS.filter((a) => a.kind === kind).length}<span className="transition-transform group-open:rotate-180">▾</span></span>
           </summary>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
             {LIBRARY_ACHIEVEMENTS.filter((a) => a.kind === kind).map((a) => { const got = earned.includes(a.id); return (
-              <div key={a.id} className={`p-2.5 rounded-xl border border-stone-800 bg-stone-950/60 ${got ? '' : 'opacity-50 grayscale'}`}>
-                <div className="text-sm font-bold text-stone-200">{got ? a.emoji : '🔒'} {a.name}</div>
-                <div className="text-[11px] text-stone-400">{a.goal}</div>
+              <div key={a.id} className={`p-2.5 rounded-xl border border-border bg-background/60 ${got ? '' : 'opacity-50 grayscale'}`}>
+                <div className="text-sm font-bold text-foreground">{got ? a.emoji : '🔒'} {a.name}</div>
+                <div className="text-[11px] text-muted-foreground">{a.goal}</div>
               </div>); })}
           </div>
         </details>

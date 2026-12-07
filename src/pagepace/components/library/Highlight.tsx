@@ -11,7 +11,7 @@ export const Highlight: React.FC<{ text?: string; query: string }> = ({ text, qu
     <>
       {parts.map((part, i) =>
         part.toLowerCase() === q.toLowerCase() ? (
-          <mark key={i} className="bg-amber-500/30 text-amber-200 px-0.5 rounded">
+          <mark key={i} className="bg-primary/30 text-primary-soft px-0.5 rounded">
             {part}
           </mark>
         ) : (

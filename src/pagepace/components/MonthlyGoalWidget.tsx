@@ -27,19 +27,19 @@ export const MonthlyGoalWidget: React.FC<MonthlyGoalWidgetProps> = ({
   return (
     <div
       onClick={onViewGoals}
-      className="p-4 rounded-2xl bg-stone-900/60 border border-stone-800 hover:border-amber-500/40 transition-all cursor-pointer group shadow-sm flex flex-col justify-center gap-3 h-full"
+      className="p-4 rounded-2xl bg-card/60 border border-border hover:border-primary/40 transition-all cursor-pointer group shadow-sm flex flex-col justify-center gap-3 h-full"
     >
       <div className="flex items-center gap-3">
-        <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400 group-hover:scale-105 transition-transform shrink-0">
+        <div className="p-2.5 rounded-xl bg-primary/10 text-primary group-hover:scale-105 transition-transform shrink-0">
           {progress.isGoalMet ? (
             <Trophy className="w-5 h-5 text-emerald-400" />
           ) : (
-            <Target className="w-5 h-5 text-amber-400" />
+            <Target className="w-5 h-5 text-primary" />
           )}
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono uppercase tracking-wider text-stone-400 font-semibold">
+            <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold">
               {progress.monthLabel} Reading Goal
             </span>
             {progress.isGoalMet && (
@@ -48,14 +48,14 @@ export const MonthlyGoalWidget: React.FC<MonthlyGoalWidgetProps> = ({
               </span>
             )}
           </div>
-          <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-stone-300 mt-1 font-mono">
+          <div className="flex items-center gap-x-3 gap-y-1 flex-wrap text-xs text-foreground-soft mt-1 font-mono">
             <span className="flex items-center gap-1">
-              <BookOpen className="w-3.5 h-3.5 text-stone-500" />
+              <BookOpen className="w-3.5 h-3.5 text-foreground-subtle" />
               <strong>{progress.booksRead}</strong> / {progress.targetBooks} books
-              <span className="text-amber-400 font-semibold">({progress.booksPercent}%)</span>
+              <span className="text-primary font-semibold">({progress.booksPercent}%)</span>
             </span>
                         <span className="flex items-center gap-1">
-              <Layers className="w-3.5 h-3.5 text-stone-500" />
+              <Layers className="w-3.5 h-3.5 text-foreground-subtle" />
               <strong>{progress.pagesRead.toLocaleString()}</strong> / {progress.targetPages.toLocaleString()} pages
               <span className="text-emerald-400 font-semibold">({progress.pagesPercent}%)</span>
             </span>
@@ -65,13 +65,13 @@ export const MonthlyGoalWidget: React.FC<MonthlyGoalWidgetProps> = ({
 
       <div className="flex items-center gap-3">
         {/* Compact Progress Bar */}
-        <div className="flex-1 h-2 bg-stone-950 rounded-full overflow-hidden border border-stone-800">
+        <div className="flex-1 h-2 bg-background rounded-full overflow-hidden border border-border">
           <div
-            className="h-full bg-gradient-to-r from-amber-500 to-amber-400 rounded-full transition-all duration-500"
+            className="h-full bg-gradient-to-r from-primary to-primary rounded-full transition-all duration-500"
             style={{ width: `${progress.primaryPercent}%` }}
           />
         </div>
-        <span className="shrink-0 text-xs text-amber-400 group-hover:translate-x-0.5 transition-transform flex items-center font-medium">
+        <span className="shrink-0 text-xs text-primary group-hover:translate-x-0.5 transition-transform flex items-center font-medium">
           Edit Goal <ArrowRight className="w-3.5 h-3.5 ml-0.5" />
         </span>
       </div>

@@ -13,7 +13,7 @@ export const ShelfPicker: React.FC<{ value: string[]; onChange: (v: string[]) =>
   };
   return (
     <div className="space-y-1.5">
-      <label className="text-xs font-medium text-stone-300 flex items-center gap-1.5">
+      <label className="text-xs font-medium text-foreground-soft flex items-center gap-1.5">
         <Library className="w-3.5 h-3.5 text-sky-400" />
         Shelves
       </label>
@@ -27,7 +27,7 @@ export const ShelfPicker: React.FC<{ value: string[]; onChange: (v: string[]) =>
               onClick={() => toggle(s)}
               aria-pressed={on}
               className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
-                on ? 'bg-sky-500/20 text-sky-200 border-sky-500/50' : 'bg-stone-950 text-stone-400 border-stone-800 hover:text-stone-200'
+                on ? 'bg-sky-500/20 text-sky-200 border-sky-500/50' : 'bg-background text-muted-foreground border-border hover:text-foreground'
               }`}
             >
               {on ? '✓ ' : ''}
@@ -46,7 +46,7 @@ export const ShelfPicker: React.FC<{ value: string[]; onChange: (v: string[]) =>
               }
             }}
             placeholder="New shelf"
-            className="w-28 px-2.5 py-1 rounded-full bg-stone-950 border border-stone-800 text-stone-200 text-xs focus:outline-none focus:border-sky-500/60"
+            className="w-28 px-2.5 py-1 rounded-full bg-background border border-border text-foreground text-xs focus:outline-none focus:border-sky-500/60"
           />
           <button type="button" onClick={addCustom} className="p-1 rounded-full text-sky-300 hover:bg-sky-500/10" aria-label="Add shelf">
             <Plus className="w-3.5 h-3.5" />

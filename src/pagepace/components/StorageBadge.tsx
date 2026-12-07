@@ -9,8 +9,8 @@ export function StorageBadge() {
     return () => sub.subscription.unsubscribe();
   }, []);
   return (
-    <span className="px-3 py-1 rounded-full bg-stone-900 border border-stone-800 flex items-center gap-1.5">
-      <span className={`w-1.5 h-1.5 rounded-full ${signedIn ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
+    <span className="px-3 py-1 rounded-full bg-card border border-border flex items-center gap-1.5">
+      <span className={`w-1.5 h-1.5 rounded-full ${signedIn ? 'bg-emerald-400' : 'bg-primary'}`}></span>
       {signedIn
         ? 'Synced to your account • Available on all your devices'
         : 'Guest mode • Saved on this device • Sign in to sync across devices'}

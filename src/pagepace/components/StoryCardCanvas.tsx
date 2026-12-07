@@ -289,14 +289,14 @@ export const StoryCardCanvas: React.FC<StoryCardCanvasProps> = ({ book, archetyp
   return (
     <div className="flex flex-col items-center gap-4">
       {/* Aspect Ratio Switcher */}
-      <div className="flex items-center gap-1.5 p-1 bg-stone-900 border border-stone-800 rounded-lg">
+      <div className="flex items-center gap-1.5 p-1 bg-card border border-border rounded-lg">
         <button
           type="button"
           onClick={() => setAspectRatio('9:16')}
           className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
             aspectRatio === '9:16'
-              ? 'bg-stone-800 text-stone-100 shadow-sm'
-              : 'text-stone-400 hover:text-stone-200'
+              ? 'bg-secondary text-foreground shadow-sm'
+              : 'text-muted-foreground hover:text-foreground'
           }`}
         >
           9:16 Story (IG & TikTok)
@@ -306,8 +306,8 @@ export const StoryCardCanvas: React.FC<StoryCardCanvasProps> = ({ book, archetyp
           onClick={() => setAspectRatio('1:1')}
           className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
             aspectRatio === '1:1'
-              ? 'bg-stone-800 text-stone-100 shadow-sm'
-              : 'text-stone-400 hover:text-stone-200'
+              ? 'bg-secondary text-foreground shadow-sm'
+              : 'text-muted-foreground hover:text-foreground'
           }`}
         >
           1:1 Square (Feed Post)
@@ -315,7 +315,7 @@ export const StoryCardCanvas: React.FC<StoryCardCanvasProps> = ({ book, archetyp
       </div>
 
       {/* Canvas Display with crisp aspect container */}
-      <div className="relative max-h-[520px] overflow-hidden rounded-2xl border border-stone-800 shadow-2xl bg-stone-950 flex items-center justify-center p-2">
+      <div className="relative max-h-[520px] overflow-hidden rounded-2xl border border-border shadow-2xl bg-background flex items-center justify-center p-2">
         <canvas
           ref={canvasRef}
           className="max-h-[500px] w-auto h-auto object-contain rounded-xl"
@@ -328,7 +328,7 @@ export const StoryCardCanvas: React.FC<StoryCardCanvasProps> = ({ book, archetyp
         <button
           type="button"
           onClick={handleDownload}
-          className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold text-sm transition-all shadow-md active:scale-95"
+          className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary text-primary-foreground font-semibold text-sm transition-all shadow-md active:scale-95"
         >
           <Download className="w-4 h-4" />
           Download PNG
@@ -336,7 +336,7 @@ export const StoryCardCanvas: React.FC<StoryCardCanvasProps> = ({ book, archetyp
         <button
           type="button"
           onClick={handleCopyImage}
-          className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-sm font-medium transition-colors border border-stone-700 active:scale-95"
+          className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-secondary hover:bg-surface-raised text-foreground text-sm font-medium transition-colors border border-input active:scale-95"
           title="Copy image to clipboard"
         >
           {copiedImage ? (

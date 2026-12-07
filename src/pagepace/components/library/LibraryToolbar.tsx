@@ -22,17 +22,17 @@ export const LibraryToolbar: React.FC<LibraryToolbarProps> = ({
   onOpenShareCard,
   onClearLibraryClick,
 }) => (
-  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-stone-900/60 border border-stone-800 backdrop-blur-sm">
-    <div className="flex items-center gap-2 text-xs text-stone-400 flex-wrap">
-      <span className="font-mono uppercase tracking-wider text-stone-400 font-semibold flex items-center gap-1.5">
-        <BookOpen className="w-4 h-4 text-amber-400" />
+  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-card/60 border border-border backdrop-blur-sm">
+    <div className="flex items-center gap-2 text-xs text-muted-foreground flex-wrap">
+      <span className="font-mono uppercase tracking-wider text-muted-foreground font-semibold flex items-center gap-1.5">
+        <BookOpen className="w-4 h-4 text-primary" />
         Library:
       </span>
-      <span className="font-mono text-stone-200 font-bold">{books.length} Books</span>
+      <span className="font-mono text-foreground font-bold">{books.length} Books</span>
       <button
         type="button"
         onClick={onToggleGenreChart}
-        className="ml-2 px-2.5 py-1 rounded-lg bg-stone-800/80 hover:bg-stone-800 text-stone-300 text-xs font-mono flex items-center gap-1.5 transition-colors"
+        className="ml-2 px-2.5 py-1 rounded-lg bg-secondary/80 hover:bg-secondary text-foreground-soft text-xs font-mono flex items-center gap-1.5 transition-colors"
       >
         <PieChartIcon className="w-3.5 h-3.5 text-pink-400" />
         <span>{showGenreChart ? 'Hide Genre Chart' : 'Show Genre Chart'}</span>
@@ -46,9 +46,9 @@ export const LibraryToolbar: React.FC<LibraryToolbarProps> = ({
         <button
           type="button"
           onClick={onOpenShareCard}
-          className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold transition-all active:scale-95"
+          className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary-soft border border-primary/30 text-xs font-semibold transition-all active:scale-95"
         >
-          <Share2 className="w-3.5 h-3.5 text-amber-400" />
+          <Share2 className="w-3.5 h-3.5 text-primary" />
           <span>Share Archetype Card</span>
         </button>
       )}

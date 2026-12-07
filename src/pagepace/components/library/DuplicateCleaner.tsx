@@ -9,11 +9,11 @@ export function DuplicateCleaner() {
   useEffect(() => { setCount(countDuplicates()); }, []);
   if (!count) return null;
   return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm">
-      <span className="text-stone-300">{count} duplicate {count === 1 ? 'copy' : 'copies'} found.</span>
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm">
+      <span className="text-foreground-soft">{count} duplicate {count === 1 ? 'copy' : 'copies'} found.</span>
       <button type="button"
         onClick={() => { if (!confirm) return setConfirm(true); removeDuplicates(); window.location.reload(); }}
-        className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 font-semibold text-stone-950 hover:bg-amber-400">
+        className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 font-semibold text-primary-foreground hover:bg-primary">
         <CopyX className="w-4 h-4" /> {confirm ? 'Tap again to remove' : 'Remove duplicates'}
       </button>
     </div>

@@ -7,7 +7,7 @@ export const ArchetypeIcon: React.FC<{ id: ArchetypeId; className?: string }> = 
     case 'narrative-comet':
       return <Flame className={`${className} text-rose-400`} />;
     case 'speed-reader':
-      return <Zap className={`${className} text-amber-400`} />;
+      return <Zap className={`${className} text-primary`} />;
     case 'momentum-builder':
       return <Rocket className={`${className} text-emerald-400`} />;
     case 'steady-cruiser':

@@ -45,7 +45,7 @@ export const VelocityTelemetryBar: React.FC<VelocityTelemetryBarProps> = ({
       case 'narrative-comet':
         return <Flame className={`${className} text-rose-400`} />;
       case 'speed-reader':
-        return <Zap className={`${className} text-amber-400`} />;
+        return <Zap className={`${className} text-primary`} />;
       case 'momentum-builder':
         return <Rocket className={`${className} text-emerald-400`} />;
       case 'steady-cruiser':
@@ -64,7 +64,7 @@ export const VelocityTelemetryBar: React.FC<VelocityTelemetryBarProps> = ({
   const pinPercent = Math.min(98, Math.max(2, (clampPpd / 140) * 100));
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-stone-950 border border-stone-800/90 space-y-3.5 shadow-inner">
+    <div className="p-4 sm:p-5 rounded-2xl bg-background border border-border/90 space-y-3.5 shadow-inner">
       {/* Top Telemetry Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
@@ -80,7 +80,7 @@ export const VelocityTelemetryBar: React.FC<VelocityTelemetryBarProps> = ({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-stone-400">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
                 Live Archetype Telemetry (7 Tiers)
               </span>
               <span
@@ -94,7 +94,7 @@ export const VelocityTelemetryBar: React.FC<VelocityTelemetryBarProps> = ({
                 {currentArchetype.ppdRange}
               </span>
             </div>
-            <div className="text-base font-serif font-bold text-stone-100 flex items-center gap-2 mt-0.5">
+            <div className="text-base font-serif font-bold text-foreground flex items-center gap-2 mt-0.5">
               <span>{currentArchetype.name}</span>
             </div>
           </div>
@@ -104,35 +104,35 @@ export const VelocityTelemetryBar: React.FC<VelocityTelemetryBarProps> = ({
         <div className="flex items-center gap-4 text-xs font-mono self-start sm:self-auto">
           {typeof elapsedDays === 'number' && (
             <div>
-              <div className="text-[10px] text-stone-500 font-medium">Duration</div>
-              <div className="text-sm font-bold text-stone-200">
-                {elapsedDays} <span className="text-stone-500 text-xs font-normal">{elapsedDays === 1 ? 'day' : 'days'}</span>
+              <div className="text-[10px] text-foreground-subtle font-medium">Duration</div>
+              <div className="text-sm font-bold text-foreground">
+                {elapsedDays} <span className="text-foreground-subtle text-xs font-normal">{elapsedDays === 1 ? 'day' : 'days'}</span>
               </div>
             </div>
           )}
           {typeof totalPages === 'number' && (
             <div>
-              <div className="text-[10px] text-stone-500 font-medium">Pages</div>
-              <div className="text-sm font-bold text-stone-200">
+              <div className="text-[10px] text-foreground-subtle font-medium">Pages</div>
+              <div className="text-sm font-bold text-foreground">
                 {totalPages.toLocaleString()}
               </div>
             </div>
           )}
           <div>
-            <div className="text-[10px] text-stone-500 font-medium">Velocity</div>
+            <div className="text-[10px] text-foreground-subtle font-medium">Velocity</div>
             <div
               className="text-lg font-bold font-mono transition-colors"
               style={{ color: currentArchetype.accentHex }}
             >
               {ppd.toFixed(1)}{' '}
-              <span className="text-xs font-normal text-stone-400">PPD</span>
+              <span className="text-xs font-normal text-muted-foreground">PPD</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Tagline */}
-      <div className="text-xs text-stone-300 italic font-serif leading-relaxed">
+      <div className="text-xs text-foreground-soft italic font-serif leading-relaxed">
         “{currentArchetype.tagline}”
       </div>
 
@@ -141,7 +141,7 @@ export const VelocityTelemetryBar: React.FC<VelocityTelemetryBarProps> = ({
         <div className="space-y-1.5 pt-1">
           <div className="relative">
             {/* The 7 Segments Bar */}
-            <div className="grid grid-cols-7 gap-1 h-3 rounded-full overflow-hidden bg-stone-900 p-0.5 border border-stone-800">
+            <div className="grid grid-cols-7 gap-1 h-3 rounded-full overflow-hidden bg-card p-0.5 border border-border">
               {TIER_ORDER.map((tierId) => {
                 const tier = ARCHETYPES[tierId];
                 const isActive = currentArchetype.id === tierId;
@@ -168,7 +168,7 @@ export const VelocityTelemetryBar: React.FC<VelocityTelemetryBarProps> = ({
               style={{ left: `${pinPercent}%` }}
             >
               <div
-                className="w-3 h-3 rounded-full shadow-md border-2 border-stone-950"
+                className="w-3 h-3 rounded-full shadow-md border-2 border-border"
                 style={{
                   backgroundColor: currentArchetype.accentHex,
                   boxShadow: `0 0 0 1px ${currentArchetype.accentHex}`,
@@ -178,7 +178,7 @@ export const VelocityTelemetryBar: React.FC<VelocityTelemetryBarProps> = ({
           </div>
 
           {/* 7 Tier Threshold Markers & Emojis */}
-          <div className="grid grid-cols-7 gap-1 text-[9px] font-mono text-stone-400 text-center pt-0.5">
+          <div className="grid grid-cols-7 gap-1 text-[9px] font-mono text-muted-foreground text-center pt-0.5">
             {TIER_ORDER.map((tierId) => {
               const tier = ARCHETYPES[tierId];
               const isActive = currentArchetype.id === tierId;
@@ -193,7 +193,7 @@ export const VelocityTelemetryBar: React.FC<VelocityTelemetryBarProps> = ({
                 >
                   <span className="text-[11px] leading-tight">{tier.badgeEmoji}</span>
                   <span className="hidden sm:inline truncate max-w-full">{tier.name.split(' ')[0]}</span>
-                  <span className="text-[8px] text-stone-500 font-mono">
+                  <span className="text-[8px] text-foreground-subtle font-mono">
                     {tier.minPpd === 0.1 ? '0' : tier.minPpd}
                   </span>
                 </div>

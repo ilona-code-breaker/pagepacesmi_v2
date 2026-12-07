@@ -25,19 +25,19 @@ export const RatingInput: React.FC<RatingInputProps> = ({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between text-sm">
-        <label className="font-medium text-stone-300">{label}</label>
-        <span className="font-mono text-base font-semibold text-amber-400">
-          {safeVal.toFixed(1)} <span className="text-stone-500 font-normal text-xs">/ 5.0</span>
+        <label className="font-medium text-foreground-soft">{label}</label>
+        <span className="font-mono text-base font-semibold text-primary">
+          {safeVal.toFixed(1)} <span className="text-foreground-subtle font-normal text-xs">/ 5.0</span>
         </span>
       </div>
 
       {/* Visual Stars & Steppers */}
-      <div className="flex flex-wrap items-center gap-3 p-3 bg-stone-900/80 border border-stone-800 rounded-xl">
+      <div className="flex flex-wrap items-center gap-3 p-3 bg-card/80 border border-border rounded-xl">
         <button
           type="button"
           onClick={() => handleStep(-0.1)}
           disabled={safeVal <= 0.1}
-          className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="p-1.5 rounded-lg bg-secondary hover:bg-surface-raised text-foreground-soft disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
           title="Decrease by 0.1"
         >
           <Minus className="w-4 h-4" />
@@ -64,14 +64,14 @@ export const RatingInput: React.FC<RatingInputProps> = ({
                 title={`Click star ${starIndex} to set rating`}
               >
                 {/* Background empty star */}
-                <Star className="w-6 h-6 text-stone-700 stroke-1" />
+                <Star className="w-6 h-6 text-foreground-faint stroke-1" />
 
                 {/* Foreground filled star with clip-path */}
                 <div
                   className="absolute inset-0 overflow-hidden pointer-events-none"
                   style={{ width: `${fillPct}%` }}
                 >
-                  <Star className="w-6 h-6 text-amber-400 fill-amber-400 stroke-1" />
+                  <Star className="w-6 h-6 text-primary fill-primary stroke-1" />
                 </div>
               </div>
             );
@@ -82,14 +82,14 @@ export const RatingInput: React.FC<RatingInputProps> = ({
           type="button"
           onClick={() => handleStep(0.1)}
           disabled={safeVal >= 5.0}
-          className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="p-1.5 rounded-lg bg-secondary hover:bg-surface-raised text-foreground-soft disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
           title="Increase by 0.1"
         >
           <Plus className="w-4 h-4" />
         </button>
 
         {/* Descriptor badge */}
-        <div className="ml-auto text-xs text-stone-400 font-medium tracking-wide">
+        <div className="ml-auto text-xs text-muted-foreground font-medium tracking-wide">
           {getRatingDescriptor(safeVal)}
         </div>
       </div>
@@ -103,12 +103,12 @@ export const RatingInput: React.FC<RatingInputProps> = ({
           step="0.1"
           value={safeVal}
           onChange={(e) => onChange(snapToPrecision01(parseFloat(e.target.value)))}
-          className="w-full accent-amber-500 cursor-pointer h-1.5 bg-stone-800 rounded-lg appearance-none"
+          className="w-full accent-primary cursor-pointer h-1.5 bg-secondary rounded-lg appearance-none"
         />
 
         {/* Quick Presets */}
         <div className="flex items-center gap-1.5 flex-wrap">
-          <span className="text-[11px] text-stone-500 mr-1">Quick Picks:</span>
+          <span className="text-[11px] text-foreground-subtle mr-1">Quick Picks:</span>
           {presets.map((preset) => (
             <button
               key={preset}
@@ -116,8 +116,8 @@ export const RatingInput: React.FC<RatingInputProps> = ({
               onClick={() => onChange(preset)}
               className={`text-xs px-2.5 py-1 rounded-md font-mono transition-colors ${
                 Math.abs(safeVal - preset) < 0.05
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold'
-                  : 'bg-stone-800/60 text-stone-400 hover:text-stone-200 hover:bg-stone-800'
+                  ? 'bg-primary/20 text-primary-soft border border-primary/40 font-semibold'
+                  : 'bg-secondary/60 text-muted-foreground hover:text-foreground hover:bg-secondary'
               }`}
             >
               {preset.toFixed(1)}

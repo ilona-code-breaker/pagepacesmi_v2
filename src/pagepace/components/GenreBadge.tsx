@@ -74,10 +74,10 @@ export const GenreBadge: React.FC<GenreBadgeProps> = ({
         }}
         className={`group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium transition-all shadow-sm active:scale-95 ${
           isOpen
-            ? 'ring-2 ring-amber-400/80 bg-stone-900 border-stone-700 text-stone-100'
+            ? 'ring-2 ring-primary/80 bg-card border-input text-foreground'
             : isUnassigned
-            ? 'bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 hover:text-amber-200'
-            : 'bg-stone-950/80 hover:bg-stone-900 border border-stone-800 hover:border-stone-700 text-stone-300 hover:text-stone-100'
+            ? 'bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary-soft hover:text-primary-soft'
+            : 'bg-background/80 hover:bg-card border border-border hover:border-input text-foreground-soft hover:text-foreground'
         } ${disabled ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
         style={{
           borderLeftColor: meta.color,
@@ -87,14 +87,14 @@ export const GenreBadge: React.FC<GenreBadgeProps> = ({
         aria-haspopup="true"
         aria-expanded={isOpen}
       >
-        <Tag className="w-3 h-3 text-stone-400 group-hover:text-amber-400 transition-colors shrink-0" />
+        <Tag className="w-3 h-3 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
         <span className="text-[11px] shrink-0">{meta.emoji}</span>
         <span className="truncate max-w-[170px] sm:max-w-[210px]">
           {isUnassigned ? 'Unassigned (Assign)' : currentGenre}
         </span>
         <ChevronDown
-          className={`w-3 h-3 text-stone-500 group-hover:text-stone-300 transition-transform duration-200 shrink-0 ${
-            isOpen ? 'rotate-180 text-amber-400' : ''
+          className={`w-3 h-3 text-foreground-subtle group-hover:text-foreground-soft transition-transform duration-200 shrink-0 ${
+            isOpen ? 'rotate-180 text-primary' : ''
           }`}
         />
       </button>
@@ -102,12 +102,12 @@ export const GenreBadge: React.FC<GenreBadgeProps> = ({
       {/* Popover Dropdown of all Macro-Genres */}
       {isOpen && (
         <div
-          className="absolute left-0 mt-1.5 w-64 sm:w-72 rounded-2xl bg-stone-950/95 border border-stone-800 shadow-2xl backdrop-blur-md p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150 origin-top-left"
+          className="absolute left-0 mt-1.5 w-64 sm:w-72 rounded-2xl bg-background/95 border border-border shadow-2xl backdrop-blur-md p-1.5 z-50 animate-in fade-in zoom-in-95 duration-150 origin-top-left"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="px-3 py-1.5 border-b border-stone-800/80 flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-stone-400">
+          <div className="px-3 py-1.5 border-b border-border/80 flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
             <span>Reassign Genre</span>
-            <span className="text-amber-400 font-semibold">{MACRO_GENRES.length} Categories</span>
+            <span className="text-primary font-semibold">{MACRO_GENRES.length} Categories</span>
           </div>
 
           <div className="py-1 max-h-72 overflow-y-auto space-y-0.5 custom-scrollbar">
@@ -122,8 +122,8 @@ export const GenreBadge: React.FC<GenreBadgeProps> = ({
                   onClick={(e) => handleSelect(genre, e)}
                   className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl text-left text-xs font-mono transition-all ${
                     isSelected
-                      ? 'bg-amber-500/15 text-amber-300 font-semibold ring-1 ring-amber-500/30'
-                      : 'text-stone-300 hover:text-stone-100 hover:bg-stone-900/90'
+                      ? 'bg-primary/15 text-primary-soft font-semibold ring-1 ring-primary/30'
+                      : 'text-foreground-soft hover:text-foreground hover:bg-card/90'
                   }`}
                 >
                   <div className="flex items-center gap-2 truncate">
@@ -136,7 +136,7 @@ export const GenreBadge: React.FC<GenreBadgeProps> = ({
                   </div>
 
                   {isSelected && (
-                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-primary shrink-0" />
                   )}
                 </button>
               );

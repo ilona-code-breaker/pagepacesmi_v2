@@ -153,15 +153,15 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
     setReads((rs) => rs.filter((x) => x.id !== r.id));
   };
 
-  const input = 'w-full px-3 py-2 rounded-lg bg-stone-950 border border-stone-800 text-sm text-stone-100 focus:border-amber-500/60 outline-none';
+  const input = 'w-full px-3 py-2 rounded-lg bg-background border border-border text-sm text-foreground focus:border-primary/60 outline-none';
 
   const formEl = (
     <form onSubmit={add} className="grid grid-cols-2 gap-2">
       <input className={`${input} col-span-2`} placeholder="Title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} required />
       <input className={`${input} col-span-2`} placeholder="Author" value={form.author} onChange={(e) => setForm({ ...form, author: e.target.value })} />
-      <div className="col-span-2 grid grid-cols-3 gap-1 p-1 rounded-lg bg-stone-950 border border-stone-800">
+      <div className="col-span-2 grid grid-cols-3 gap-1 p-1 rounded-lg bg-background border border-border">
         {([['pages', 'Pages'], ['percent', '% Percent'], ['audiobook', 'Hours & Mins']] as const).map(([u, label]) => (
-          <button key={u} type="button" onClick={() => setForm({ ...form, unit: u })} className={`py-1 text-[11px] font-medium rounded-md transition-colors ${form.unit === u ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40' : 'text-stone-400 hover:text-stone-200 border border-transparent'}`}>{label}</button>
+          <button key={u} type="button" onClick={() => setForm({ ...form, unit: u })} className={`py-1 text-[11px] font-medium rounded-md transition-colors ${form.unit === u ? 'bg-primary/20 text-primary-soft border border-primary/40' : 'text-muted-foreground hover:text-foreground border border-transparent'}`}>{label}</button>
         ))}
       </div>
       {form.unit === 'audiobook' ? (
@@ -182,11 +182,11 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
           <input className={input} type="number" min={0} placeholder="Current page" value={form.currentPage} onChange={(e) => setForm({ ...form, currentPage: e.target.value })} />
         </>
       )}
-      <label className="col-span-2 text-[11px] text-stone-400">
+      <label className="col-span-2 text-[11px] text-muted-foreground">
         Started on
         <input className={`${input} mt-1`} type="date" max={today} value={form.startDate} onChange={(e) => setForm({ ...form, startDate: e.target.value })} />
       </label>
-      <button type="submit" className="col-span-2 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-sm font-semibold">
+      <button type="submit" className="col-span-2 py-2 rounded-xl bg-primary hover:bg-primary text-primary-foreground text-sm font-semibold">
         Start tracking
       </button>
     </form>
@@ -194,17 +194,17 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
   if (formOnly) return formEl;
 
   return (
-    <div className="p-4 sm:p-5 rounded-2xl bg-stone-900/60 border border-stone-800 space-y-4">
+    <div className="p-4 sm:p-5 rounded-2xl bg-card/60 border border-border space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={expanded} disabled={libraryView} className="min-w-0 text-xs font-mono uppercase tracking-wider text-stone-400 font-semibold flex items-center gap-1.5 text-left">
-          <BookOpen className="w-4 h-4 shrink-0 text-amber-400" /> Currently Reading
-          <span className="text-amber-400">{reads.length}</span>
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={expanded} disabled={libraryView} className="min-w-0 text-xs font-mono uppercase tracking-wider text-muted-foreground font-semibold flex items-center gap-1.5 text-left">
+          <BookOpen className="w-4 h-4 shrink-0 text-primary" /> Currently Reading
+          <span className="text-primary">{reads.length}</span>
           {!libraryView && <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${expanded ? 'rotate-180' : ''}`} />}
         </button>
         {!libraryView && <button
           type="button"
           onClick={() => setAdding((a) => !a)}
-          className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold"
+          className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary-soft border border-primary/30 text-xs font-semibold"
         >
           <Plus className="w-3.5 h-3.5" /> {adding ? 'Cancel' : 'Add book'}
         </button>}
@@ -214,27 +214,27 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
       {error && <p role="alert" className="dark text-sm text-destructive">{error}</p>}
 
       {expanded && reads.length === 0 && !adding && (
-        <p className="text-xs text-stone-500">Add a book you're reading now to see your progress and when you'll likely finish.</p>
+        <p className="text-xs text-foreground-subtle">Add a book you're reading now to see your progress and when you'll likely finish.</p>
       )}
 
       {expanded && reads.map((r) => {
         const p = computeProgress(r, today);
         return (
-          <div key={r.id} className="p-3 rounded-xl bg-stone-950/60 border border-stone-800 space-y-2.5">
+          <div key={r.id} className="p-3 rounded-xl bg-background/60 border border-border space-y-2.5">
             <div className="flex items-start justify-between gap-2">
-              {r.coverUrl && <img src={r.coverUrl} alt="" className="w-9 h-12 object-cover rounded border border-stone-800 shrink-0" />}
+              {r.coverUrl && <img src={r.coverUrl} alt="" className="w-9 h-12 object-cover rounded border border-border shrink-0" />}
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-serif font-bold text-stone-100 truncate">{r.title}</div>
-                <div className="text-[11px] text-stone-400 truncate">{r.author} · started {fmt(r.startDate)}</div>
+                <div className="text-sm font-serif font-bold text-foreground truncate">{r.title}</div>
+                <div className="text-[11px] text-muted-foreground truncate">{r.author} · started {fmt(r.startDate)}</div>
               </div>
-              <button type="button" title="Remove" onClick={() => setReads((rs) => rs.filter((x) => x.id !== r.id))} className="p-1.5 rounded-lg text-stone-500 hover:text-rose-300 hover:bg-rose-500/10">
+              <button type="button" title="Remove" onClick={() => setReads((rs) => rs.filter((x) => x.id !== r.id))} className="p-1.5 rounded-lg text-foreground-subtle hover:text-rose-300 hover:bg-rose-500/10">
                 <Trash2 className="w-4 h-4" />
               </button>
             </div>
-            <div className="h-2.5 bg-stone-900 rounded-full overflow-hidden border border-stone-800">
-              <div className="h-full bg-gradient-to-r from-amber-500 to-amber-400 transition-all" style={{ width: `${p.percent}%` }} />
+            <div className="h-2.5 bg-card rounded-full overflow-hidden border border-border">
+              <div className="h-full bg-gradient-to-r from-primary to-primary transition-all" style={{ width: `${p.percent}%` }} />
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-stone-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-muted-foreground">
               {p.unit === 'audiobook' ? (() => {
                 const totalMin = Math.max(1, r.totalMinutes || 1);
                 const curMin = Math.min(totalMin, Math.max(0, r.currentMinutes ?? 0));
@@ -248,7 +248,7 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
                         aria-label={`Current hours for ${r.title}`}
                         value={curH}
                         onChange={(hours) => updateMinutes(r, hours * 60 + curM)}
-                        className="w-12 px-1.5 py-1 rounded-md bg-stone-900 border border-stone-800 text-stone-100"
+                        className="w-12 px-1.5 py-1 rounded-md bg-card border border-border text-foreground"
                       />
                       <span>h</span>
                       <ProgressNumberInput
@@ -257,13 +257,13 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
                         aria-label={`Current minutes for ${r.title}`}
                         value={curM}
                         onChange={(minutes) => updateMinutes(r, curH * 60 + minutes)}
-                        className="w-12 px-1.5 py-1 rounded-md bg-stone-900 border border-stone-800 text-stone-100"
+                        className="w-12 px-1.5 py-1 rounded-md bg-card border border-border text-foreground"
                       />
-                      <span>m / {formatDuration(totalMin)} <span className="text-amber-400 font-semibold">({p.percent}%)</span></span>
+                      <span>m / {formatDuration(totalMin)} <span className="text-primary font-semibold">({p.percent}%)</span></span>
                     </div>
                     <span className="flex items-center gap-1">
                       {([[15, '+15m'], [30, '+30m'], [60, '+1h']] as const).map(([mins, label]) => (
-                        <button key={mins} type="button" aria-label={`Add ${label} to ${r.title}`} onClick={() => updateMinutes(r, curMin + mins)} className="px-2 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30">{label}</button>
+                        <button key={mins} type="button" aria-label={`Add ${label} to ${r.title}`} onClick={() => updateMinutes(r, curMin + mins)} className="px-2 py-1 rounded-md bg-primary/10 hover:bg-primary/20 text-primary-soft border border-primary/30">{label}</button>
                       ))}
                     </span>
                     <span>Listening ~{formatDuration(p.unitPace)}/day</span>
@@ -278,13 +278,13 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
                       aria-label={`Current percent for ${r.title}`}
                       value={Math.min(100, Math.max(0, Math.round(r.percentRead ?? 0)))}
                       onChange={(percent) => updatePercent(r, percent)}
-                      className="w-16 px-2 py-1 rounded-md bg-stone-900 border border-stone-800 text-stone-100"
+                      className="w-16 px-2 py-1 rounded-md bg-card border border-border text-foreground"
                     />
-                    <span className="text-amber-400 font-semibold">% completed</span>
+                    <span className="text-primary font-semibold">% completed</span>
                   </label>
                   <span className="flex items-center gap-1">
                     {[5, 10, 20].map((n) => (
-                      <button key={n} type="button" aria-label={`Add ${n}% to ${r.title}`} onClick={() => updatePercent(r, (r.percentRead ?? 0) + n)} className="px-2 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30">+{n}%</button>
+                      <button key={n} type="button" aria-label={`Add ${n}% to ${r.title}`} onClick={() => updatePercent(r, (r.percentRead ?? 0) + n)} className="px-2 py-1 rounded-md bg-primary/10 hover:bg-primary/20 text-primary-soft border border-primary/30">+{n}%</button>
                     ))}
                   </span>
                   <span>Reading ~{p.unitPace}%/day</span>
@@ -304,9 +304,9 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
                           ...(nextPage > 0 ? { lastProgressDate: today, progressDates: recordProgressDate(r.progressDates, today, r.lastProgressDate) } : {}),
                         });
                       }}
-                      className="w-16 px-2 py-1 rounded-md bg-stone-900 border border-stone-800 text-stone-100"
+                      className="w-16 px-2 py-1 rounded-md bg-card border border-border text-foreground"
                     />
-                    / {r.totalPages} <span className="text-amber-400 font-semibold">({p.percent}%)</span>
+                    / {r.totalPages} <span className="text-primary font-semibold">({p.percent}%)</span>
                   </label>
                   <span className="flex items-center gap-1">
                     {[10, 25, 50].map((n) => (
@@ -315,7 +315,7 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
                         type="button"
                         aria-label={`Add ${n} pages to ${r.title}`}
                         onClick={() => update(r.id, { currentPage: Math.min(r.totalPages, r.currentPage + n), lastProgressDate: today, progressDates: recordProgressDate(r.progressDates, today, r.lastProgressDate) })}
-                        className="px-2 py-1 rounded-md bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                        className="px-2 py-1 rounded-md bg-primary/10 hover:bg-primary/20 text-primary-soft border border-primary/30"
                       >
                         +{n}
                       </button>
@@ -331,14 +331,14 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
               if (!n) return null;
               const targetLabel =
                 p.unit === 'audiobook'
-                  ? <>Listen <strong className="text-stone-200">~{formatDuration(Math.max(1, Math.ceil((n.pagesPerDay / Math.max(1, r.totalPages)) * (r.totalMinutes || 60))))}/day</strong></>
+                  ? <>Listen <strong className="text-foreground">~{formatDuration(Math.max(1, Math.ceil((n.pagesPerDay / Math.max(1, r.totalPages)) * (r.totalMinutes || 60))))}/day</strong></>
                   : p.unit === 'percent'
-                  ? <>Read <strong className="text-stone-200">~{Math.max(1, Math.ceil((n.pagesPerDay / Math.max(1, r.totalPages)) * 100))}%/day</strong></>
-                  : <>Read <strong className="text-stone-200">{n.pagesPerDay} pages/day</strong></>;
-              return <p className="text-[11px] text-stone-400">{targetLabel} to finish as <span style={{ color: n.archetype.accentHex }}>{n.archetype.badgeEmoji} {n.archetype.name}</span></p>;
+                  ? <>Read <strong className="text-foreground">~{Math.max(1, Math.ceil((n.pagesPerDay / Math.max(1, r.totalPages)) * 100))}%/day</strong></>
+                  : <>Read <strong className="text-foreground">{n.pagesPerDay} pages/day</strong></>;
+              return <p className="text-[11px] text-muted-foreground">{targetLabel} to finish as <span style={{ color: n.archetype.accentHex }}>{n.archetype.badgeEmoji} {n.archetype.name}</span></p>;
             })()}
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs text-stone-300">
+              <span className="text-xs text-foreground-soft">
                 {p.estimatedFinish
                   ? p.remaining === 0
                     ? p.unit === 'audiobook' ? 'All listened!' : p.unit === 'percent' ? '100% completed!' : 'All pages read!'
@@ -357,7 +357,7 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
                 <textarea className={input} rows={2} placeholder="Final thoughts or a favourite quote (optional)" value={finishing.review} onChange={(e) => setFinishing({ ...finishing, review: e.target.value })} />
                 <div className="flex justify-end gap-2">
                   <Button variant="ghost" size="sm" className="dark" onClick={() => setFinishing(null)}>Cancel</Button>
-                  <button type="button" onClick={() => { finish(r, finishing.rating, finishing.review.trim()); setFinishing(null); }} className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 text-xs font-semibold">Save & celebrate</button>
+                  <button type="button" onClick={() => { finish(r, finishing.rating, finishing.review.trim()); setFinishing(null); }} className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-primary-foreground text-xs font-semibold">Save & celebrate</button>
                 </div>
               </div>
             )}

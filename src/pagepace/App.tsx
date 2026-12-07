@@ -316,7 +316,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0f1117] text-stone-100 flex flex-col font-sans">
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
       <Navbar
         currentTab={currentTab}
         onTabChange={(tab) => {
@@ -337,17 +337,17 @@ export default function App() {
           <div className="space-y-6">
             {(() => { const t = currentReaderType(books, new Date().toLocaleDateString('en-CA')); return (
               <button type="button" onClick={() => setCurrentTab('codex')} className="text-left">
-                <h1 className="text-xl sm:text-2xl font-serif font-bold text-stone-100">
+                <h1 className="text-xl sm:text-2xl font-serif font-bold text-foreground">
                   {greeting(new Date().getHours())}{t ? <>, <span style={{ color: t.archetype.accentHex }}>{t.archetype.name} {t.archetype.badgeEmoji}</span></> : ', reader'}
                 </h1>
-                {t && <p className="text-xs text-stone-400 italic mt-0.5">“{t.archetype.tagline}”</p>}
+                {t && <p className="text-xs text-muted-foreground italic mt-0.5">“{t.archetype.tagline}”</p>}
               </button>
             ); })()}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-              <button type="button" onClick={() => setCurrentTab('year')} className="min-w-0 text-left p-4 rounded-2xl bg-stone-900/60 border border-stone-800 hover:border-amber-500/40 transition-colors">
-                <div className="text-[11px] font-mono uppercase tracking-wider text-stone-500">Books read in {new Date().getFullYear()}</div>
-                <div className="text-3xl font-serif font-bold text-amber-400 mt-1">{statsBooks.filter((b) => (b.finishDate || '').startsWith(String(new Date().getFullYear()))).length}</div>
-                <div className="text-[11px] text-stone-500 mt-1">See goals & progress →</div>
+              <button type="button" onClick={() => setCurrentTab('year')} className="min-w-0 text-left p-4 rounded-2xl bg-card/60 border border-border hover:border-primary/40 transition-colors">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-foreground-subtle">Books read in {new Date().getFullYear()}</div>
+                <div className="text-3xl font-serif font-bold text-primary mt-1">{statsBooks.filter((b) => (b.finishDate || '').startsWith(String(new Date().getFullYear()))).length}</div>
+                <div className="text-[11px] text-foreground-subtle mt-1">See goals & progress →</div>
               </button>
               <div className="min-w-0">
                 <StreakWidget books={statsBooks} goals={goals} onOpenYear={() => setCurrentTab('year')} />
@@ -379,10 +379,10 @@ export default function App() {
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-serif font-bold text-stone-100">
+                <h1 className="text-2xl sm:text-3xl font-serif font-bold text-foreground">
                   Your Reading Archive
                 </h1>
-                <p className="text-stone-400 text-xs sm:text-sm mt-1">
+                <p className="text-muted-foreground text-xs sm:text-sm mt-1">
                   Search, sort and shelve your books. Add notes and favourite quotes from the Edit button.
                 </p>
               </div>
@@ -391,15 +391,15 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsShareCardOpen(true)}
-                  className="px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5"
+                  className="px-3.5 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary-soft border border-primary/30 font-semibold text-xs sm:text-sm transition-colors flex items-center gap-1.5"
                 >
-                  <Share2 className="w-4 h-4 text-amber-400" />
+                  <Share2 className="w-4 h-4 text-primary" />
                   <span>Share Card</span>
                 </button>
                 <button
                   type="button"
                   onClick={openTrack}
-                  className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs sm:text-sm transition-colors"
+                  className="px-4 py-2 rounded-xl bg-primary hover:bg-primary text-primary-foreground font-bold text-xs sm:text-sm transition-colors"
                 >
                   + Track New Book
                 </button>
@@ -469,7 +469,7 @@ export default function App() {
         )}
         {currentTab === 'year' && (
           <div className="space-y-6 mt-6">
-            <h2 className="text-sm font-mono uppercase tracking-wider text-stone-300 font-semibold px-1">🏆 Badges & Achievements</h2>
+            <h2 className="text-sm font-mono uppercase tracking-wider text-foreground-soft font-semibold px-1">🏆 Badges & Achievements</h2>
             <ReaderTypeCard books={books} today={new Date().toLocaleDateString('en-CA')} onOpenCollection={() => {}} />
             <ReadingBadgesGuide ctx={readingCtx} onBirthday={setBirthday} />
             <LibraryAchievementsGuide />
@@ -484,14 +484,14 @@ export default function App() {
           <div className="space-y-6">
             <div className="space-y-3">
           {/* Quick Action Pill: Share Archetype Card */}
-          <div className="flex items-center justify-between text-xs text-stone-400 px-1">
-            <span className="text-[11px] font-mono text-stone-500 uppercase tracking-wider">
+          <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
+            <span className="text-[11px] font-mono text-foreground-subtle uppercase tracking-wider">
               Calculates Dynamic Pace & Archetype
             </span>
             <button
               type="button"
               onClick={() => setIsShareCardOpen(true)}
-              className="text-xs text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1.5 transition-colors group"
+              className="text-xs text-primary hover:text-primary-soft font-semibold flex items-center gap-1.5 transition-colors group"
             >
               <Share2 className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
               <span>Share My Archetype Card →</span>
@@ -503,26 +503,26 @@ export default function App() {
             <PaceSimulator />
 
                 {/* Quick Archetype Preview Explainer */}
-                <div className="p-6 rounded-2xl bg-stone-900/50 border border-stone-800 space-y-4">
-                  <h3 className="text-sm font-mono uppercase tracking-wider text-stone-300 font-semibold flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-400" />
+                <div className="p-6 rounded-2xl bg-card/50 border border-border space-y-4">
+                  <h3 className="text-sm font-mono uppercase tracking-wider text-foreground-soft font-semibold flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-primary" />
                     How Archetypes Are Assigned
                   </h3>
-                  <div className="space-y-2.5 text-xs text-stone-400 leading-relaxed font-sans">
-                    <div className="p-3 rounded-xl bg-stone-950 border border-stone-800 space-y-1">
-                      <div className="font-mono text-stone-300 font-medium">Elapsed Days Formula:</div>
-                      <code className="text-amber-400 font-mono block">Finish Date - Start Date + 1</code>
-                      <span className="text-[11px] text-stone-500">Same-day read counts as 1 day minimum.</span>
+                  <div className="space-y-2.5 text-xs text-muted-foreground leading-relaxed font-sans">
+                    <div className="p-3 rounded-xl bg-background border border-border space-y-1">
+                      <div className="font-mono text-foreground-soft font-medium">Elapsed Days Formula:</div>
+                      <code className="text-primary font-mono block">Finish Date - Start Date + 1</code>
+                      <span className="text-[11px] text-foreground-subtle">Same-day read counts as 1 day minimum.</span>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-stone-950 border border-stone-800 space-y-1">
-                      <div className="font-mono text-stone-300 font-medium">Velocity Calculation:</div>
-                      <code className="text-amber-400 font-mono block">PPD = Total Pages / Elapsed Days</code>
+                    <div className="p-3 rounded-xl bg-background border border-border space-y-1">
+                      <div className="font-mono text-foreground-soft font-medium">Velocity Calculation:</div>
+                      <code className="text-primary font-mono block">PPD = Total Pages / Elapsed Days</code>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-stone-950 border border-stone-800 space-y-1">
-                      <div className="font-mono text-stone-300 font-medium">0.1 Precision Rating Scale:</div>
-                      <span className="text-stone-300">Supports fine increments (e.g. 3.7, 4.3, 4.8, 5.0) for book connoisseurs.</span>
+                    <div className="p-3 rounded-xl bg-background border border-border space-y-1">
+                      <div className="font-mono text-foreground-soft font-medium">0.1 Precision Rating Scale:</div>
+                      <span className="text-foreground-soft">Supports fine increments (e.g. 3.7, 4.3, 4.8, 5.0) for book connoisseurs.</span>
                     </div>
                   </div>
                 </div>
@@ -551,12 +551,12 @@ export default function App() {
       {/* Client-Side CSV Import Modal (Goodreads & Custom Spreadsheets) */}
       {unlocked && (
         <div role="dialog" aria-label="New reader type unlocked" className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setUnlocked(null)}>
-          <div className="max-w-sm w-full rounded-2xl bg-stone-900 border p-6 text-center space-y-3" style={{ borderColor: unlocked.accentHex }} onClick={(e) => e.stopPropagation()}>
-            <p className="text-[11px] font-mono uppercase tracking-wider text-amber-400">New reader type unlocked</p>
+          <div className="max-w-sm w-full rounded-2xl bg-card border p-6 text-center space-y-3" style={{ borderColor: unlocked.accentHex }} onClick={(e) => e.stopPropagation()}>
+            <p className="text-[11px] font-mono uppercase tracking-wider text-primary">New reader type unlocked</p>
             <div className="text-6xl" aria-hidden>{unlocked.badgeEmoji}</div>
             <h2 className="font-serif text-2xl font-bold" style={{ color: unlocked.accentHex }}>{unlocked.name}</h2>
-            <p className="text-sm text-stone-300 italic">“{unlocked.tagline}”</p>
-            <p className="text-xs text-stone-400">{new Set([...books.map((b) => b.archetypeId)]).size} / {Object.keys(ARCHETYPES).length} collected</p>
+            <p className="text-sm text-foreground-soft italic">“{unlocked.tagline}”</p>
+            <p className="text-xs text-muted-foreground">{new Set([...books.map((b) => b.archetypeId)]).size} / {Object.keys(ARCHETYPES).length} collected</p>
             <div className="flex gap-2 justify-center pt-2">
               <Button variant="ghost" onClick={() => setUnlocked(null)}>Nice!</Button>
               <Button onClick={() => { setUnlocked(null); setCurrentTab('codex'); }}>See collection</Button>
@@ -581,26 +581,26 @@ export default function App() {
       />
 
       {/* Footer */}
-      <footer className="border-t border-stone-800/80 py-8 text-center text-xs text-stone-500 space-y-4">
-        <div className="flex items-center justify-center gap-2 flex-wrap text-[11px] text-stone-400 font-mono">
+      <footer className="border-t border-border/80 py-8 text-center text-xs text-foreground-subtle space-y-4">
+        <div className="flex items-center justify-center gap-2 flex-wrap text-[11px] text-muted-foreground font-mono">
           <StorageBadge />
         </div>
 
         <p className="font-serif">
           PagePace • Gamified Book Tracking & Reading Velocity Archetypes
         </p>
-        <p className="text-[11px] text-stone-600">
+        <p className="text-[11px] text-foreground-faint">
           Designed with love for Bedtime Tasters, Book Sommeliers, Cozy Lounge Readers, Steady Cruisers, Momentum Builders, Speed Readers, and Narrative Comets alike.
         </p>
       </footer>
       {selectedBook && !certEditing && createPortal(
         <div role="dialog" aria-modal="true" aria-label="Book completion certificate" className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm" onClick={() => setSelectedBook(null)}>
-          <div className="w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-stone-950 border border-stone-800 p-3 sm:p-4 space-y-3" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-background border border-border p-3 sm:p-4 space-y-3" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between gap-2 text-xs px-1">
-              <span className="font-mono uppercase tracking-wider text-amber-400 flex items-center gap-1.5 font-semibold"><Award className="w-4 h-4" />Completion Certificate</span>
+              <span className="font-mono uppercase tracking-wider text-primary flex items-center gap-1.5 font-semibold"><Award className="w-4 h-4" />Completion Certificate</span>
               <div className="flex items-center gap-2">
-                <button type="button" onClick={() => setCertEditing(true)} className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold">Edit book</button>
-                <button type="button" aria-label="Close certificate" onClick={() => setSelectedBook(null)} className="px-2 py-1.5 rounded-lg text-stone-400 hover:text-stone-100 hover:bg-stone-800">✕</button>
+                <button type="button" onClick={() => setCertEditing(true)} className="px-3 py-1.5 rounded-lg bg-primary hover:bg-primary text-primary-foreground font-bold">Edit book</button>
+                <button type="button" aria-label="Close certificate" onClick={() => setSelectedBook(null)} className="px-2 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary">✕</button>
               </div>
             </div>
             <CompletionSummaryCard key={selectedBook.id} book={selectedBook} onClose={() => setSelectedBook(null)} onEdit={handleEditBook} onDelete={handleDeleteBook} />
@@ -613,14 +613,14 @@ export default function App() {
       )}
 
       {trackOpen && createPortal(
-        <div className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-stone-950/80 backdrop-blur-sm" onClick={() => setTrackOpen(false)}>
-          <div role="dialog" aria-modal="true" aria-labelledby="track-books-title" onClick={(e) => e.stopPropagation()} className="w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto bg-stone-900 border border-stone-800 rounded-t-3xl sm:rounded-2xl p-5 sm:p-8 space-y-6 animate-in slide-in-from-bottom-8 sm:zoom-in-95 fade-in duration-300">
+        <div className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-background/80 backdrop-blur-sm" onClick={() => setTrackOpen(false)}>
+          <div role="dialog" aria-modal="true" aria-labelledby="track-books-title" onClick={(e) => e.stopPropagation()} className="w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto bg-card border border-border rounded-t-3xl sm:rounded-2xl p-5 sm:p-8 space-y-6 animate-in slide-in-from-bottom-8 sm:zoom-in-95 fade-in duration-300">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h1 id="track-books-title" className="text-2xl sm:text-3xl font-serif font-bold text-stone-100">Track Books</h1>
-                <p className="text-stone-400 text-xs sm:text-sm mt-1">Enter a book, then tick whether you want to read it, are still reading it, or finished it.</p>
+                <h1 id="track-books-title" className="text-2xl sm:text-3xl font-serif font-bold text-foreground">Track Books</h1>
+                <p className="text-muted-foreground text-xs sm:text-sm mt-1">Enter a book, then tick whether you want to read it, are still reading it, or finished it.</p>
               </div>
-              <button type="button" aria-label="Close" onClick={() => setTrackOpen(false)} className="p-2 -m-2 rounded-full text-stone-400 hover:text-stone-100 hover:bg-stone-800"><X className="w-5 h-5" /></button>
+              <button type="button" aria-label="Close" onClick={() => setTrackOpen(false)} className="p-2 -m-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary"><X className="w-5 h-5" /></button>
             </div>
             {queuedStart && <div className="dark flex items-center justify-between gap-2 text-sm text-muted-foreground"><span className="min-w-0 break-words">Starting {queuedStart.title}</span><Button variant="ghost" size="sm" onClick={() => setQueuedStart(undefined)}>Cancel</Button></div>}
                 <BookForm

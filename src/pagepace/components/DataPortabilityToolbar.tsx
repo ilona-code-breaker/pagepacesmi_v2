@@ -108,10 +108,10 @@ export const DataPortabilityToolbar: React.FC<DataPortabilityToolbarProps> = ({
       <button
         type="button"
         onClick={handleExport}
-        className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-200 border border-stone-800 hover:border-stone-700 text-xs font-semibold transition-all shadow-sm active:scale-95"
+        className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-card hover:bg-secondary text-foreground border border-border hover:border-input text-xs font-semibold transition-all shadow-sm active:scale-95"
         title="Download your complete reading history as JSON"
       >
-        <Download className="w-3.5 h-3.5 text-amber-400" />
+        <Download className="w-3.5 h-3.5 text-primary" />
         <span>Export Data</span>
       </button>
 
@@ -119,7 +119,7 @@ export const DataPortabilityToolbar: React.FC<DataPortabilityToolbarProps> = ({
       <button
         type="button"
         onClick={() => fileInputRef.current?.click()}
-        className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-200 border border-stone-800 hover:border-stone-700 text-xs font-semibold transition-all shadow-sm active:scale-95"
+        className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-card hover:bg-secondary text-foreground border border-border hover:border-input text-xs font-semibold transition-all shadow-sm active:scale-95"
         title="Import reading history from a PagePace JSON backup"
       >
         <Upload className="w-3.5 h-3.5 text-emerald-400" />
@@ -130,7 +130,7 @@ export const DataPortabilityToolbar: React.FC<DataPortabilityToolbarProps> = ({
       <button
         type="button"
         onClick={() => setIsCsvModalOpen(true)}
-        className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-stone-200 border border-stone-800 hover:border-stone-700 text-xs font-semibold transition-all shadow-sm active:scale-95"
+        className="flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-card hover:bg-secondary text-foreground border border-border hover:border-input text-xs font-semibold transition-all shadow-sm active:scale-95"
         title="Import books from Goodreads CSV or custom spreadsheet"
       >
         <FileSpreadsheet className="w-3.5 h-3.5 text-sky-400" />
@@ -160,21 +160,21 @@ export const DataPortabilityToolbar: React.FC<DataPortabilityToolbarProps> = ({
       {/* Error Alert Modal */}
       {errorMessage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-md bg-stone-900 border border-rose-500/40 rounded-2xl shadow-2xl p-6 space-y-4">
+          <div className="relative w-full max-w-md bg-card border border-rose-500/40 rounded-2xl shadow-2xl p-6 space-y-4">
             <div className="flex items-center gap-3 text-rose-400">
               <div className="p-2 rounded-xl bg-rose-500/10">
                 <AlertTriangle className="w-5 h-5" />
               </div>
-              <h4 className="text-base font-bold text-stone-100">Import Failed</h4>
+              <h4 className="text-base font-bold text-foreground">Import Failed</h4>
             </div>
-            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed font-sans">
+            <p className="text-xs sm:text-sm text-foreground-soft leading-relaxed font-sans">
               {errorMessage}
             </p>
             <div className="pt-2 flex justify-end">
               <button
                 type="button"
                 onClick={() => setErrorMessage(null)}
-                className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-semibold transition-colors"
+                className="px-4 py-2 rounded-xl bg-secondary hover:bg-surface-raised text-foreground text-xs font-semibold transition-colors"
               >
                 Dismiss
               </button>
@@ -186,17 +186,17 @@ export const DataPortabilityToolbar: React.FC<DataPortabilityToolbarProps> = ({
       {/* Confirmation Overwrite Modal for JSON */}
       {pendingImport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-md bg-stone-900 border border-amber-500/30 rounded-2xl shadow-2xl p-6 space-y-5">
+          <div className="relative w-full max-w-md bg-card border border-primary/30 rounded-2xl shadow-2xl p-6 space-y-5">
             <div className="flex items-start justify-between">
-              <div className="flex items-center gap-3 text-amber-400">
-                <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20">
-                  <AlertTriangle className="w-5 h-5 text-amber-400" />
+              <div className="flex items-center gap-3 text-primary">
+                <div className="p-2.5 rounded-xl bg-primary/10 border border-primary/20">
+                  <AlertTriangle className="w-5 h-5 text-primary" />
                 </div>
                 <div>
-                  <h4 className="text-base font-bold text-stone-100">
+                  <h4 className="text-base font-bold text-foreground">
                     Confirm Data Import
                   </h4>
-                  <div className="text-[11px] text-stone-400 font-mono">
+                  <div className="text-[11px] text-muted-foreground font-mono">
                     {pendingImport.fileName}
                   </div>
                 </div>
@@ -204,21 +204,21 @@ export const DataPortabilityToolbar: React.FC<DataPortabilityToolbarProps> = ({
               <button
                 type="button"
                 onClick={() => setPendingImport(null)}
-                className="p-1 rounded-lg text-stone-400 hover:text-stone-200"
+                className="p-1 rounded-lg text-muted-foreground hover:text-foreground"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Warning Message */}
-            <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-stone-300 space-y-2">
-              <p className="font-semibold text-amber-300">
+            <div className="p-3.5 rounded-xl bg-primary/10 border border-primary/20 text-xs text-foreground-soft space-y-2">
+              <p className="font-semibold text-primary-soft">
                 Importing will overwrite your current saved data. Proceed?
               </p>
-              <div className="font-mono text-[11px] text-stone-400 space-y-0.5">
+              <div className="font-mono text-[11px] text-muted-foreground space-y-0.5">
                 <div>• New Books: <strong>{pendingImport.books.length}</strong></div>
                 <div>• Monthly Goals: <strong>{Object.keys(pendingImport.goals).length}</strong></div>
-                {(() => { const l = (pendingImport.lists || {}) as Record<string, unknown>; const n = (k: string) => (Array.isArray(l[k]) ? (l[k] as unknown[]).length : null); const rows: [string, number | null][] = [['In progress', n('pagepace_current_reads')], ['Want to read', n('pagepace_want_to_read_v1')], ['Dropped', n('pagepace_dropped_reads_v1')]]; return pendingImport.lists ? (<>{rows.map(([label, c]) => <div key={label}>• {label}: <strong>{c ?? 0}</strong></div>)}<div>• Yearly Goals: <strong>{l['pagepace_yearly_goals_v1'] ? 'included' : 'none'}</strong></div></>) : <div className="text-stone-500">• Older backup: In progress, Want to read and Dropped lists stay unchanged</div>; })()}
+                {(() => { const l = (pendingImport.lists || {}) as Record<string, unknown>; const n = (k: string) => (Array.isArray(l[k]) ? (l[k] as unknown[]).length : null); const rows: [string, number | null][] = [['In progress', n('pagepace_current_reads')], ['Want to read', n('pagepace_want_to_read_v1')], ['Dropped', n('pagepace_dropped_reads_v1')]]; return pendingImport.lists ? (<>{rows.map(([label, c]) => <div key={label}>• {label}: <strong>{c ?? 0}</strong></div>)}<div>• Yearly Goals: <strong>{l['pagepace_yearly_goals_v1'] ? 'included' : 'none'}</strong></div></>) : <div className="text-foreground-subtle">• Older backup: In progress, Want to read and Dropped lists stay unchanged</div>; })()}
                 <div>• Current Books to be replaced: <strong>{books.length}</strong></div>
               </div>
             </div>
@@ -228,14 +228,14 @@ export const DataPortabilityToolbar: React.FC<DataPortabilityToolbarProps> = ({
               <button
                 type="button"
                 onClick={() => setPendingImport(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-stone-400 hover:text-stone-200 hover:bg-stone-800 transition-colors"
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirmImport}
-                className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold transition-all shadow-md active:scale-95 flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-primary hover:bg-primary text-primary-foreground text-xs font-bold transition-all shadow-md active:scale-95 flex items-center gap-1.5"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 Proceed & Overwrite

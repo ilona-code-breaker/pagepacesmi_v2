@@ -97,7 +97,7 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
         );
       case 'ahead':
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary/10 border border-primary/30 px-3 py-1 rounded-full">
             <Flame className="w-3.5 h-3.5" />
             Ahead of Schedule 🔥
           </span>
@@ -111,14 +111,14 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
         );
       case 'behind':
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-soft bg-primary/10 border border-primary/30 px-3 py-1 rounded-full">
             <Clock className="w-3.5 h-3.5" />
             Pick Up the Pace
           </span>
         );
       case 'past_missed':
         return (
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-400 bg-stone-800 px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground bg-secondary px-3 py-1 rounded-full">
             Month Concluded
           </span>
         );
@@ -132,23 +132,23 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
       </div>
 
       {/* Month Navigation & Target Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-stone-900/70 border border-stone-800 backdrop-blur-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-card/70 border border-border backdrop-blur-sm">
         {/* Month Selector Buttons */}
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={handlePrevMonth}
-            className="p-2 rounded-xl bg-stone-950 border border-stone-800 text-stone-400 hover:text-stone-200 hover:border-stone-700 transition-colors"
+            className="p-2 rounded-xl bg-background border border-border text-muted-foreground hover:text-foreground hover:border-input transition-colors"
             title="Previous Month"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
 
           <div className="px-3 py-1 text-center min-w-[160px]">
-            <h2 className="text-xl sm:text-2xl font-serif font-bold text-stone-100">
+            <h2 className="text-xl sm:text-2xl font-serif font-bold text-foreground">
               {progress.monthLabel}
             </h2>
-            <div className="text-[11px] text-stone-400 font-mono mt-0.5">
+            <div className="text-[11px] text-muted-foreground font-mono mt-0.5">
               {progress.isCurrentMonth ? (
                 <span>Day {progress.currentDayOfMonth} of {progress.totalDaysInMonth} · {progress.daysRemaining} days left</span>
               ) : progress.isPastMonth ? (
@@ -162,7 +162,7 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
           <button
             type="button"
             onClick={handleNextMonth}
-            className="p-2 rounded-xl bg-stone-950 border border-stone-800 text-stone-400 hover:text-stone-200 hover:border-stone-700 transition-colors"
+            className="p-2 rounded-xl bg-background border border-border text-muted-foreground hover:text-foreground hover:border-input transition-colors"
             title="Next Month"
           >
             <ChevronRight className="w-5 h-5" />
@@ -172,7 +172,7 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
             <button
               type="button"
               onClick={() => setSelectedMonthKey(currentKey)}
-              className="ml-2 text-xs px-2.5 py-1.5 rounded-lg bg-stone-800 text-amber-400 hover:text-amber-300 font-medium transition-colors"
+              className="ml-2 text-xs px-2.5 py-1.5 rounded-lg bg-secondary text-primary hover:text-primary-soft font-medium transition-colors"
             >
               Current Month
             </button>
@@ -182,14 +182,14 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
         {/* Edit Goal & Metric Filter */}
         <div className="flex items-center gap-3 self-start sm:self-auto">
           {/* Metric View Tabs */}
-          <div className="flex items-center gap-1 p-1 bg-stone-950 rounded-xl border border-stone-800">
+          <div className="flex items-center gap-1 p-1 bg-background rounded-xl border border-border">
             <button
               type="button"
               onClick={() => setMetricView('both')}
               className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors ${
                 metricView === 'both'
-                  ? 'bg-stone-800 text-stone-100 shadow-sm'
-                  : 'text-stone-400 hover:text-stone-200'
+                  ? 'bg-secondary text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               Both
@@ -199,8 +199,8 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
               onClick={() => setMetricView('books')}
               className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors ${
                 metricView === 'books'
-                  ? 'bg-stone-800 text-stone-100 shadow-sm'
-                  : 'text-stone-400 hover:text-stone-200'
+                  ? 'bg-secondary text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               Books
@@ -210,8 +210,8 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
               onClick={() => setMetricView('pages')}
               className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-colors ${
                 metricView === 'pages'
-                  ? 'bg-stone-800 text-stone-100 shadow-sm'
-                  : 'text-stone-400 hover:text-stone-200'
+                  ? 'bg-secondary text-foreground shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               Pages
@@ -222,7 +222,7 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
           <button
             type="button"
             onClick={() => setIsEditingGoal(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs sm:text-sm font-semibold transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary border border-primary/30 text-xs sm:text-sm font-semibold transition-colors"
           >
             <Edit3 className="w-3.5 h-3.5" />
             Edit Goal
@@ -233,7 +233,7 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
       {/* Main Goal Progress Dashboard Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column: Visual Progress Card (8 cols) */}
-        <div className="lg:col-span-8 p-6 sm:p-8 rounded-2xl bg-stone-900/80 border border-stone-800 space-y-6 relative overflow-hidden">
+        <div className="lg:col-span-8 p-6 sm:p-8 rounded-2xl bg-card/80 border border-border space-y-6 relative overflow-hidden">
           {/* Subtle Ambient Backing */}
           <div
             className="absolute -top-20 -right-20 w-64 h-64 rounded-full pointer-events-none blur-3xl opacity-20"
@@ -244,11 +244,11 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-stone-400">
-                <Target className="w-4 h-4 text-amber-400" />
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                <Target className="w-4 h-4 text-primary" />
                 Monthly Target Fulfillment
               </div>
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-100 mt-1">
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-foreground mt-1">
                 Progress Overview
               </h3>
             </div>
@@ -259,28 +259,28 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
           <div className="space-y-6 pt-2">
             {/* 1. Books Progress Bar */}
             {(metricView === 'both' || metricView === 'books') && (
-              <div className="p-4 rounded-xl bg-stone-950/70 border border-stone-800 space-y-2.5">
+              <div className="p-4 rounded-xl bg-background/70 border border-border space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-stone-300 flex items-center gap-1.5">
-                    <BookOpen className="w-4 h-4 text-amber-400" />
+                  <span className="font-semibold text-foreground-soft flex items-center gap-1.5">
+                    <BookOpen className="w-4 h-4 text-primary" />
                     Books Completed
                   </span>
                   <div className="font-mono text-sm">
-                    <span className="font-bold text-stone-100">{progress.booksRead}</span>
-                    <span className="text-stone-500"> / {progress.targetBooks} books</span>
-                    <span className="text-amber-400 font-bold ml-2">({progress.booksPercent}%)</span>
+                    <span className="font-bold text-foreground">{progress.booksRead}</span>
+                    <span className="text-foreground-subtle"> / {progress.targetBooks} books</span>
+                    <span className="text-primary font-bold ml-2">({progress.booksPercent}%)</span>
                   </div>
                 </div>
 
                 {/* Progress bar container */}
-                <div className="relative h-3 w-full bg-stone-900 rounded-full overflow-hidden border border-stone-800">
+                <div className="relative h-3 w-full bg-card rounded-full overflow-hidden border border-border">
                   <div
-                    className="h-full bg-gradient-to-r from-amber-500 to-amber-400 rounded-full transition-all duration-700 ease-out"
+                    className="h-full bg-gradient-to-r from-primary to-primary rounded-full transition-all duration-700 ease-out"
                     style={{ width: `${progress.booksPercent}%` }}
                   />
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-stone-500 font-mono">
+                <div className="flex items-center justify-between text-[11px] text-foreground-subtle font-mono">
                   <span>0 books</span>
                   <span>
                     {progress.booksRead >= progress.targetBooks
@@ -294,28 +294,28 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
 
             {/* 2. Pages Progress Bar */}
             {(metricView === 'both' || metricView === 'pages') && (
-              <div className="p-4 rounded-xl bg-stone-950/70 border border-stone-800 space-y-2.5">
+              <div className="p-4 rounded-xl bg-background/70 border border-border space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold text-stone-300 flex items-center gap-1.5">
+                  <span className="font-semibold text-foreground-soft flex items-center gap-1.5">
                     <Layers className="w-4 h-4 text-emerald-400" />
                     Total Pages Read
                   </span>
                   <div className="font-mono text-sm">
-                    <span className="font-bold text-stone-100">{progress.pagesRead.toLocaleString()}</span>
-                    <span className="text-stone-500"> / {progress.targetPages.toLocaleString()} pages</span>
+                    <span className="font-bold text-foreground">{progress.pagesRead.toLocaleString()}</span>
+                    <span className="text-foreground-subtle"> / {progress.targetPages.toLocaleString()} pages</span>
                     <span className="text-emerald-400 font-bold ml-2">({progress.pagesPercent}%)</span>
                   </div>
                 </div>
 
                 {/* Progress bar container */}
-                <div className="relative h-3 w-full bg-stone-900 rounded-full overflow-hidden border border-stone-800">
+                <div className="relative h-3 w-full bg-card rounded-full overflow-hidden border border-border">
                   <div
                     className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-700 ease-out"
                     style={{ width: `${progress.pagesPercent}%` }}
                   />
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-stone-500 font-mono">
+                <div className="flex items-center justify-between text-[11px] text-foreground-subtle font-mono">
                   <span>0 pages</span>
                   <span>
                     {progress.pagesRead >= progress.targetPages
@@ -330,13 +330,13 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
 
           {/* Monthly Intention / Theme Banner */}
           {activeGoal.intention && (
-            <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/20 flex items-start gap-3">
-              <Sparkles className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <div className="p-4 rounded-xl bg-primary/5 border border-primary/20 flex items-start gap-3">
+              <Sparkles className="w-4 h-4 text-primary shrink-0 mt-0.5" />
               <div className="space-y-0.5">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-amber-400/80 font-semibold">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-primary/80 font-semibold">
                   Monthly Reading Intention
                 </div>
-                <p className="text-xs sm:text-sm text-stone-200 italic font-serif">
+                <p className="text-xs sm:text-sm text-foreground italic font-serif">
                   “{activeGoal.intention}”
                 </p>
               </div>
@@ -354,7 +354,7 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
                   <div className="text-xs font-bold text-emerald-300">
                     Congratulations! Goal Completed
                   </div>
-                  <div className="text-xs text-stone-300">
+                  <div className="text-xs text-foreground-soft">
                     You have successfully fulfilled your reading targets for {progress.monthLabel}.
                   </div>
                 </div>
@@ -362,7 +362,7 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
               <button
                 type="button"
                 onClick={handleTriggerCelebration}
-                className="px-3 py-1.5 rounded-lg bg-emerald-500 text-stone-950 font-bold text-xs hover:bg-emerald-400 transition-colors shrink-0"
+                className="px-3 py-1.5 rounded-lg bg-emerald-500 text-primary-foreground font-bold text-xs hover:bg-emerald-400 transition-colors shrink-0"
               >
                 🎉 Confetti
               </button>
@@ -373,24 +373,24 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
         {/* Right Column: Pacing Intelligence & Archetype Link (4 cols) */}
         <div className="lg:col-span-4 space-y-4">
           {/* Pacing Trajectory Card */}
-          <div className="p-6 rounded-2xl bg-stone-900/80 border border-stone-800 space-y-4">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold">
+          <div className="p-6 rounded-2xl bg-card/80 border border-border space-y-4">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-primary font-semibold">
               <Clock className="w-4 h-4" />
               Velocity & Trajectory
             </div>
 
             <div className="space-y-3">
-              <div className="p-3.5 rounded-xl bg-stone-950 border border-stone-800">
-                <div className="text-[11px] text-stone-500 font-medium">Daily Required Pace</div>
-                <div className="text-2xl font-mono font-bold text-amber-400 mt-0.5">
+              <div className="p-3.5 rounded-xl bg-background border border-border">
+                <div className="text-[11px] text-foreground-subtle font-medium">Daily Required Pace</div>
+                <div className="text-2xl font-mono font-bold text-primary mt-0.5">
                   {progress.isGoalMet
                     ? '0.0'
                     : progress.daysRemaining > 0
                     ? progress.requiredPpdForPages.toFixed(1)
                     : 'N/A'}{' '}
-                  <span className="text-xs font-normal text-stone-400">PPD</span>
+                  <span className="text-xs font-normal text-muted-foreground">PPD</span>
                 </div>
-                <p className="text-[11px] text-stone-400 mt-1">
+                <p className="text-[11px] text-muted-foreground mt-1">
                   {progress.isGoalMet
                     ? 'Target already reached! Any extra reading is pure bonus.'
                     : progress.daysRemaining > 0
@@ -399,9 +399,9 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-stone-950 border border-stone-800">
-                <div className="text-[11px] text-stone-500 font-medium">Archetype Velocity Tier</div>
-                <div className="text-base font-bold text-stone-100 mt-0.5 flex items-center gap-2">
+              <div className="p-3.5 rounded-xl bg-background border border-border">
+                <div className="text-[11px] text-foreground-subtle font-medium">Archetype Velocity Tier</div>
+                <div className="text-base font-bold text-foreground mt-0.5 flex items-center gap-2">
                   <span>{ARCHETYPES[progress.projectedArchetypeId]?.badgeEmoji || '✨'}</span>
                   <span>{progress.projectedArchetype}</span>
                   {ARCHETYPES[progress.projectedArchetypeId] && (
@@ -417,17 +417,17 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-stone-400 mt-1">
+                <p className="text-[11px] text-muted-foreground mt-1">
                   Your required reading rate aligns with the{' '}
-                  <strong className="text-stone-300 font-normal">{progress.projectedArchetype}</strong> pace.
+                  <strong className="text-foreground-soft font-normal">{progress.projectedArchetype}</strong> pace.
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-stone-950 border border-stone-800">
-                <div className="text-[11px] text-stone-500 font-medium">Average PPD Logged This Month</div>
-                <div className="text-xl font-mono font-bold text-stone-200 mt-0.5">
+              <div className="p-3.5 rounded-xl bg-background border border-border">
+                <div className="text-[11px] text-foreground-subtle font-medium">Average PPD Logged This Month</div>
+                <div className="text-xl font-mono font-bold text-foreground mt-0.5">
                   {progress.averagePpdAchieved.toFixed(1)}{' '}
-                  <span className="text-xs font-normal text-stone-400">PPD average</span>
+                  <span className="text-xs font-normal text-muted-foreground">PPD average</span>
                 </div>
               </div>
             </div>
@@ -439,10 +439,10 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg font-serif font-bold text-stone-100">
+            <h3 className="text-lg font-serif font-bold text-foreground">
               Completed Volumes in {progress.monthLabel} ({monthBooks.length})
             </h3>
-            <p className="text-xs text-stone-400">
+            <p className="text-xs text-muted-foreground">
               Books with completion dates recorded in {progress.monthLabel}.
             </p>
           </div>
@@ -450,25 +450,25 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
           <button
             type="button"
             onClick={onNavigateToTrack}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-medium transition-colors border border-stone-700"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary hover:bg-surface-raised text-foreground text-xs font-medium transition-colors border border-input"
           >
             + Log Another Read
           </button>
         </div>
 
         {monthBooks.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl bg-stone-900/40 border border-stone-800 space-y-3">
-            <BookOpen className="w-8 h-8 text-stone-600 mx-auto" />
-            <h4 className="text-base font-semibold text-stone-300">
+          <div className="p-8 text-center rounded-2xl bg-card/40 border border-border space-y-3">
+            <BookOpen className="w-8 h-8 text-foreground-faint mx-auto" />
+            <h4 className="text-base font-semibold text-foreground-soft">
               No books finished yet in {progress.monthLabel}
             </h4>
-            <p className="text-xs text-stone-400 max-w-sm mx-auto">
+            <p className="text-xs text-muted-foreground max-w-sm mx-auto">
               Finish a book this month and record its completion date to see it count towards your monthly goal.
             </p>
             <button
               type="button"
               onClick={onNavigateToTrack}
-              className="mt-1 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs transition-colors"
+              className="mt-1 px-4 py-2 rounded-xl bg-primary hover:bg-primary text-primary-foreground font-bold text-xs transition-colors"
             >
               Track Book for {progress.monthLabel}
             </button>
@@ -481,40 +481,40 @@ export const MonthlyGoalTracker: React.FC<MonthlyGoalTrackerProps> = ({
                 <div
                   key={book.id}
                   onClick={() => onSelectBook(book)}
-                  className="p-4 rounded-xl bg-stone-900/80 border border-stone-800 hover:border-stone-700 hover:bg-stone-900 transition-all cursor-pointer space-y-2.5 group shadow-sm flex items-start gap-3.5"
+                  className="p-4 rounded-xl bg-card/80 border border-border hover:border-input hover:bg-card transition-all cursor-pointer space-y-2.5 group shadow-sm flex items-start gap-3.5"
                 >
                   {book.coverUrl ? (
                     <img
                       src={book.coverUrl}
                       alt={book.title}
-                      className="w-11 h-16 object-cover rounded-lg shadow-md border border-stone-700 shrink-0"
+                      className="w-11 h-16 object-cover rounded-lg shadow-md border border-input shrink-0"
                     />
                   ) : (
-                    <div className="w-11 h-16 bg-stone-950 rounded-lg border border-stone-800 flex items-center justify-center shrink-0 text-stone-500">
+                    <div className="w-11 h-16 bg-background rounded-lg border border-border flex items-center justify-center shrink-0 text-foreground-subtle">
                       <BookOpen className="w-5 h-5" />
                     </div>
                   )}
 
                   <div className="min-w-0 flex-1 space-y-1.5">
-                    <div className="flex items-center justify-between text-xs text-stone-400">
-                      <span className="font-semibold text-stone-300 flex items-center gap-1">
+                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                      <span className="font-semibold text-foreground-soft flex items-center gap-1">
                         {arch.badgeEmoji} {arch.shortName}
                       </span>
-                      <span className="font-mono text-amber-400 font-bold">
+                      <span className="font-mono text-primary font-bold">
                         ★ {book.rating.toFixed(1)}
                       </span>
                     </div>
 
                     <div>
-                      <h5 className="font-serif font-bold text-stone-100 group-hover:text-amber-300 transition-colors line-clamp-1 text-sm">
+                      <h5 className="font-serif font-bold text-foreground group-hover:text-primary-soft transition-colors line-clamp-1 text-sm">
                         {book.title}
                       </h5>
                       {book.author && (
-                        <p className="text-xs text-stone-400 mt-0.5 line-clamp-1">by {book.author}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5 line-clamp-1">by {book.author}</p>
                       )}
                     </div>
 
-                    <div className="pt-1.5 border-t border-stone-800/80 flex items-center justify-between text-[11px] text-stone-400 font-mono">
+                    <div className="pt-1.5 border-t border-border/80 flex items-center justify-between text-[11px] text-muted-foreground font-mono">
                       <span>{book.totalPages} pages</span>
                       <span>{book.ppd.toFixed(1)} PPD</span>
                     </div>

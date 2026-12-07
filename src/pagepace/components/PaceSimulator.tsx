@@ -51,131 +51,131 @@ export const PaceSimulator: React.FC = () => {
   const targets = calcTargetDays(testPages);
 
   return (
-      <div className="p-6 sm:p-8 rounded-2xl bg-stone-900/90 border border-amber-500/20 space-y-6">
+      <div className="p-6 sm:p-8 rounded-2xl bg-card/90 border border-primary/20 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold mb-1">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-1">
               <Calculator className="w-4 h-4" />
               Interactive Pace Simulator (7 Tiers)
             </div>
-            <h3 className="text-xl font-serif font-bold text-stone-100">
+            <h3 className="text-xl font-serif font-bold text-foreground">
               What Duration Yields Which Archetype?
             </h3>
-            <p className="text-xs sm:text-sm text-stone-400">
+            <p className="text-xs sm:text-sm text-muted-foreground">
               Plan your next read or find out how many days you need for each archetype tier.
             </p>
           </div>
 
-          <div className="flex items-center gap-3 bg-stone-950 p-2 rounded-xl border border-stone-800">
-            <span className="text-xs text-stone-400 font-medium pl-2">Book Length:</span>
+          <div className="flex items-center gap-3 bg-background p-2 rounded-xl border border-border">
+            <span className="text-xs text-muted-foreground font-medium pl-2">Book Length:</span>
             <input
               type="number"
               min={50}
               max={2500}
               value={testPages}
               onChange={(e) => setTestPages(Math.max(10, parseInt(e.target.value, 10) || 10))}
-              className="w-24 px-3 py-1.5 rounded-lg bg-stone-900 border border-stone-700 text-amber-400 font-mono font-bold text-sm text-center focus:outline-none focus:border-amber-400"
+              className="w-24 px-3 py-1.5 rounded-lg bg-card border border-input text-primary font-mono font-bold text-sm text-center focus:outline-none focus:border-primary"
             />
-            <span className="text-xs text-stone-500 pr-2">pages</span>
+            <span className="text-xs text-foreground-subtle pr-2">pages</span>
           </div>
         </div>
 
         {/* Breakdown across all 7 tiers */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
           {/* Tier 7: Narrative Comet */}
-          <div className="p-4 rounded-xl bg-stone-950 border border-rose-500/30 space-y-1.5">
+          <div className="p-4 rounded-xl bg-background border border-rose-500/30 space-y-1.5">
             <div className="text-xs font-mono text-rose-400 font-semibold flex items-center gap-1">
               <span>💥 Narrative Comet</span>
-              <span className="text-[10px] text-stone-500">(125+ PPD)</span>
+              <span className="text-[10px] text-foreground-subtle">(125+ PPD)</span>
             </div>
-            <div className="text-xl font-mono font-bold text-stone-100">
+            <div className="text-xl font-mono font-bold text-foreground">
               1 to {targets.cometDaysMax} days
             </div>
-            <div className="text-[11px] text-stone-400">
+            <div className="text-[11px] text-muted-foreground">
               Blaze through in ≤ {targets.cometDaysMax} day{targets.cometDaysMax === 1 ? '' : 's'}
             </div>
           </div>
 
           {/* Tier 6: Speed Reader */}
-          <div className="p-4 rounded-xl bg-stone-950 border border-amber-500/30 space-y-1.5">
-            <div className="text-xs font-mono text-amber-400 font-semibold flex items-center gap-1">
+          <div className="p-4 rounded-xl bg-background border border-primary/30 space-y-1.5">
+            <div className="text-xs font-mono text-primary font-semibold flex items-center gap-1">
               <span>⚡ Speed Reader</span>
-              <span className="text-[10px] text-stone-500">(90–124 PPD)</span>
+              <span className="text-[10px] text-foreground-subtle">(90–124 PPD)</span>
             </div>
-            <div className="text-xl font-mono font-bold text-stone-100">
+            <div className="text-xl font-mono font-bold text-foreground">
               {targets.speedDaysMin} to {targets.speedDaysMax} days
             </div>
-            <div className="text-[11px] text-stone-400">
+            <div className="text-[11px] text-muted-foreground">
               Hypersonic narrative devourer
             </div>
           </div>
 
           {/* Tier 5: Momentum Builder */}
-          <div className="p-4 rounded-xl bg-stone-950 border border-emerald-500/30 space-y-1.5">
+          <div className="p-4 rounded-xl bg-background border border-emerald-500/30 space-y-1.5">
             <div className="text-xs font-mono text-emerald-400 font-semibold flex items-center gap-1">
               <span>🚀 Momentum Builder</span>
-              <span className="text-[10px] text-stone-500">(65–89 PPD)</span>
+              <span className="text-[10px] text-foreground-subtle">(65–89 PPD)</span>
             </div>
-            <div className="text-xl font-mono font-bold text-stone-100">
+            <div className="text-xl font-mono font-bold text-foreground">
               {targets.momentumDaysMin} to {targets.momentumDaysMax} days
             </div>
-            <div className="text-[11px] text-stone-400">
+            <div className="text-[11px] text-muted-foreground">
               Accelerates as plot heats up
             </div>
           </div>
 
           {/* Tier 4: Steady Cruiser */}
-          <div className="p-4 rounded-xl bg-stone-950 border border-cyan-500/30 space-y-1.5">
+          <div className="p-4 rounded-xl bg-background border border-cyan-500/30 space-y-1.5">
             <div className="text-xs font-mono text-cyan-400 font-semibold flex items-center gap-1">
               <span>🧭 Steady Cruiser</span>
-              <span className="text-[10px] text-stone-500">(45–64 PPD)</span>
+              <span className="text-[10px] text-foreground-subtle">(45–64 PPD)</span>
             </div>
-            <div className="text-xl font-mono font-bold text-stone-100">
+            <div className="text-xl font-mono font-bold text-foreground">
               {targets.cruiseDaysMin} to {targets.cruiseDaysMax} days
             </div>
-            <div className="text-[11px] text-stone-400">
+            <div className="text-[11px] text-muted-foreground">
               Smooth, reliable daily cadence
             </div>
           </div>
 
           {/* Tier 3: Cozy Lounge Reader */}
-          <div className="p-4 rounded-xl bg-stone-950 border border-blue-500/30 space-y-1.5">
+          <div className="p-4 rounded-xl bg-background border border-blue-500/30 space-y-1.5">
             <div className="text-xs font-mono text-blue-400 font-semibold flex items-center gap-1">
               <span>🛋️ Cozy Lounge Reader</span>
-              <span className="text-[10px] text-stone-500">(30–44 PPD)</span>
+              <span className="text-[10px] text-foreground-subtle">(30–44 PPD)</span>
             </div>
-            <div className="text-xl font-mono font-bold text-stone-100">
+            <div className="text-xl font-mono font-bold text-foreground">
               {targets.loungeDaysMin} to {targets.loungeDaysMax} days
             </div>
-            <div className="text-[11px] text-stone-400">
+            <div className="text-[11px] text-muted-foreground">
               Settled in for effortless immersion
             </div>
           </div>
 
           {/* Tier 2: Book Sommelier */}
-          <div className="p-4 rounded-xl bg-stone-950 border border-pink-500/30 space-y-1.5">
+          <div className="p-4 rounded-xl bg-background border border-pink-500/30 space-y-1.5">
             <div className="text-xs font-mono text-pink-400 font-semibold flex items-center gap-1">
               <span>🍷 Book Sommelier</span>
-              <span className="text-[10px] text-stone-500">(15–29 PPD)</span>
+              <span className="text-[10px] text-foreground-subtle">(15–29 PPD)</span>
             </div>
-            <div className="text-xl font-mono font-bold text-stone-100">
+            <div className="text-xl font-mono font-bold text-foreground">
               {targets.sommelierDaysMin} to {targets.sommelierDaysMax} days
             </div>
-            <div className="text-[11px] text-stone-400">
+            <div className="text-[11px] text-muted-foreground">
               Savoring every word and plot nuance
             </div>
           </div>
 
           {/* Tier 1: Bedtime Taster */}
-          <div className="p-4 rounded-xl bg-stone-950 border border-violet-500/30 space-y-1.5 sm:col-span-2 lg:col-span-2">
+          <div className="p-4 rounded-xl bg-background border border-violet-500/30 space-y-1.5 sm:col-span-2 lg:col-span-2">
             <div className="text-xs font-mono text-violet-400 font-semibold flex items-center gap-1">
               <span>🌙 Bedtime Taster</span>
-              <span className="text-[10px] text-stone-500">(0.1–14.9 PPD)</span>
+              <span className="text-[10px] text-foreground-subtle">(0.1–14.9 PPD)</span>
             </div>
-            <div className="text-xl font-mono font-bold text-stone-100">
+            <div className="text-xl font-mono font-bold text-foreground">
               {targets.tasterDaysMin}+ days
             </div>
-            <div className="text-[11px] text-stone-400">
+            <div className="text-[11px] text-muted-foreground">
               Gentle, unhurried unwinding before sleep (zero pressure)
             </div>
           </div>

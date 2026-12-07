@@ -273,18 +273,18 @@ export const ShareableArchetypeCardModal: React.FC<ShareableArchetypeCardModalPr
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl bg-stone-900 border border-stone-800 rounded-3xl shadow-2xl p-5 sm:p-7 flex flex-col max-h-[92vh] overflow-y-auto space-y-6">
+      <div className="relative w-full max-w-4xl bg-card border border-border rounded-3xl shadow-2xl p-5 sm:p-7 flex flex-col max-h-[92vh] overflow-y-auto space-y-6">
         {/* Header Bar */}
-        <div className="flex items-center justify-between pb-4 border-b border-stone-800">
+        <div className="flex items-center justify-between pb-4 border-b border-border">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-400">
+            <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
               <Share2 className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-100 flex items-center gap-2">
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-foreground flex items-center gap-2">
                 Shareable Reading Archetype Card
               </h3>
-              <p className="text-xs text-stone-400 mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Export your personal reading persona & statistics as an image or social caption.
               </p>
             </div>
@@ -292,7 +292,7 @@ export const ShareableArchetypeCardModal: React.FC<ShareableArchetypeCardModalPr
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-stone-400 hover:text-stone-200 hover:bg-stone-800 transition-colors"
+            className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
             title="Close"
           >
             <X className="w-5 h-5" />
@@ -302,14 +302,14 @@ export const ShareableArchetypeCardModal: React.FC<ShareableArchetypeCardModalPr
         {/* Format Selector & Action Buttons */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           {/* Format Tabs (Post 1:1 vs Story 9:16) */}
-          <div className="flex items-center gap-1.5 p-1 bg-stone-950 rounded-xl border border-stone-800 self-start sm:self-auto">
+          <div className="flex items-center gap-1.5 p-1 bg-background rounded-xl border border-border self-start sm:self-auto">
             <button
               type="button"
               onClick={() => setAspectRatio('1:1')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 ${
                 aspectRatio === '1:1'
-                  ? 'bg-stone-800 text-stone-100 shadow-sm border border-stone-700'
-                  : 'text-stone-400 hover:text-stone-200'
+                  ? 'bg-secondary text-foreground shadow-sm border border-input'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <span>Square Post (1:1)</span>
@@ -319,8 +319,8 @@ export const ShareableArchetypeCardModal: React.FC<ShareableArchetypeCardModalPr
               onClick={() => setAspectRatio('9:16')}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 ${
                 aspectRatio === '9:16'
-                  ? 'bg-stone-800 text-stone-100 shadow-sm border border-stone-700'
-                  : 'text-stone-400 hover:text-stone-200'
+                  ? 'bg-secondary text-foreground shadow-sm border border-input'
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
               <span>Vertical Story (9:16)</span>
@@ -335,7 +335,7 @@ export const ShareableArchetypeCardModal: React.FC<ShareableArchetypeCardModalPr
               className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all border ${
                 copiedCaption
                   ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                  : 'bg-stone-850 hover:bg-stone-800 text-stone-200 border-stone-750'
+                  : 'bg-card hover:bg-secondary text-foreground border-border'
               }`}
               title="Copy formatted summary with stats & hashtags"
             >
@@ -346,7 +346,7 @@ export const ShareableArchetypeCardModal: React.FC<ShareableArchetypeCardModalPr
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4 text-stone-400" />
+                  <Copy className="w-4 h-4 text-muted-foreground" />
                   <span className="whitespace-nowrap">Copy summary</span>
                 </>
               )}
@@ -356,7 +356,7 @@ export const ShareableArchetypeCardModal: React.FC<ShareableArchetypeCardModalPr
               type="button"
               onClick={handleDownload}
               disabled={isDownloading}
-              className="flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-xs sm:text-sm transition-all shadow-md active:scale-95"
+              className="flex items-center gap-2 px-5 py-2 rounded-xl bg-gradient-to-r from-primary to-primary-strong hover:from-primary hover:to-primary text-primary-foreground font-bold text-xs sm:text-sm transition-all shadow-md active:scale-95"
             >
               <Download className="w-4 h-4" />
               <span className="whitespace-nowrap">Download image</span>
@@ -365,27 +365,27 @@ export const ShareableArchetypeCardModal: React.FC<ShareableArchetypeCardModalPr
         </div>
 
         {/* Live Canvas Visual Preview Area */}
-        <div className="shrink-0 flex flex-col items-center justify-center p-3 sm:p-6 bg-stone-950/70 border border-stone-800/80 rounded-2xl overflow-hidden">
+        <div className="shrink-0 flex flex-col items-center justify-center p-3 sm:p-6 bg-background/70 border border-border/80 rounded-2xl overflow-hidden">
           <canvas
             ref={canvasRef}
-            className={`shadow-2xl rounded-xl border border-stone-800 h-auto object-contain ${
+            className={`shadow-2xl rounded-xl border border-border h-auto object-contain ${
               aspectRatio === '9:16' ? 'w-auto max-w-full max-h-[75vh]' : 'w-full max-w-[560px]'
             }`}
           />
-          <div className="mt-3 text-[11px] text-stone-500 font-mono text-center">
+          <div className="mt-3 text-[11px] text-foreground-subtle font-mono text-center">
             High-Resolution 1080px Canvas • Branded with “Tracked with PagePace”
           </div>
         </div>
 
         {/* Social Caption Preview Box */}
-        <div className="p-4 rounded-2xl bg-stone-950/50 border border-stone-800/80 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-stone-400">
-            <span className="font-mono uppercase tracking-wider text-amber-400/90 font-semibold">
+        <div className="p-4 rounded-2xl bg-background/50 border border-border/80 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-xs text-muted-foreground">
+            <span className="font-mono uppercase tracking-wider text-primary/90 font-semibold">
               Ready-to-Paste Social Caption
             </span>
             <span>Instagram · LinkedIn · Threads</span>
           </div>
-          <pre className="text-xs text-stone-300 font-sans whitespace-pre-wrap leading-relaxed select-all bg-stone-900/60 p-3 rounded-xl border border-stone-800/60">
+          <pre className="text-xs text-foreground-soft font-sans whitespace-pre-wrap leading-relaxed select-all bg-card/60 p-3 rounded-xl border border-border/60">
             {profile.summaryCaption}
           </pre>
         </div>

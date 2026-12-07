@@ -503,7 +503,7 @@ export const BookForm: React.FC<BookFormProps> = ({
       case 'narrative-comet':
         return <Flame className="w-5 h-5 text-rose-400" />;
       case 'speed-reader':
-        return <Zap className="w-5 h-5 text-amber-400" />;
+        return <Zap className="w-5 h-5 text-primary" />;
       case 'momentum-builder':
         return <Rocket className="w-5 h-5 text-emerald-400" />;
       case 'steady-cruiser':
@@ -520,46 +520,46 @@ export const BookForm: React.FC<BookFormProps> = ({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <fieldset className="space-y-2">
-        <legend className="text-xs font-medium text-stone-300 mb-1.5">This book is…</legend>
+        <legend className="text-xs font-medium text-foreground-soft mb-1.5">This book is…</legend>
         <div className="grid grid-cols-3 gap-2">
           {([['want', 'Want to read'], ['reading', 'Still reading'], ['finished', 'Finished']] as const).filter(([v]) => v !== 'want' || onWantToRead).map(([v, label]) => (
-            <label key={v} className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm cursor-pointer select-none transition-colors ${status === v ? 'border-amber-500/60 bg-amber-500/10 text-amber-200' : 'border-stone-800 text-stone-400 hover:text-stone-200'}`}>
-              <input type="radio" name="book-status" value={v} checked={status === v} onChange={() => setStatus(v)} className="w-4 h-4 accent-amber-500" />
+            <label key={v} className={`flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm cursor-pointer select-none transition-colors ${status === v ? 'border-primary/60 bg-primary/10 text-primary-soft' : 'border-border text-muted-foreground hover:text-foreground'}`}>
+              <input type="radio" name="book-status" value={v} checked={status === v} onChange={() => setStatus(v)} className="w-4 h-4 accent-primary" />
               {label}
             </label>
           ))}
         </div>
-        <p className="text-[11px] text-stone-500">Switching keeps everything you've typed.</p>
+        <p className="text-[11px] text-foreground-subtle">Switching keeps everything you've typed.</p>
       </fieldset>
 
       {/* Auto-Fill Banner Indicator with Cover Art and API Attribution */}
       {autoFilledBadge && (
-        <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start justify-between gap-3 text-xs animate-in fade-in duration-200">
+        <div className="p-3.5 rounded-xl bg-primary/10 border border-primary/30 flex items-start justify-between gap-3 text-xs animate-in fade-in duration-200">
           <div className="flex items-start gap-3">
             {autoFilledBadge.coverUrl ? (
               <img
                 src={autoFilledBadge.coverUrl}
                 alt={autoFilledBadge.bookTitle}
-                className="w-10 h-14 object-cover rounded shadow-md border border-stone-700 shrink-0"
+                className="w-10 h-14 object-cover rounded shadow-md border border-input shrink-0"
               />
             ) : (
-              <div className="w-10 h-14 bg-stone-800 rounded border border-stone-700 flex items-center justify-center shrink-0 text-amber-400">
+              <div className="w-10 h-14 bg-secondary rounded border border-input flex items-center justify-center shrink-0 text-primary">
                 <BookOpen className="w-5 h-5" />
               </div>
             )}
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="font-semibold text-amber-300">
+                <span className="font-semibold text-primary-soft">
                   Auto-Filled via {autoFilledBadge.source}
                 </span>
                 <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.2 rounded border border-emerald-500/20">
                   Verified Library Metadata
                 </span>
               </div>
-              <p className="text-stone-300 font-mono text-xs">
+              <p className="text-foreground-soft font-mono text-xs">
                 {autoFilledBadge.bookTitle} by {autoFilledBadge.author} ·{' '}
                 {autoFilledBadge.isCustomPagesUsed ? (
-                  <span className="text-amber-300 font-bold">
+                  <span className="text-primary-soft font-bold">
                     Custom {totalPages} pages (overriding standard {autoFilledBadge.standardPages} pages)
                   </span>
                 ) : (
@@ -572,7 +572,7 @@ export const BookForm: React.FC<BookFormProps> = ({
           <button
             type="button"
             onClick={() => setAutoFilledBadge(null)}
-            className="text-stone-400 hover:text-stone-200 p-1"
+            className="text-muted-foreground hover:text-foreground p-1"
             title="Dismiss notice"
           >
             ✕
@@ -585,13 +585,13 @@ export const BookForm: React.FC<BookFormProps> = ({
         {/* Title / ISBN with Live Auto-Complete Dropdown */}
         <div className="space-y-1.5 relative">
           <div className="flex items-center justify-between">
-            <label className="text-xs font-medium text-stone-300 flex items-center gap-1.5">
-              <span className="whitespace-nowrap">Book Title or ISBN <span className="text-amber-500">*</span></span>
+            <label className="text-xs font-medium text-foreground-soft flex items-center gap-1.5">
+              <span className="whitespace-nowrap">Book Title or ISBN <span className="text-primary">*</span></span>
               {isSearchingApi && (
-                <Loader2 className="w-3 h-3 text-amber-400 animate-spin" />
+                <Loader2 className="w-3 h-3 text-primary animate-spin" />
               )}
             </label>
-            <span className="hidden lg:flex text-[10px] text-amber-400/90 font-mono items-center gap-1 whitespace-nowrap" title="Google Books &amp; Open Library">
+            <span className="hidden lg:flex text-[10px] text-primary/90 font-mono items-center gap-1 whitespace-nowrap" title="Google Books &amp; Open Library">
               <Globe className="w-3 h-3" />
               Smart search
             </span>
@@ -611,12 +611,12 @@ export const BookForm: React.FC<BookFormProps> = ({
               }}
               onBlur={handleTitleBlur}
               placeholder="e.g. Fourth Wing, Dune, or ISBN 9780593135204"
-              className="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 placeholder-stone-500 text-sm focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors"
+              className="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-card border border-border text-foreground placeholder-foreground-subtle text-sm focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/30 transition-colors"
             />
             <button
               type="button"
               onClick={() => setIsScannerOpen(true)}
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-lg text-amber-400 hover:bg-amber-500/10"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-lg text-primary hover:bg-primary/10"
               title="Scan the barcode with your camera"
               aria-label="Scan book barcode"
             >
@@ -635,9 +635,9 @@ export const BookForm: React.FC<BookFormProps> = ({
           {/* Instant Auto-Complete Dropdown */}
           {showSuggestions && combinedSuggestions.length > 0 && (
             <div
-              className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-stone-900 border border-stone-700 rounded-xl shadow-2xl overflow-hidden divide-y divide-stone-800 max-h-80 overflow-y-auto"
+              className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-card border border-input rounded-xl shadow-2xl overflow-hidden divide-y divide-border max-h-80 overflow-y-auto"
             >
-              <div className="px-3 py-1.5 bg-stone-950 text-[10px] font-mono uppercase tracking-wider text-amber-400 flex items-center justify-between sticky top-0 z-10 border-b border-stone-800">
+              <div className="px-3 py-1.5 bg-background text-[10px] font-mono uppercase tracking-wider text-primary flex items-center justify-between sticky top-0 z-10 border-b border-border">
                 <span className="flex items-center gap-1.5">
                   <Globe className="w-3 h-3" />
                   Google Books & Open Library Results
@@ -651,35 +651,35 @@ export const BookForm: React.FC<BookFormProps> = ({
                     e.preventDefault(); // Prevent input blur before click
                     applyBookMetadata(bk, hasUserCustomizedPages);
                   }}
-                  className="p-3 hover:bg-stone-800/90 cursor-pointer transition-colors flex items-center justify-between gap-3 text-left"
+                  className="p-3 hover:bg-secondary/90 cursor-pointer transition-colors flex items-center justify-between gap-3 text-left"
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     {bk.coverUrl ? (
                       <img
                         src={bk.coverUrl}
                         alt={bk.title}
-                        className="w-9 h-12 object-cover rounded shadow-sm border border-stone-700 shrink-0"
+                        className="w-9 h-12 object-cover rounded shadow-sm border border-input shrink-0"
                       />
                     ) : (
-                      <div className="w-9 h-12 bg-stone-800 rounded border border-stone-700 flex items-center justify-center shrink-0 text-stone-400">
+                      <div className="w-9 h-12 bg-secondary rounded border border-input flex items-center justify-center shrink-0 text-muted-foreground">
                         <BookOpen className="w-4 h-4" />
                       </div>
                     )}
                     <div className="min-w-0">
-                      <div className="text-xs font-serif font-bold text-stone-100 truncate">
+                      <div className="text-xs font-serif font-bold text-foreground truncate">
                         {bk.title}
                       </div>
-                      <div className="text-[11px] text-stone-400 mt-0.5 truncate">
+                      <div className="text-[11px] text-muted-foreground mt-0.5 truncate">
                         by {bk.author}
                       </div>
-                      <div className="text-[10px] text-stone-500 font-mono mt-0.5">
-                        <span className="text-amber-400/90">{bk.totalPages} pages</span>
+                      <div className="text-[10px] text-foreground-subtle font-mono mt-0.5">
+                        <span className="text-primary/90">{bk.totalPages} pages</span>
                         <span> · {bk.genre}</span>
                         {bk.publisher && <span> · {bk.publisher}</span>}
                       </div>
                     </div>
                   </div>
-                  <span className="text-xs font-semibold text-amber-400 shrink-0 bg-amber-500/10 px-2.5 py-1 rounded-md border border-amber-500/20">
+                  <span className="text-xs font-semibold text-primary shrink-0 bg-primary/10 px-2.5 py-1 rounded-md border border-primary/20">
                     Auto-Fill
                   </span>
                 </div>
@@ -690,13 +690,13 @@ export const BookForm: React.FC<BookFormProps> = ({
 
         {/* Author Name */}
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-stone-300">Author</label>
+          <label className="text-xs font-medium text-foreground-soft">Author</label>
           <input
             type="text"
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
             placeholder="e.g. Rebecca Yarros, Andy Weir"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 placeholder-stone-500 text-sm focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-border text-foreground placeholder-foreground-subtle text-sm focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/30 transition-colors"
           />
         </div>
       </div>
@@ -704,8 +704,8 @@ export const BookForm: React.FC<BookFormProps> = ({
       {/* Progress Unit Selector for Still Reading */}
       {isReading && (
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-stone-300">Track progress by</label>
-          <div className="grid grid-cols-3 gap-1 p-1 bg-stone-900 border border-stone-800 rounded-xl" role="group" aria-label="Track progress by">
+          <label className="text-xs font-medium text-foreground-soft">Track progress by</label>
+          <div className="grid grid-cols-3 gap-1 p-1 bg-card border border-border rounded-xl" role="group" aria-label="Track progress by">
             {([['pages', 'Pages'], ['percent', '% Percent'], ['audiobook', 'Hours & Mins']] as const).map(([u, label]) => (
               <button
                 key={u}
@@ -713,8 +713,8 @@ export const BookForm: React.FC<BookFormProps> = ({
                 onClick={() => { setProgressUnit(u); setDurationError(''); }}
                 className={`py-1.5 text-xs font-medium rounded-lg transition-colors ${
                   progressUnit === u
-                    ? 'bg-amber-500/20 text-amber-200 border border-amber-500/40'
-                    : 'text-stone-400 hover:text-stone-200 border border-transparent'
+                    ? 'bg-primary/20 text-primary-soft border border-primary/40'
+                    : 'text-muted-foreground hover:text-foreground border border-transparent'
                 }`}
               >
                 {label}
@@ -728,8 +728,8 @@ export const BookForm: React.FC<BookFormProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {isReading && progressUnit === 'audiobook' ? (
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-stone-300">
-              Total Length <span className="text-amber-500">*</span>
+            <label className="text-xs font-medium text-foreground-soft">
+              Total Length <span className="text-primary">*</span>
             </label>
             <div className="grid grid-cols-2 gap-2">
               <input
@@ -740,7 +740,7 @@ export const BookForm: React.FC<BookFormProps> = ({
                 value={totalHours}
                 onChange={(e) => { setTotalHours(e.target.value === '' ? '' : Math.max(0, parseInt(e.target.value, 10) || 0)); setDurationError(''); }}
                 placeholder="11 hrs"
-                className="w-full px-3 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 font-mono text-sm focus:outline-none focus:border-amber-500/60"
+                className="w-full px-3 py-2.5 rounded-xl bg-card border border-border text-foreground font-mono text-sm focus:outline-none focus:border-primary/60"
               />
               <input
                 type="number"
@@ -750,7 +750,7 @@ export const BookForm: React.FC<BookFormProps> = ({
                 value={totalMins}
                 onChange={(e) => { setTotalMins(e.target.value === '' ? '' : Math.min(59, Math.max(0, parseInt(e.target.value, 10) || 0))); setDurationError(''); }}
                 placeholder="30 mins"
-                className="w-full px-3 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 font-mono text-sm focus:outline-none focus:border-amber-500/60"
+                className="w-full px-3 py-2.5 rounded-xl bg-card border border-border text-foreground font-mono text-sm focus:outline-none focus:border-primary/60"
               />
             </div>
             {durationError && <p role="alert" className="text-[11px] text-rose-400">{durationError}</p>}
@@ -759,8 +759,8 @@ export const BookForm: React.FC<BookFormProps> = ({
           /* Total Page Count (With Custom Override Enforcement) */
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-medium text-stone-300">
-                Total Pages <span className="text-amber-500">*</span>
+              <label className="text-xs font-medium text-foreground-soft">
+                Total Pages <span className="text-primary">*</span>
               </label>
               {hasUserCustomizedPages && (
                 <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.2 rounded border border-emerald-500/20">
@@ -776,13 +776,13 @@ export const BookForm: React.FC<BookFormProps> = ({
               value={totalPages}
               onChange={(e) => handlePageCountChange(e.target.value)}
               placeholder="512"
-              className={`w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border text-stone-100 font-mono text-sm focus:outline-none transition-colors ${
+              className={`w-full px-3.5 py-2.5 rounded-xl bg-card border text-foreground font-mono text-sm focus:outline-none transition-colors ${
                 hasUserCustomizedPages
                   ? 'border-emerald-500/40 focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/30'
-                  : 'border-stone-800 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30'
+                  : 'border-border focus:border-primary/60 focus:ring-1 focus:ring-primary/30'
               }`}
             />
-            <div className="text-[11px] text-stone-500">
+            <div className="text-[11px] text-foreground-subtle">
               {hasUserCustomizedPages
                 ? 'Your exact input overrides standard edition pages.'
                 : 'Auto-fills standard paperback/hardcover edition.'}
@@ -791,23 +791,23 @@ export const BookForm: React.FC<BookFormProps> = ({
         )}
 
         {!isWant && <div className="space-y-1.5">
-          <label className="text-xs font-medium text-stone-300 flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-stone-500" />
-            Start Date <span className="text-amber-500">*</span>
+          <label className="text-xs font-medium text-foreground-soft flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-foreground-subtle" />
+            Start Date <span className="text-primary">*</span>
           </label>
           <input
             type="date"
             required
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 text-sm focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-border text-foreground text-sm focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/30 transition-colors"
           />
         </div>}
 
         {isWant ? null : isReading ? (
           progressUnit === 'audiobook' ? (
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-stone-300">Current Progress</label>
+              <label className="text-xs font-medium text-foreground-soft">Current Progress</label>
               <div className="grid grid-cols-2 gap-2">
                 <input
                   type="number"
@@ -817,7 +817,7 @@ export const BookForm: React.FC<BookFormProps> = ({
                   value={currentHours}
                   onChange={(e) => setCurrentHours(e.target.value === '' ? '' : Math.max(0, parseInt(e.target.value, 10) || 0))}
                   placeholder="0 hrs"
-                  className="w-full px-3 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 font-mono text-sm focus:outline-none focus:border-amber-500/60"
+                  className="w-full px-3 py-2.5 rounded-xl bg-card border border-border text-foreground font-mono text-sm focus:outline-none focus:border-primary/60"
                 />
                 <input
                   type="number"
@@ -827,13 +827,13 @@ export const BookForm: React.FC<BookFormProps> = ({
                   value={currentMins}
                   onChange={(e) => setCurrentMins(e.target.value === '' ? '' : Math.min(59, Math.max(0, parseInt(e.target.value, 10) || 0)))}
                   placeholder="0 mins"
-                  className="w-full px-3 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 font-mono text-sm focus:outline-none focus:border-amber-500/60"
+                  className="w-full px-3 py-2.5 rounded-xl bg-card border border-border text-foreground font-mono text-sm focus:outline-none focus:border-primary/60"
                 />
               </div>
             </div>
           ) : progressUnit === 'percent' ? (
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-stone-300">Current Progress (%)</label>
+              <label className="text-xs font-medium text-foreground-soft">Current Progress (%)</label>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
@@ -843,7 +843,7 @@ export const BookForm: React.FC<BookFormProps> = ({
                   value={percentRead}
                   onChange={(e) => setPercentRead(e.target.value === '' ? '' : Math.min(100, Math.max(0, parseInt(e.target.value, 10) || 0)))}
                   placeholder="0"
-                  className="w-20 px-3 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 font-mono text-sm focus:outline-none focus:border-amber-500/60"
+                  className="w-20 px-3 py-2.5 rounded-xl bg-card border border-border text-foreground font-mono text-sm focus:outline-none focus:border-primary/60"
                 />
                 <input
                   type="range"
@@ -852,13 +852,13 @@ export const BookForm: React.FC<BookFormProps> = ({
                   aria-label="Progress percentage slider"
                   value={Number(percentRead) || 0}
                   onChange={(e) => setPercentRead(parseInt(e.target.value, 10) || 0)}
-                  className="flex-1 accent-amber-500"
+                  className="flex-1 accent-primary"
                 />
               </div>
             </div>
           ) : (
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-stone-300">Current Page</label>
+              <label className="text-xs font-medium text-foreground-soft">Current Page</label>
               <input
                 type="number"
                 min={0}
@@ -866,22 +866,22 @@ export const BookForm: React.FC<BookFormProps> = ({
                 value={currentPage}
                 onChange={(e) => setCurrentPage(e.target.value === '' ? '' : parseInt(e.target.value, 10) || 0)}
                 placeholder="0"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 font-mono text-sm focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-border text-foreground font-mono text-sm focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/30 transition-colors"
               />
             </div>
           )
         ) : (
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-stone-300 flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-stone-500" />
-            Finish Date <span className="text-amber-500">*</span>
+          <label className="text-xs font-medium text-foreground-soft flex items-center gap-1.5">
+            <Calendar className="w-3.5 h-3.5 text-foreground-subtle" />
+            Finish Date <span className="text-primary">*</span>
           </label>
           <input
             type="date"
             required
             value={finishDate}
             onChange={(e) => setFinishDate(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 text-sm focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-border text-foreground text-sm focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/30 transition-colors"
           />
         </div>
         )}
@@ -906,8 +906,8 @@ export const BookForm: React.FC<BookFormProps> = ({
       {/* Format & Genre row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-stone-300">Reading Format</label>
-          <div className="grid grid-cols-4 gap-1 p-1 bg-stone-900 border border-stone-800 rounded-xl">
+          <label className="text-xs font-medium text-foreground-soft">Reading Format</label>
+          <div className="grid grid-cols-4 gap-1 p-1 bg-card border border-border rounded-xl">
             {(['Physical', 'E-Reader', 'Audiobook', 'Hybrid'] as const).map((fmt) => (
               <button
                 key={fmt}
@@ -915,8 +915,8 @@ export const BookForm: React.FC<BookFormProps> = ({
                 onClick={() => { setFormat(fmt); setProgressUnit(defaultUnitForFormat(fmt)); setDurationError(''); }}
                 className={`py-1.5 text-xs font-medium rounded-lg transition-colors ${
                   format === fmt
-                    ? 'bg-stone-800 text-stone-100 shadow-sm'
-                    : 'text-stone-400 hover:text-stone-200'
+                    ? 'bg-secondary text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
                 {fmt}
@@ -926,11 +926,11 @@ export const BookForm: React.FC<BookFormProps> = ({
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-medium text-stone-300">Primary Genre</label>
+          <label className="text-xs font-medium text-foreground-soft">Primary Genre</label>
           <select
             value={genre}
             onChange={(e) => setGenre(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 text-sm focus:outline-none focus:border-amber-500/60 focus:ring-1 transition-colors"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-border text-foreground text-sm focus:outline-none focus:border-primary/60 focus:ring-1 transition-colors"
           >
             {genresList.map((g) => (
               <option key={g} value={g}>
@@ -944,17 +944,17 @@ export const BookForm: React.FC<BookFormProps> = ({
       {/* Review / Opinion */}
       {isFinished && <div className="space-y-1.5">
         <div className="flex items-center justify-between">
-          <label className="text-xs font-medium text-stone-300">
+          <label className="text-xs font-medium text-foreground-soft">
             Review & Opinion (Short Review)
           </label>
-          <span className="text-[11px] text-stone-500">Included in celebration & social card</span>
+          <span className="text-[11px] text-foreground-subtle">Included in celebration & social card</span>
         </div>
         <textarea
           rows={3}
           value={review}
           onChange={(e) => setReview(e.target.value)}
           placeholder="What made this memorable? Plot twists, character arcs, prose style, or emotional resonance..."
-          className="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 placeholder-stone-500 text-sm focus:outline-none focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/30 transition-colors leading-relaxed"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-border text-foreground placeholder-foreground-subtle text-sm focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/30 transition-colors leading-relaxed"
         />
       </div>}
 
@@ -979,7 +979,7 @@ export const BookForm: React.FC<BookFormProps> = ({
       {/* Submit Button */}
       <button
         type="submit"
-        className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-amber-500/20 active:scale-[0.99] transition-all cursor-pointer"
+        className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-primary to-primary-strong hover:from-primary hover:to-primary text-primary-foreground font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-primary/20 active:scale-[0.99] transition-all cursor-pointer"
       >
         <Sparkles className="w-5 h-5" />
         {isWant ? 'Save to Want to read' : isReading ? 'Start Tracking This Book' : 'Complete Book & Generate Archetype Card'}

@@ -41,3 +41,5 @@ use the editor.
 - Track Books form is a single App-owned pop-up (portal) opened by openTrack from the navbar and other entry points, so logging works from any tab without leaving it.
 
 - Monthly goal summary editing opens the shared GoalEditModal directly; Monthly overview retains month navigation and historical progress so editing never requires an intermediate dashboard.
+
+- PagePace UI colors use semantic tokens in src/styles.css, including neutral surfaces and brass accents; preserve layout classes when updating the palette so theme changes do not alter navigation or reading flows.

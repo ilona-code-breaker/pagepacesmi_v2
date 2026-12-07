@@ -17,15 +17,15 @@ export const CsvMergePanel: React.FC<Props> = ({ value, onChange, newCount, dupl
     { id: 'replace', title: 'Replace Entire Archive', text: `Replaces current archive with all ${totalCount} books from this CSV.`, danger: true },
   ];
   return (
-    <div className="p-4 rounded-2xl bg-stone-950/70 border border-stone-800 space-y-3">
+    <div className="p-4 rounded-2xl bg-background/70 border border-border space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-mono uppercase tracking-wider text-stone-300 font-semibold flex items-center gap-1.5">
-          <BookOpen className="w-3.5 h-3.5 text-amber-400" />
+        <span className="text-xs font-mono uppercase tracking-wider text-foreground-soft font-semibold flex items-center gap-1.5">
+          <BookOpen className="w-3.5 h-3.5 text-primary" />
           Library Merging & Duplicates
         </span>
         <span className="text-xs font-mono">
           {duplicateCount > 0 ? (
-            <strong className="text-amber-400">{duplicateCount} duplicate(s) detected</strong>
+            <strong className="text-primary">{duplicateCount} duplicate(s) detected</strong>
           ) : (
             <span className="text-emerald-400">0 duplicates found</span>
           )}
@@ -42,16 +42,16 @@ export const CsvMergePanel: React.FC<Props> = ({ value, onChange, newCount, dupl
               className={`p-3 rounded-xl border text-xs text-left transition-colors space-y-1 ${
                 active
                   ? o.danger
-                    ? 'bg-rose-500/10 border-rose-500/50 text-stone-100'
-                    : 'bg-amber-500/10 border-amber-500/50 text-stone-100'
-                  : 'bg-stone-900 border-stone-800 text-stone-400 hover:text-stone-300'
+                    ? 'bg-rose-500/10 border-rose-500/50 text-foreground'
+                    : 'bg-primary/10 border-primary/50 text-foreground'
+                  : 'bg-card border-border text-muted-foreground hover:text-foreground-soft'
               }`}
             >
               <div className={`font-bold flex items-center justify-between ${o.danger ? 'text-rose-300' : ''}`}>
                 <span>{o.title}</span>
-                {active && <CheckCircle2 className={`w-3.5 h-3.5 ${o.danger ? 'text-rose-400' : 'text-amber-400'}`} />}
+                {active && <CheckCircle2 className={`w-3.5 h-3.5 ${o.danger ? 'text-rose-400' : 'text-primary'}`} />}
               </div>
-              <p className="text-[11px] text-stone-400 leading-normal">{o.text}</p>
+              <p className="text-[11px] text-muted-foreground leading-normal">{o.text}</p>
             </button>
           );
         })}

@@ -44,25 +44,25 @@ export function AccountButton() {
     <div className="relative shrink-0">
       <button type="button" onClick={() => setOpen((o) => !o)} title={email ? `Synced as ${email}` : 'Not synced — sign in to use on all devices'}
         className={email
-          ? 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-stone-300 hover:bg-stone-800/60 border border-stone-800 text-xs font-semibold transition-colors'
-          : 'flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 lg:px-3.5 lg:py-2 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/50 hover:bg-amber-500 hover:text-stone-950 text-xs lg:text-sm font-bold transition-all shadow-sm shadow-amber-500/10'}>
-        {email ? (<><Cloud className="w-4 h-4 text-amber-400" /><span className="hidden sm:inline max-w-[8rem] truncate">{email.split('@')[0]}</span></>)
+          ? 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-foreground-soft hover:bg-secondary/60 border border-border text-xs font-semibold transition-colors'
+          : 'flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 lg:px-3.5 lg:py-2 rounded-full bg-primary/15 text-primary-soft border border-primary/50 hover:bg-primary hover:text-primary-foreground text-xs lg:text-sm font-bold transition-all shadow-sm shadow-primary/10'}>
+        {email ? (<><Cloud className="w-4 h-4 text-primary" /><span className="hidden sm:inline max-w-[8rem] truncate">{email.split('@')[0]}</span></>)
           : (<><LogIn className="w-4 h-4 stroke-[2.5]" /><span>Sign in</span></>)}
       </button>
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-64 rounded-xl border border-stone-800 bg-stone-950 p-3 shadow-xl z-50 text-sm">
+        <div className="absolute right-0 top-full mt-2 w-64 rounded-xl border border-border bg-background p-3 shadow-xl z-50 text-sm">
           {email ? (
             <>
-              <p className="text-stone-300">Synced across your devices</p>
-              <p className="text-xs text-stone-500 break-all mb-3">{email}</p>
-              <button type="button" onClick={signOut} className="w-full flex items-center justify-center gap-2 rounded-lg border border-stone-700 py-2 text-stone-300 hover:bg-stone-800">
+              <p className="text-foreground-soft">Synced across your devices</p>
+              <p className="text-xs text-foreground-subtle break-all mb-3">{email}</p>
+              <button type="button" onClick={signOut} className="w-full flex items-center justify-center gap-2 rounded-lg border border-input py-2 text-foreground-soft hover:bg-secondary">
                 <LogOut className="w-4 h-4" /> Sign out
               </button>
             </>
           ) : (
             <>
-              <p className="text-stone-300 mb-1">Use PagePace on all your devices</p>
-              <p className="text-xs text-stone-500 mb-3">Without an account, your books stay on this device only. Signing in moves them into your account.</p>
+              <p className="text-foreground-soft mb-1">Use PagePace on all your devices</p>
+              <p className="text-xs text-foreground-subtle mb-3">Without an account, your books stay on this device only. Signing in moves them into your account.</p>
               <button type="button" onClick={signIn} className="w-full flex items-center justify-center gap-[10px] rounded-lg border px-3 py-2 font-medium" style={{ background: '#131314', borderColor: '#8E918F', color: '#E3E3E3' }}>
                 <GoogleG /> Continue with Google
               </button>
@@ -72,12 +72,12 @@ export function AccountButton() {
       )}
       {ask !== null && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-background/80 p-4">
-          <div className="w-full max-w-sm rounded-2xl border border-stone-800 bg-stone-950 p-5 text-sm">
-            <p className="font-semibold text-stone-100 mb-1">Add books from this device?</p>
-            <p className="text-stone-400 mb-4">This device has {ask} {ask === 1 ? 'book' : 'books'} that your account doesn't have yet. Books already in your account are never doubled.</p>
+          <div className="w-full max-w-sm rounded-2xl border border-border bg-background p-5 text-sm">
+            <p className="font-semibold text-foreground mb-1">Add books from this device?</p>
+            <p className="text-muted-foreground mb-4">This device has {ask} {ask === 1 ? 'book' : 'books'} that your account doesn't have yet. Books already in your account are never doubled.</p>
             <div className="flex gap-2">
-              <button type="button" onClick={async () => { setAsk(null); await finishFirstSync(false); window.location.reload(); }} className="flex-1 rounded-lg border border-stone-700 py-2 text-stone-300 hover:bg-stone-800">Use account only</button>
-              <button type="button" onClick={async () => { setAsk(null); await finishFirstSync(true); window.location.reload(); }} className="flex-1 rounded-lg bg-amber-500 py-2 font-semibold text-stone-950 hover:bg-amber-400">Add {ask}</button>
+              <button type="button" onClick={async () => { setAsk(null); await finishFirstSync(false); window.location.reload(); }} className="flex-1 rounded-lg border border-input py-2 text-foreground-soft hover:bg-secondary">Use account only</button>
+              <button type="button" onClick={async () => { setAsk(null); await finishFirstSync(true); window.location.reload(); }} className="flex-1 rounded-lg bg-primary py-2 font-semibold text-primary-foreground hover:bg-primary">Add {ask}</button>
             </div>
           </div>
         </div>

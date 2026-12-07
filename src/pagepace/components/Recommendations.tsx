@@ -119,12 +119,12 @@ export const Recommendations: React.FC<{
   });
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+    <section className="rounded-2xl border border-border bg-card/60 p-5">
       <div className="flex items-center justify-between gap-3 mb-3">
         <div>
-          <h3 className="font-serif text-lg text-slate-100 flex items-center gap-2"><Sparkles className="w-4 h-4 text-amber-400" />What to read next</h3>
+          <h3 className="font-serif text-lg text-foreground flex items-center gap-2"><Sparkles className="w-4 h-4 text-primary" />What to read next</h3>
         </div>
-        <button onClick={run} disabled={loading} className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold text-slate-950 disabled:opacity-60">
+        <button onClick={run} disabled={loading} className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-60">
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />{recs.length ? 'New picks' : 'Get picks'}
         </button>
       </div>
@@ -132,7 +132,7 @@ export const Recommendations: React.FC<{
       {/* Smart Search to add any book to Want to read or Start reading with full metadata */}
       <div className="relative mb-3">
         <div className="relative">
-          <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={query}
@@ -141,35 +141,35 @@ export const Recommendations: React.FC<{
             onBlur={() => setTimeout(() => setShowDropdown(false), 220)}
             placeholder="Smart search by title, author, or ISBN…"
             aria-label="Search books to add to Want to read"
-            className="w-full pl-8 pr-16 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500/60"
+            className="w-full pl-8 pr-16 py-2 rounded-xl bg-background/80 border border-border text-xs text-foreground placeholder-foreground-subtle focus:outline-none focus:border-primary/60"
           />
           <div className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center gap-1">
-            {searching && <Loader2 className="w-3.5 h-3.5 text-amber-400 animate-spin" />}
-            <button type="button" onClick={() => setScannerOpen(true)} title="Scan barcode" aria-label="Scan barcode in What to read next" className="p-1.5 rounded-lg text-amber-400 hover:bg-amber-500/10">
+            {searching && <Loader2 className="w-3.5 h-3.5 text-primary animate-spin" />}
+            <button type="button" onClick={() => setScannerOpen(true)} title="Scan barcode" aria-label="Scan barcode in What to read next" className="p-1.5 rounded-lg text-primary hover:bg-primary/10">
               <ScanBarcode className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
         <BarcodeScannerModal isOpen={scannerOpen} onClose={() => setScannerOpen(false)} onDetected={(isbn) => handleSearch(isbn)} />
         {showDropdown && results.length > 0 && (
-          <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl bg-stone-900 border border-stone-700 shadow-2xl overflow-hidden divide-y divide-stone-800 max-h-72 overflow-y-auto">
-            <div className="px-3 py-1.5 bg-stone-950 text-[10px] font-mono uppercase tracking-wider text-amber-400 flex items-center gap-1.5 sticky top-0 z-10 border-b border-stone-800">
+          <div className="absolute left-0 right-0 top-full mt-1.5 z-40 rounded-xl bg-card border border-input shadow-2xl overflow-hidden divide-y divide-border max-h-72 overflow-y-auto">
+            <div className="px-3 py-1.5 bg-background text-[10px] font-mono uppercase tracking-wider text-primary flex items-center gap-1.5 sticky top-0 z-10 border-b border-border">
               <Globe className="w-3 h-3" />Google Books &amp; Open Library
             </div>
             {results.map((bk, idx) => {
               const saved = isSaved(bk.title);
               return (
-                <div key={`${bk.title}-${bk.author}-${idx}`} onMouseDown={(e) => e.preventDefault()} className="p-2.5 flex items-center justify-between gap-2.5 hover:bg-stone-800/80">
+                <div key={`${bk.title}-${bk.author}-${idx}`} onMouseDown={(e) => e.preventDefault()} className="p-2.5 flex items-center justify-between gap-2.5 hover:bg-secondary/80">
                   <div className="flex items-center gap-2.5 min-w-0">
                     {bk.coverUrl ? (
-                      <img src={bk.coverUrl} alt={bk.title} className="w-8 h-11 object-cover rounded border border-stone-700 shrink-0" />
+                      <img src={bk.coverUrl} alt={bk.title} className="w-8 h-11 object-cover rounded border border-input shrink-0" />
                     ) : (
-                      <div className="w-8 h-11 rounded bg-stone-800 border border-stone-700 flex items-center justify-center text-stone-400 shrink-0"><BookOpen className="w-3.5 h-3.5" /></div>
+                      <div className="w-8 h-11 rounded bg-secondary border border-input flex items-center justify-center text-muted-foreground shrink-0"><BookOpen className="w-3.5 h-3.5" /></div>
                     )}
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-stone-100 truncate">{bk.title}</p>
-                      <p className="text-[11px] text-stone-400 truncate">by {bk.author}</p>
-                      <p className="text-[10px] font-mono text-stone-500">{bk.totalPages} pages · {bk.genre}</p>
+                      <p className="text-xs font-semibold text-foreground truncate">{bk.title}</p>
+                      <p className="text-[11px] text-muted-foreground truncate">by {bk.author}</p>
+                      <p className="text-[10px] font-mono text-foreground-subtle">{bk.totalPages} pages · {bk.genre}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
@@ -208,33 +208,33 @@ export const Recommendations: React.FC<{
         )}
       </div>
 
-      {error && <p className="text-sm text-slate-400">{error}</p>}
+      {error && <p className="text-sm text-muted-foreground">{error}</p>}
       {(['year', 'recent'] as const).map((g) => {
         const list = recs.filter((r) => r.basedOn === g);
         return (
           <div key={g} className="mt-4">
-            <h4 className="text-[11px] uppercase tracking-wide text-amber-400 mb-2">{SECTION[g]}</h4>
-            {!list.length && <p className="text-xs text-slate-400">{loading ? 'Finding a pick…' : g === 'recent' ? 'No recent pick yet.' : 'No yearly pick yet.'}</p>}
+            <h4 className="text-[11px] uppercase tracking-wide text-primary mb-2">{SECTION[g]}</h4>
+            {!list.length && <p className="text-xs text-muted-foreground">{loading ? 'Finding a pick…' : g === 'recent' ? 'No recent pick yet.' : 'No yearly pick yet.'}</p>}
             <ul className="space-y-2">
               {list.map((r, i) => {
                 const saved = isSaved(r.title);
                 return (
-                  <li key={i} className="rounded-xl bg-slate-800/60 p-3 flex items-start gap-3">
+                  <li key={i} className="rounded-xl bg-secondary/60 p-3 flex items-start gap-3">
                     {r.coverUrl ? (
-                      <img src={r.coverUrl} alt={r.title} className="w-12 h-[4.5rem] object-cover rounded-md border border-slate-700 shrink-0 shadow-sm" />
+                      <img src={r.coverUrl} alt={r.title} className="w-12 h-[4.5rem] object-cover rounded-md border border-input shrink-0 shadow-sm" />
                     ) : (
-                      <div className="w-12 h-[4.5rem] rounded-md bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-500 shrink-0">
+                      <div className="w-12 h-[4.5rem] rounded-md bg-card border border-input flex items-center justify-center text-foreground-subtle shrink-0">
                         <BookOpen className="w-5 h-5" />
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-semibold text-slate-100">{r.title} <span className="font-normal text-slate-400">by {r.author}</span></p>
+                      <p className="text-sm font-semibold text-foreground">{r.title} <span className="font-normal text-muted-foreground">by {r.author}</span></p>
                       {(r.genre || r.totalPages) && (
-                        <p className="text-[11px] text-slate-400 font-mono mt-0.5">
+                        <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
                           {r.totalPages ? `${r.totalPages} pages` : ''}{r.totalPages && r.genre ? ' · ' : ''}{r.genre || ''}
                         </p>
                       )}
-                      <p className="text-xs text-slate-300 mt-1">{r.reason}</p>
+                      <p className="text-xs text-foreground-soft mt-1">{r.reason}</p>
                       <div className="flex flex-wrap items-center gap-2 mt-3">
                         <Button variant="secondary" size="sm" className="dark" disabled={saved} onClick={() => onSave(r)}>
                           {saved ? <><Check />Saved</> : <><BookmarkPlus />Want to read</>}

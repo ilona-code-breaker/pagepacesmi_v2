@@ -61,14 +61,14 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
         {/* Header */}
         <div className="flex items-start justify-between">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-primary font-semibold">
               <Target className="w-4 h-4" />
               Monthly Reading Goal
             </div>
             <h3 id="monthly-goal-title" className="text-xl font-serif font-bold text-foreground">
               Set Your Goal for {formatMonthLabel(monthKey)}
             </h3>
-            <p className="text-xs text-stone-400">
+            <p className="text-xs text-muted-foreground">
               Customize your monthly target to fit your current reading pace and schedule.
             </p>
           </div>
@@ -76,7 +76,7 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close goal editor"
-            className="p-1.5 rounded-xl text-stone-400 hover:text-stone-200 hover:bg-stone-800 transition-colors"
+            className="p-1.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
           >
             <X className="w-5 h-5" />
           </Button>
@@ -89,20 +89,20 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
         <form onSubmit={handleSave} className="space-y-5">
           {/* Target Metric Segmented Selector */}
           <div className="space-y-2">
-            <label className="text-xs font-medium text-stone-300">
+            <label className="text-xs font-medium text-foreground-soft">
               Goal Measurement Focus
             </label>
-            <div className="grid grid-cols-3 gap-1.5 p-1 bg-stone-950 rounded-xl border border-stone-800">
+            <div className="grid grid-cols-3 gap-1.5 p-1 bg-background rounded-xl border border-border">
               <Button variant="ghost"
                 type="button"
                 onClick={() => setTargetType('books')}
                 className={`min-w-0 py-2 px-2 text-xs font-medium rounded-lg transition-colors flex items-center justify-center gap-1.5 ${
                   targetType === 'books'
-                    ? 'bg-stone-800 text-stone-100 shadow-sm border border-stone-700'
-                    : 'text-stone-400 hover:text-stone-200'
+                    ? 'bg-secondary text-foreground shadow-sm border border-input'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <BookOpen className="w-3.5 h-3.5 text-amber-400" />
+                <BookOpen className="w-3.5 h-3.5 text-primary" />
                 Books
               </Button>
               <Button variant="ghost"
@@ -110,11 +110,11 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
                 onClick={() => setTargetType('pages')}
                 className={`min-w-0 py-2 px-2 text-xs font-medium rounded-lg transition-colors flex items-center justify-center gap-1.5 ${
                   targetType === 'pages'
-                    ? 'bg-stone-800 text-stone-100 shadow-sm border border-stone-700'
-                    : 'text-stone-400 hover:text-stone-200'
+                    ? 'bg-secondary text-foreground shadow-sm border border-input'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <Layers className="w-3.5 h-3.5 text-amber-400" />
+                <Layers className="w-3.5 h-3.5 text-primary" />
                 Pages
               </Button>
               <Button variant="ghost"
@@ -122,11 +122,11 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
                 onClick={() => setTargetType('both')}
                 className={`min-w-0 py-2 px-2 text-xs font-medium rounded-lg transition-colors flex items-center justify-center gap-1.5 ${
                   targetType === 'both'
-                    ? 'bg-stone-800 text-stone-100 shadow-sm border border-stone-700'
-                    : 'text-stone-400 hover:text-stone-200'
+                    ? 'bg-secondary text-foreground shadow-sm border border-input'
+                    : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                <Target className="w-3.5 h-3.5 text-amber-400" />
+                <Target className="w-3.5 h-3.5 text-primary" />
                 Both
               </Button>
             </div>
@@ -134,13 +134,13 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
 
           {/* Book Target Field */}
           {(targetType === 'books' || targetType === 'both') && (
-            <div className="p-4 rounded-xl bg-stone-950/70 border border-stone-800 space-y-2.5">
+            <div className="p-4 rounded-xl bg-background/70 border border-border space-y-2.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-stone-300 flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5 text-amber-400" />
+                <label className="text-xs font-medium text-foreground-soft flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5 text-primary" />
                   Target Finished Books
                 </label>
-                <span className="font-mono text-sm font-bold text-amber-400">
+                <span className="font-mono text-sm font-bold text-primary">
                   {targetBooks || '—'} {Number(targetBooks) === 1 ? 'book' : 'books'}
                 </span>
               </div>
@@ -152,10 +152,10 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
                 max={50}
                 value={targetBooks}
                 onChange={(e) => setTargetBooks(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 font-mono text-sm focus:outline-none focus:border-amber-500/50"
+                className="w-full px-3.5 py-2 rounded-xl bg-card border border-border text-foreground font-mono text-sm focus:outline-none focus:border-primary/50"
               />
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[11px] text-stone-500 mr-1">Presets:</span>
+                <span className="text-[11px] text-foreground-subtle mr-1">Presets:</span>
                 {bookPresets.map((num) => (
                   <Button variant="ghost"
                     key={num}
@@ -163,8 +163,8 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
                     onClick={() => setTargetBooks(String(num))}
                     className={`text-xs px-2.5 py-1 rounded-md font-mono transition-colors ${
                       Number(targetBooks) === num
-                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold'
-                        : 'bg-stone-800 text-stone-400 hover:text-stone-200'
+                        ? 'bg-primary/20 text-primary-soft border border-primary/40 font-semibold'
+                        : 'bg-secondary text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     {num}
@@ -176,13 +176,13 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
 
           {/* Pages Target Field */}
           {(targetType === 'pages' || targetType === 'both') && (
-            <div className="p-4 rounded-xl bg-stone-950/70 border border-stone-800 space-y-2.5">
+            <div className="p-4 rounded-xl bg-background/70 border border-border space-y-2.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-stone-300 flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-amber-400" />
+                <label className="text-xs font-medium text-foreground-soft flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-primary" />
                   Target Pages Read
                 </label>
-                <span className="font-mono text-sm font-bold text-amber-400">
+                <span className="font-mono text-sm font-bold text-primary">
                   {targetPages === '' ? '—' : Number(targetPages).toLocaleString()} pages
                 </span>
               </div>
@@ -195,10 +195,10 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
                 step={50}
                 value={targetPages}
                 onChange={(e) => setTargetPages(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl bg-stone-900 border border-stone-800 text-stone-100 font-mono text-sm focus:outline-none focus:border-amber-500/50"
+                className="w-full px-3.5 py-2 rounded-xl bg-card border border-border text-foreground font-mono text-sm focus:outline-none focus:border-primary/50"
               />
               <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="text-[11px] text-stone-500 mr-1">Presets:</span>
+                <span className="text-[11px] text-foreground-subtle mr-1">Presets:</span>
                 {pagePresets.map((pg) => (
                   <Button variant="ghost"
                     key={pg}
@@ -206,8 +206,8 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
                     onClick={() => setTargetPages(String(pg))}
                     className={`text-xs px-2 py-1 rounded-md font-mono transition-colors ${
                       Number(targetPages) === pg
-                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold'
-                        : 'bg-stone-800 text-stone-400 hover:text-stone-200'
+                        ? 'bg-primary/20 text-primary-soft border border-primary/40 font-semibold'
+                        : 'bg-secondary text-muted-foreground hover:text-foreground'
                     }`}
                   >
                     {pg}
@@ -219,8 +219,8 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
 
           {/* Monthly Intention / Theme */}
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-stone-300 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <label className="text-xs font-medium text-foreground-soft flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-primary" />
               Monthly Intention or Theme (Optional)
             </label>
             <input
@@ -228,12 +228,12 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
               value={intention}
               onChange={(e) => setIntention(e.target.value)}
               placeholder="e.g. Savoring cozy autumn fiction, 30 mins each night"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-stone-950 border border-stone-800 text-stone-100 placeholder-stone-500 text-xs sm:text-sm focus:outline-none focus:border-amber-500/50"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-background border border-border text-foreground placeholder-foreground-subtle text-xs sm:text-sm focus:outline-none focus:border-primary/50"
             />
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-stone-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-border">
             <Button variant="ghost"
               type="button"
               onClick={() => {
@@ -242,7 +242,7 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
                 setTargetPages('1000');
                 setIntention('Consistent daily reading & joyful book exploration');
               }}
-              className="text-xs text-stone-500 hover:text-stone-300 flex items-center gap-1"
+              className="text-xs text-foreground-subtle hover:text-foreground-soft flex items-center gap-1"
             >
               <RotateCcw className="w-3 h-3" /> Reset Defaults
             </Button>
@@ -251,14 +251,14 @@ export const GoalEditModal: React.FC<GoalEditModalProps> = ({
               <Button variant="ghost"
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-400 hover:text-stone-200 hover:bg-stone-800 transition-colors"
+                className="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
               >
                 Cancel
               </Button>
               <Button
                 type="submit"
                 disabled={!canSave}
-                className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs sm:text-sm transition-all shadow-md active:scale-95"
+                className="flex items-center gap-1.5 px-5 py-2 rounded-xl bg-primary hover:bg-primary text-primary-foreground font-bold text-xs sm:text-sm transition-all shadow-md active:scale-95"
               >
                 <Check className="w-4 h-4" />
                 Save Goal

@@ -24,7 +24,7 @@ export const ArchetypeCodex: React.FC<{ books?: BookEntry[] }> = ({ books = [] }
       case 'narrative-comet':
         return <Flame className="w-6 h-6 text-rose-400" />;
       case 'speed-reader':
-        return <Zap className="w-6 h-6 text-amber-400" />;
+        return <Zap className="w-6 h-6 text-primary" />;
       case 'momentum-builder':
         return <Rocket className="w-6 h-6 text-emerald-400" />;
       case 'steady-cruiser':
@@ -42,15 +42,15 @@ export const ArchetypeCodex: React.FC<{ books?: BookEntry[] }> = ({ books = [] }
   return (
     <div className="space-y-10 animate-in fade-in duration-200">
       {/* Intro Philosophy Header */}
-      <div className="p-6 sm:p-8 rounded-2xl bg-stone-900/60 border border-stone-800 space-y-4">
-        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-400 font-semibold">
+      <div className="p-6 sm:p-8 rounded-2xl bg-card/60 border border-border space-y-4">
+        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-primary font-semibold">
           <Heart className="w-4 h-4 text-rose-400" />
           The PagePace Philosophy
         </div>
-        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-100">
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-foreground">
           7 Reading Speed Archetypes • Every Pace is a Superpower
         </h2>
-        <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
+        <p className="text-foreground-soft text-sm sm:text-base leading-relaxed">
           Traditional book trackers obsess over raw page volume and arbitrary yearly quotas.
           PagePace reframes reading velocity into reader identity. We never shame slower readers—we celebrate
           Bedtime Tasters for restorative self-care and Book Sommeliers for deep literary aeration,
@@ -64,20 +64,20 @@ export const ArchetypeCodex: React.FC<{ books?: BookEntry[] }> = ({ books = [] }
         {archetypeList.map((arch) => { const count = collected.get(arch.id) ?? 0; const locked = count === 0; return (
           <div
             key={arch.id}
-            className={`relative p-6 rounded-2xl bg-stone-900/80 border transition-all space-y-4 flex flex-col justify-between ${locked ? 'border-stone-800 opacity-80' : 'border-stone-700'}`}
+            className={`relative p-6 rounded-2xl bg-card/80 border transition-all space-y-4 flex flex-col justify-between ${locked ? 'border-border opacity-80' : 'border-input'}`}
             style={locked ? undefined : { borderColor: arch.accentHex + '88' }}
           >
-            <div className={`text-[11px] font-mono font-semibold ${locked ? 'text-stone-400' : ''}`} style={locked ? undefined : { color: arch.accentHex }}>
+            <div className={`text-[11px] font-mono font-semibold ${locked ? 'text-muted-foreground' : ''}`} style={locked ? undefined : { color: arch.accentHex }}>
               {locked ? `Not read at this pace yet · ${unlockHint(arch)}` : `${count} ${count === 1 ? 'book' : 'books'} read at this pace`}
             </div>
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-xl bg-stone-950 border border-stone-800 shadow-sm">
+                  <div className="p-3 rounded-xl bg-background border border-border shadow-sm">
                     {getArchetypeIcon(arch.id)}
                   </div>
                   <div>
-                    <h3 className="text-base font-serif font-bold text-stone-100">{arch.name}</h3>
+                    <h3 className="text-base font-serif font-bold text-foreground">{arch.name}</h3>
                     <span className="text-xs font-mono font-semibold" style={{ color: arch.accentHex }}>
                       {arch.ppdRange}
                     </span>
@@ -86,20 +86,20 @@ export const ArchetypeCodex: React.FC<{ books?: BookEntry[] }> = ({ books = [] }
                 <span className="text-2xl">{arch.badgeEmoji}</span>
               </div>
 
-              <p className="text-xs font-serif italic text-stone-300">
+              <p className="text-xs font-serif italic text-foreground-soft">
                 “{arch.tagline}”
               </p>
 
-              <p className="text-xs text-stone-400 leading-relaxed">
+              <p className="text-xs text-muted-foreground leading-relaxed">
                 {arch.description}
               </p>
             </div>
 
-            <div className="pt-3 border-t border-stone-800/80 space-y-2">
-              <div className="text-[10px] font-mono text-stone-500 uppercase tracking-wider">
+            <div className="pt-3 border-t border-border/80 space-y-2">
+              <div className="text-[10px] font-mono text-foreground-subtle uppercase tracking-wider">
                 Reading Philosophy:
               </div>
-              <p className="text-[11px] text-stone-300 italic leading-snug">
+              <p className="text-[11px] text-foreground-soft italic leading-snug">
                 {arch.celebrationPhilosophy}
               </p>
 
@@ -107,7 +107,7 @@ export const ArchetypeCodex: React.FC<{ books?: BookEntry[] }> = ({ books = [] }
                 {arch.strengths.map((str) => (
                   <span
                     key={str}
-                    className="text-[11px] px-2 py-0.5 rounded-md bg-stone-950 border border-stone-800 text-stone-300 font-mono"
+                    className="text-[11px] px-2 py-0.5 rounded-md bg-background border border-border text-foreground-soft font-mono"
                   >
                     {str}
                   </span>
