@@ -26,12 +26,12 @@ export async function renderYearReviewImage(r: YearInReview, streak: StreakInfo)
   ctx.fillText('PAGEPACE · YEAR IN REVIEW', W / 2, 170);
 
   ctx.fillStyle = '#fafaf9';
-  ctx.font = '700 260px Fraunces, Georgia, serif';
+  ctx.font = '700 260px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(String(r.year), W / 2, 440);
 
   const stat = (label: string, value: string, x: number, y: number) => {
     ctx.fillStyle = '#fbbf24';
-    ctx.font = '700 110px Fraunces, Georgia, serif';
+    ctx.font = '700 110px "Plus Jakarta Sans", sans-serif';
     ctx.fillText(value, x, y);
     ctx.fillStyle = '#a8a29e';
     ctx.font = '500 34px "Plus Jakarta Sans", sans-serif';
@@ -65,7 +65,7 @@ export async function renderYearReviewImage(r: YearInReview, streak: StreakInfo)
     ctx.font = '600 28px "JetBrains Mono", monospace';
     ctx.fillText(label.toUpperCase(), W / 2, y);
     ctx.fillStyle = '#f5f5f4';
-    ctx.font = 'italic 600 46px Fraunces, Georgia, serif';
+    ctx.font = 'italic 600 46px "Plus Jakarta Sans", sans-serif';
     const text = value.length > 38 ? value.slice(0, 36) + '…' : value;
     ctx.fillText(text, W / 2, y + 58);
   };

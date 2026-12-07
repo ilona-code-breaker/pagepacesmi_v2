@@ -118,12 +118,12 @@ export const StoryCardCanvas: React.FC<StoryCardCanvasProps> = ({ book, archetyp
 
     // Archetype Name
     ctx.textBaseline = 'alphabetic';
-    ctx.font = '700 44px "Cinzel", "Fraunces", serif';
+    ctx.font = '700 44px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = '#ffffff';
     ctx.fillText(archetype.name.toUpperCase(), width / 2, badgeY + 105);
 
     // Archetype Tagline
-    ctx.font = 'italic 400 24px "Fraunces", Georgia, serif';
+    ctx.font = 'italic 400 24px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = '#cbd5e1';
     ctx.fillText(`“${archetype.tagline}”`, width / 2, badgeY + 150);
 
@@ -137,7 +137,7 @@ export const StoryCardCanvas: React.FC<StoryCardCanvasProps> = ({ book, archetyp
 
     // Book Title Box
     const bookY = badgeY + (isStory ? 270 : 230);
-    ctx.font = '700 48px "Fraunces", Georgia, serif';
+    ctx.font = '700 48px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = '#ffffff';
     
     // Wrap title if needed
@@ -212,7 +212,7 @@ export const StoryCardCanvas: React.FC<StoryCardCanvasProps> = ({ book, archetyp
       ctx.lineWidth = 1;
       ctx.strokeRect(qx, quoteY, quoteBoxW, quoteBoxH);
 
-      ctx.font = 'italic 24px "Fraunces", Georgia, serif';
+      ctx.font = 'italic 24px "Plus Jakarta Sans", sans-serif';
       ctx.fillStyle = '#e7e5e4';
       wrapText(ctx, `“${book.review.trim()}”`, width / 2, quoteY + 60, quoteBoxW - 60, 36);
     }
