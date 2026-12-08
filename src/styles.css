@@ -212,25 +212,20 @@ body {
   box-shadow: var(--binding-shadow), 0 24px 60px color-mix(in oklab, var(--background) 70%, transparent);
 }
 
-/* The binding ribbon belongs to content rectangles, never to fields or small action buttons. */
+/* The binding ribbon belongs to large panels and pop-ups only. Small statistic
+   boxes stay clean: mark them with the marker class `bookmark-none` (no styles of
+   its own, it only opts the element out of the automatic ribbon below). */
 .bookmark-panel,
 .paper-modal,
-.pagepace button[class~="rounded-2xl"][class~="border"],
-.pagepace :where(div, section, article, aside)[class~="border"]:is(
+.pagepace :where(div, section, article, aside)[class~="border"]:not(.bookmark-none):is(
   [class~="rounded-2xl"],
   [class~="rounded-t-2xl"],
-  [class~="sm:rounded-2xl"],
-  [class~="rounded-xl"],
-  [class~="rounded-lg"]
+  [class~="sm:rounded-2xl"]
 ):is(
-  [class~="p-2"],
-  [class~="p-3"],
   [class~="p-4"],
   [class~="p-5"],
   [class~="p-6"],
-  [class~="p-12"],
-  [class~="px-3"][class~="py-2"],
-  [class~="px-4"][class~="py-3"]
+  [class~="p-12"]
 ) {
   position: relative;
   &::before {

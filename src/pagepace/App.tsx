@@ -348,7 +348,7 @@ export default function App() {
               </button>
             ); })()}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-              <button type="button" onClick={() => setCurrentTab('year')} className="min-w-0 text-left p-4 rounded-2xl bg-card/60 border border-border hover:border-primary/40 transition-colors">
+              <button type="button" onClick={() => setCurrentTab('year')} className="min-w-0 text-left p-4 rounded-2xl bg-card/60 border border-border hover:border-primary/40 transition-colors bookmark-panel">
                 <div className="text-[11px] font-mono uppercase tracking-wider text-foreground-subtle">Books read in {new Date().getFullYear()}</div>
                 <div className="text-3xl font-serif font-bold text-primary mt-1">{statsBooks.filter((b) => (b.finishDate || '').startsWith(String(new Date().getFullYear()))).length}</div>
                 <div className="text-[11px] text-foreground-subtle mt-1">See goals & progress →</div>

@@ -57,7 +57,7 @@ export const YearInReview: React.FC<{
   };
 
   const Stat = ({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) => (
-    <div className="p-4 rounded-2xl bg-card/70 border border-border">
+    <div className="p-4 rounded-2xl bg-card/70 border border-border bookmark-none">
       <div className="text-[11px] font-mono uppercase tracking-wider text-foreground-subtle flex items-center gap-1.5">
         {icon}
         {label}
@@ -71,7 +71,7 @@ export const YearInReview: React.FC<{
       <button
         type="button"
         onClick={() => onSelectBook(book)}
-        className="p-4 rounded-2xl bg-card/70 border border-border hover:border-primary/40 text-left flex items-center gap-3 transition-colors"
+        className="p-4 rounded-2xl bg-card/70 border border-border hover:border-primary/40 text-left flex items-center gap-3 transition-colors bookmark-none"
       >
         {book.coverUrl ? (
           <img src={book.coverUrl} alt="" className="w-10 h-14 object-cover rounded-md border border-border" />
@@ -219,13 +219,13 @@ export const YearInReview: React.FC<{
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-            <div className="p-4 rounded-2xl bg-card/70 border border-border">
+            <div className="p-4 rounded-2xl bg-card/70 border border-border bookmark-none">
               <div className="text-[11px] font-mono uppercase tracking-wider text-foreground-subtle">Top genre</div>
               <div className="font-serif font-bold text-foreground mt-1">
                 {review.topGenre ? `${review.topGenre.name} (${review.topGenre.count})` : '–'}
               </div>
             </div>
-            <div className="p-4 rounded-2xl bg-card/70 border border-border">
+            <div className="p-4 rounded-2xl bg-card/70 border border-border bookmark-none">
               <div className="text-[11px] font-mono uppercase tracking-wider text-foreground-subtle flex items-center gap-1">
                 <User className="w-3 h-3" /> Most-read author
               </div>
@@ -233,7 +233,7 @@ export const YearInReview: React.FC<{
                 {review.topAuthor ? `${review.topAuthor.name} (${review.topAuthor.count})` : '–'}
               </div>
             </div>
-            <div className="p-4 rounded-2xl bg-card/70 border border-border">
+            <div className="p-4 rounded-2xl bg-card/70 border border-border bookmark-none">
               <div className="text-[11px] font-mono uppercase tracking-wider text-foreground-subtle flex items-center gap-1">
                 <Trophy className="w-3 h-3" /> Your archetype
               </div>

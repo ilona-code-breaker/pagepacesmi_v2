@@ -14,7 +14,7 @@ export const StreakWidget: React.FC<{ books: BookEntry[]; goals?: Record<string,
     <button
       type="button"
       onClick={onOpenYear}
-      className="h-full w-full text-left p-4 rounded-2xl bg-gradient-to-r from-orange-500/10 via-card/60 to-card/60 border border-orange-500/30 flex flex-col justify-center gap-3 hover:border-orange-500/60 transition-colors"
+      className="h-full w-full text-left p-4 rounded-2xl bg-gradient-to-r from-orange-500/10 via-card/60 to-card/60 border border-orange-500/30 flex flex-col justify-center gap-3 hover:border-orange-500/60 transition-colors bookmark-panel"
     >
       <div className="flex items-center gap-3">
         <div className={`p-2.5 rounded-xl shrink-0 ${s.current > 0 ? 'bg-orange-500/20 text-orange-400' : 'bg-secondary text-foreground-subtle'}`}>

@@ -59,5 +59,5 @@
 - [x] Test persistence and verify both palettes in the preview.
 
 # Bookmark accents
-- [x] Add the brass bookmark notch to content cards, stat boxes, and pop-ups without changing form controls or layouts.
-- [x] Verify dashboard, Progress, My Library, Track Books, and phone layout.
+- [x] Add the brass bookmark notch to large panels and pop-ups only; small statistic boxes stay clean without changing form controls or layouts.
+- [x] Verify dashboard, Progress, My Library, Archive, Codex, Track Books, share card, and phone layout.
