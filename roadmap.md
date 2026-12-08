@@ -52,3 +52,8 @@
 - [x] Add literary serif typography while keeping controls and statistics readable.
 - [x] Add restrained paper, embossed-edge, bookmark, and chapter-rule accents without changing reading flows.
 - [x] Check desktop and phone pages and popups.
+
+# Reading palettes
+- [x] Make aged book pages the default and retain espresso as night mode.
+- [x] Add a remembered day/night switch on phone and desktop without changing layouts.
+- [x] Test persistence and verify both palettes in the preview.

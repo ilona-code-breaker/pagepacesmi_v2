@@ -13,6 +13,9 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
+// Apply a saved night preference before the first paint; aged paper needs no class.
+const READING_THEME_INIT = `(function(){try{var t=localStorage.getItem('pagepace_reading_theme_v1');if(t==='"night"'||t==='night'){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}}catch{}})();`;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -85,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Track your books, reading pace, streaks and favourite quotes." },
       { property: "og:title", content: "PagePace – Reading Tracker" },
       { property: "og:description", content: "Track your books, reading pace, streaks and favourite quotes." },
-      { name: "theme-color", content: "#0f1117" },
+      { name: "theme-color", content: "#f3ecdc" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
       { name: "apple-mobile-web-app-title", content: "PagePace" },
@@ -118,9 +121,10 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: READING_THEME_INIT }} />
         <HeadContent />
       </head>
-      <body className="bg-[#0f1117] text-stone-100 antialiased selection:bg-amber-500/30 selection:text-amber-200 min-h-screen">
+      <body className="bg-background text-foreground antialiased selection:bg-primary/25 selection:text-foreground min-h-screen">
         {children}
         <Scripts />
       </body>

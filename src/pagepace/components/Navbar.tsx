@@ -1,12 +1,15 @@
 import { AccountButton } from './AccountButton';
 import React from 'react';
-import { BookOpen, Volume2, VolumeX, Plus, Compass, Share2, CalendarHeart, Library } from 'lucide-react';
+import { BookOpen, Volume2, VolumeX, Plus, Compass, Share2, CalendarHeart, Library, Moon, Sun } from 'lucide-react';
+import type { ReadingTheme } from '../hooks/useReadingTheme';
 
 interface NavbarProps {
   currentTab: 'track' | 'library' | 'year' | 'codex' | 'corner';
   onTabChange: (tab: 'track' | 'library' | 'year' | 'codex' | 'corner') => void;
   soundEnabled: boolean;
   onToggleSound: () => void;
+  theme: ReadingTheme;
+  onToggleTheme: () => void;
   libraryCount: number;
   onOpenShareCard?: () => void;
   onAddBook: () => void;
@@ -28,8 +31,18 @@ const AddBookButton: React.FC<{ onClick: () => void; label?: string }> = ({ onCl
   </button>
 );
 
+const ThemeToggle: React.FC<{ theme: ReadingTheme; onToggle: () => void }> = ({ theme, onToggle }) => {
+  const label = theme === 'paper' ? 'Switch to night library' : 'Switch to aged book pages';
+  return (
+    <button type="button" onClick={onToggle} aria-label={label} title={label}
+      className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/60 shrink-0">
+      {theme === 'paper' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-primary" />}
+    </button>
+  );
+};
+
 export const Navbar: React.FC<NavbarProps> = ({
-  currentTab, onTabChange, soundEnabled, onToggleSound, libraryCount, onOpenShareCard, onAddBook,
+  currentTab, onTabChange, soundEnabled, onToggleSound, theme, onToggleTheme, libraryCount, onOpenShareCard, onAddBook,
 }) => {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/90 backdrop-blur-md">
@@ -48,6 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="lg:hidden flex items-center gap-1 shrink-0">
             <AddBookButton onClick={onAddBook} label="Book" />
             <AccountButton />
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             <button type="button" onClick={onToggleSound} className="p-2 rounded-xl text-muted-foreground hover:bg-secondary/60 shrink-0"
               title={soundEnabled ? 'Mute celebratory sound' : 'Enable celebratory sound'}>
               {soundEnabled ? <Volume2 className="w-4 h-4 text-primary" /> : <VolumeX className="w-4 h-4 text-foreground-subtle" />}
@@ -86,6 +100,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>Share</span>
               </button>
             )}
+            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             <button type="button" onClick={onToggleSound} className="p-2 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/60 shrink-0"
               title={soundEnabled ? 'Mute celebratory sound' : 'Enable celebratory sound'}>
               {soundEnabled ? <Volume2 className="w-4 h-4 text-primary" /> : <VolumeX className="w-4 h-4 text-foreground-subtle" />}

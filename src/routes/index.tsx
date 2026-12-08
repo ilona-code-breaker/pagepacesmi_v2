@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Loading() {
-  return <div className="flex min-h-screen items-center justify-center text-stone-400 font-serif">Opening your library…</div>;
+  return <div className="flex min-h-screen items-center justify-center bg-background text-muted-foreground font-serif">Opening your library…</div>;
 }
 
 function Index() {

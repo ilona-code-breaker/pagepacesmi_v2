@@ -42,6 +42,7 @@ import { LibraryAchievementsGuide } from './components/LibraryAchievementBar';
 import { PaceSimulator } from './components/PaceSimulator';
 import { loadBirthday, loadTbrStarted, loadYearlyGoals, recordTbrStart, type ReadingContext } from './utils/readingAchievements';
 import { useReadingLists } from './hooks/useReadingLists';
+import { useReadingTheme } from './hooks/useReadingTheme';
 import { moveOwnedToReadingList, syncTrackedOwnedBook } from './utils/ownedReading';
 import { getCurrentMonthKey } from './utils/goalUtils';
 import {
@@ -83,6 +84,7 @@ const DEFAULT_INITIAL_GOALS: Record<string, MonthlyGoal> = {
 };
 
 export default function App() {
+  const { theme, toggleTheme } = useReadingTheme();
   const [books, setBooks] = useState<BookEntry[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -324,6 +326,8 @@ export default function App() {
         }}
         soundEnabled={soundEnabled}
         onToggleSound={() => setSoundEnabled((prev) => !prev)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         libraryCount={books.length}
         onOpenShareCard={() => setIsShareCardOpen(true)}
         onAddBook={openTrack}

@@ -9,7 +9,8 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/* Only the root switch selects a palette; legacy nested `dark` markers cannot lock panels to night. */
+@custom-variant dark (&:where(:root.dark, :root.dark *));
 
 /*
  * Design system definition.
@@ -81,6 +82,50 @@
 
 :root {
   --radius: 0.625rem;
+  color-scheme: light;
+  --surface-raised: oklch(0.985 0.015 85);
+  --foreground-soft: oklch(0.36 0.035 58);
+  --foreground-subtle: oklch(0.46 0.03 60);
+  --foreground-faint: oklch(0.5 0.027 65);
+  --primary-soft: oklch(0.43 0.1 70);
+  --primary-strong: oklch(0.45 0.11 68);
+
+  /* Well-loved book pages: warm cream, printer's ink, and burnished brass. */
+  --background: oklch(0.955 0.024 82);
+  --foreground: oklch(0.23 0.03 50);
+  --card: oklch(0.975 0.018 85);
+  --card-foreground: oklch(0.23 0.03 50);
+  --popover: oklch(0.985 0.015 85);
+  --popover-foreground: oklch(0.23 0.03 50);
+  --primary: oklch(0.52 0.115 72);
+  --primary-foreground: oklch(0.98 0.015 85);
+  --secondary: oklch(0.91 0.028 80);
+  --secondary-foreground: oklch(0.28 0.03 55);
+  --muted: oklch(0.915 0.025 78);
+  --muted-foreground: oklch(0.46 0.035 60);
+  --accent: oklch(0.89 0.04 78);
+  --accent-foreground: oklch(0.3 0.04 55);
+  --destructive: oklch(0.52 0.17 28);
+  --destructive-foreground: oklch(0.98 0.015 85);
+  --border: oklch(0.86 0.028 75);
+  --input: oklch(0.8 0.035 72);
+  --ring: oklch(0.52 0.115 72);
+  --chart-1: oklch(0.58 0.11 75);
+  --chart-2: oklch(0.5 0.08 150);
+  --chart-3: oklch(0.55 0.1 38);
+  --chart-4: oklch(0.5 0.08 300);
+  --chart-5: oklch(0.52 0.07 230);
+  --sidebar: oklch(0.935 0.025 80);
+  --sidebar-foreground: oklch(0.23 0.03 50);
+  --sidebar-primary: oklch(0.52 0.115 72);
+  --sidebar-primary-foreground: oklch(0.98 0.015 85);
+  --sidebar-accent: oklch(0.91 0.028 80);
+  --sidebar-accent-foreground: oklch(0.28 0.03 55);
+  --sidebar-border: oklch(0.86 0.028 75);
+  --sidebar-ring: oklch(0.52 0.115 72);
+}
+
+:root.dark {
   color-scheme: dark;
   --surface-raised: oklch(0.335 0.03 55);
   --foreground-soft: oklch(0.865 0.03 80);
@@ -88,42 +133,6 @@
   --foreground-faint: oklch(0.59 0.027 65);
   --primary-soft: oklch(0.84 0.075 83);
   --primary-strong: oklch(0.655 0.09 74);
-
-  --background: oklch(0.185 0.022 52);
-  --foreground: oklch(0.925 0.025 82);
-  --card: oklch(0.235 0.025 52);
-  --card-foreground: oklch(0.925 0.025 82);
-  --popover: oklch(0.255 0.027 52);
-  --popover-foreground: oklch(0.925 0.025 82);
-  --primary: oklch(0.735 0.105 78);
-  --primary-foreground: oklch(0.185 0.022 52);
-  --secondary: oklch(0.305 0.032 55);
-  --secondary-foreground: oklch(0.88 0.032 80);
-  --muted: oklch(0.285 0.025 52);
-  --muted-foreground: oklch(0.72 0.027 70);
-  --accent: oklch(0.335 0.04 62);
-  --accent-foreground: oklch(0.9 0.06 85);
-  --destructive: oklch(0.68 0.15 28);
-  --destructive-foreground: oklch(0.96 0.02 80);
-  --border: oklch(0.36 0.029 58);
-  --input: oklch(0.385 0.03 58);
-  --ring: oklch(0.735 0.105 78);
-  --chart-1: oklch(0.735 0.105 78);
-  --chart-2: oklch(0.67 0.075 150);
-  --chart-3: oklch(0.68 0.085 38);
-  --chart-4: oklch(0.67 0.07 300);
-  --chart-5: oklch(0.7 0.06 230);
-  --sidebar: oklch(0.215 0.025 52);
-  --sidebar-foreground: oklch(0.925 0.025 82);
-  --sidebar-primary: oklch(0.735 0.105 78);
-  --sidebar-primary-foreground: oklch(0.185 0.022 52);
-  --sidebar-accent: oklch(0.305 0.032 55);
-  --sidebar-accent-foreground: oklch(0.88 0.032 80);
-  --sidebar-border: oklch(0.36 0.029 58);
-  --sidebar-ring: oklch(0.735 0.105 78);
-}
-
-.dark {
   --background: oklch(0.185 0.022 52);
   --foreground: oklch(0.925 0.025 82);
   --card: oklch(0.235 0.025 52);
@@ -252,8 +261,8 @@ body {
   background: var(--muted-foreground);
 }
 
-/* Shared genre-chart palette */
-:root {
+/* Shared genre-chart palette for the espresso night library. */
+:root.dark {
   --genre-0: oklch(0.7 0.09 295);
   --genre-1: oklch(0.72 0.1 350);
   --genre-2: oklch(0.73 0.085 230);
@@ -266,6 +275,22 @@ body {
   --genre-9: oklch(0.72 0.075 160);
   --genre-10: oklch(0.66 0.08 305);
   --genre-11: oklch(0.73 0.025 75);
+}
+
+/* Keep chart fills legible against cream paper; night mode retains the original palette. */
+:root {
+  --genre-0: oklch(0.54 0.09 295);
+  --genre-1: oklch(0.56 0.1 350);
+  --genre-2: oklch(0.54 0.085 230);
+  --genre-3: oklch(0.54 0.12 25);
+  --genre-4: oklch(0.55 0.09 320);
+  --genre-5: oklch(0.54 0.1 60);
+  --genre-6: oklch(0.61 0.1 90);
+  --genre-7: oklch(0.53 0.1 40);
+  --genre-8: oklch(0.48 0.09 25);
+  --genre-9: oklch(0.51 0.075 160);
+  --genre-10: oklch(0.51 0.08 305);
+  --genre-11: oklch(0.54 0.04 75);
 }
 
 .bookcase {
