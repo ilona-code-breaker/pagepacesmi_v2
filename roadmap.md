@@ -57,3 +57,7 @@
 - [x] Make aged book pages the default and retain espresso as night mode.
 - [x] Add a remembered day/night switch on phone and desktop without changing layouts.
 - [x] Test persistence and verify both palettes in the preview.
+
+# Bookmark accents
+- [x] Add the brass bookmark notch to content cards, stat boxes, and pop-ups without changing form controls or layouts.
+- [x] Verify dashboard, Progress, My Library, Track Books, and phone layout.

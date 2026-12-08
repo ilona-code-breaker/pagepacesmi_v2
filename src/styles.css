@@ -212,7 +212,26 @@ body {
   box-shadow: var(--binding-shadow), 0 24px 60px color-mix(in oklab, var(--background) 70%, transparent);
 }
 
-@utility bookmark-panel {
+/* The binding ribbon belongs to content rectangles, never to fields or small action buttons. */
+.bookmark-panel,
+.paper-modal,
+.pagepace button[class~="rounded-2xl"][class~="border"],
+.pagepace :where(div, section, article, aside)[class~="border"]:is(
+  [class~="rounded-2xl"],
+  [class~="rounded-t-2xl"],
+  [class~="sm:rounded-2xl"],
+  [class~="rounded-xl"],
+  [class~="rounded-lg"]
+):is(
+  [class~="p-2"],
+  [class~="p-3"],
+  [class~="p-4"],
+  [class~="p-5"],
+  [class~="p-6"],
+  [class~="p-12"],
+  [class~="px-3"][class~="py-2"],
+  [class~="px-4"][class~="py-3"]
+) {
   position: relative;
   &::before {
     content: "";
