@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { BookEntry } from '../types/book';
 import {
   parseCsvRaw,
@@ -43,6 +43,12 @@ export function mergeImportedRows(
   return Array.from(map.values());
 }
 
+/** Goodreads to-read and currently-reading rows, whatever shelf filter is chosen for finished books. */
+export function activeShelfRows(rawRows: string[][], options: CsvParseOptions): CsvAnalysisResult['validRows'] {
+  return analyzeAndNormalizeCsv(rawRows, { ...options, importShelfFilter: 'all' }).validRows
+    .filter((r) => r.shelf === 'to-read' || r.shelf === 'currently-reading');
+}
+
 export function useCsvImport(existingBooks: BookEntry[]) {
   const [file, setFile] = useState<File | null>(null);
   const [isParsing, setIsParsing] = useState(false);
@@ -79,7 +85,7 @@ export function useCsvImport(existingBooks: BookEntry[]) {
         setRawRows(parsed);
         const result = analyzeAndNormalizeCsv(parsed, options);
         setAnalysis(result);
-        if (result.validRows.length === 0) {
+        if (result.validRows.length === 0 && activeShelfRows(parsed, options).length === 0) {
           setError('No matching book records found. Please ensure the CSV contains a Title column and book entries.');
         }
       } catch (err: any) {
@@ -107,12 +113,15 @@ export function useCsvImport(existingBooks: BookEntry[]) {
     setFile(null);
   };
 
+  // Want to read / currently reading rows go to their own lists, never into finished books
+  const shelfRows = useMemo(() => (rawRows ? activeShelfRows(rawRows, options) : []), [rawRows, options]);
+  const finishedRows = useMemo(
+    () => (analysis ? analysis.validRows.filter((r) => r.shelf === 'read' || r.shelf === 'other') : []),
+    [analysis],
+  );
+
   const runImport = async (): Promise<{ library: BookEntry[]; shelfRows: CsvAnalysisResult['validRows'] } | null> => {
     if (!analysis || !rawRows) return null;
-    // Want to read / currently reading rows go to their own lists, never into finished books
-    const shelfRows = analyzeAndNormalizeCsv(rawRows, { ...options, importShelfFilter: 'all' }).validRows
-      .filter((r) => r.shelf === 'to-read' || r.shelf === 'currently-reading');
-    const finishedRows = analysis.validRows.filter((r) => r.shelf === 'read' || r.shelf === 'other');
     if (finishedRows.length === 0 && shelfRows.length === 0) return null;
     setIsImporting(true);
     setProgressStage('parsing');
@@ -122,8 +131,9 @@ export function useCsvImport(existingBooks: BookEntry[]) {
       setProgress({ current: Math.min(i + 40, total), total });
       await new Promise((r) => setTimeout(r, 15));
     }
-    let library = mergeImportedRows(finishedRows, existingBooks, mergeStrategy);
-    if (autoEnrichGenres && library.length > 0) {
+    // A file with only Want to read / Currently reading books must never touch finished books
+    let library = finishedRows.length > 0 ? mergeImportedRows(finishedRows, existingBooks, mergeStrategy) : existingBooks;
+    if (autoEnrichGenres && finishedRows.length > 0 && library.length > 0) {
       setProgressStage('enriching');
       const { enrichedBooks } = await enrichCsvGenres(library, {
         batchSize: 4,
@@ -140,9 +150,7 @@ export function useCsvImport(existingBooks: BookEntry[]) {
     return { library, shelfRows };
   };
 
-  const duplicateStats = analysis
-    ? partitionDuplicates(analysis.validRows, existingBooks)
-    : { newBooks: [], duplicates: [] };
+  const duplicateStats = partitionDuplicates(finishedRows, existingBooks);
 
   return {
     file,
@@ -159,6 +167,8 @@ export function useCsvImport(existingBooks: BookEntry[]) {
     progressTitle,
     progress,
     duplicateStats,
+    finishedRows,
+    shelfRows,
     processFile,
     changeOptions,
     reset,

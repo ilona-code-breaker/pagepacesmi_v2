@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { BookEntry, MonthlyGoal } from '../types/book';
 import { exportPagePaceData, validateAndParseImport, restoreLists } from '../utils/dataPortability';
+import type { NormalizedCsvRow } from '../utils/csvParser';
 import { CsvImportModal } from './CsvImportModal';
 import {
   Download,
@@ -17,6 +18,8 @@ interface DataPortabilityToolbarProps {
   books: BookEntry[];
   goals: Record<string, MonthlyGoal>;
   onDataImported: (data: { books: BookEntry[]; goals: Record<string, MonthlyGoal> }) => void;
+  /** Applies a CSV import to finished books and to the Want to read / In progress lists. */
+  onCsvImported?: (books: BookEntry[], shelfRows: NormalizedCsvRow[]) => { queued: number; reading: number };
   className?: string;
 }
 
@@ -24,6 +27,7 @@ export const DataPortabilityToolbar: React.FC<DataPortabilityToolbarProps> = ({
   books,
   goals,
   onDataImported,
+  onCsvImported,
   className = '',
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -142,9 +146,10 @@ export const DataPortabilityToolbar: React.FC<DataPortabilityToolbarProps> = ({
         isOpen={isCsvModalOpen}
         onClose={() => setIsCsvModalOpen(false)}
         existingBooks={books}
-        onImportComplete={(updatedBooks) => {
-          onDataImported({ books: updatedBooks, goals });
-          setSuccessToast(`Successfully imported books from CSV!`);
+        onImportComplete={(updatedBooks, shelfRows) => {
+          const added = onCsvImported ? onCsvImported(updatedBooks, shelfRows) : (onDataImported({ books: updatedBooks, goals }), { queued: 0, reading: 0 });
+          const extra = [added.queued > 0 ? `${added.queued} added to Want to read` : '', added.reading > 0 ? `${added.reading} added to In progress` : ''].filter(Boolean).join(', ');
+          setSuccessToast(extra ? `CSV imported: ${extra}.` : `Successfully imported books from CSV!`);
           setTimeout(() => setSuccessToast(null), 3500);
         }}
       />

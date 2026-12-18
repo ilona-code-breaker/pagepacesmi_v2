@@ -43,6 +43,7 @@ interface BookListProps {
   soundEnabled?: boolean;
   onAddBookClick: () => void;
   onDataImported?: (data: { books: BookEntry[]; goals: Record<string, MonthlyGoal> }) => void;
+  onCsvImported?: (books: BookEntry[], shelfRows: import('../utils/csvParser').NormalizedCsvRow[]) => { queued: number; reading: number };
   onOpenShareCard?: () => void;
   onEditBook?: (updatedBook: BookEntry) => void;
   onApplyGenres?: (picks: Record<string, string>) => void;
@@ -67,6 +68,7 @@ export const BookList: React.FC<BookListProps> = ({
   soundEnabled = true,
   onAddBookClick,
   onDataImported,
+  onCsvImported,
   onOpenShareCard,
   onEditBook,
   onApplyGenres,
@@ -178,6 +180,7 @@ export const BookList: React.FC<BookListProps> = ({
         showGenreChart={showGenreChart}
         onToggleGenreChart={() => setShowGenreChart((p) => !p)}
         onDataImported={onDataImported}
+        {...(onCsvImported ? { onCsvImported } : {})}
         onClearLibraryClick={() => setIsClearConfirmOpen(true)}
       />
 

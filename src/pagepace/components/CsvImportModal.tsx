@@ -20,6 +20,9 @@ interface CsvImportModalProps {
 export const CsvImportModal: React.FC<CsvImportModalProps> = ({ isOpen, onClose, existingBooks, onImportComplete }) => {
   const csv = useCsvImport(existingBooks);
   if (!isOpen) return null;
+  const toReadCount = csv.shelfRows.filter((r) => r.shelf === 'to-read').length;
+  const readingCount = csv.shelfRows.length - toReadCount;
+  const importTotal = csv.finishedRows.length + csv.shelfRows.length;
 
   const handleImport = async () => {
     const result = await csv.runImport();
@@ -71,9 +74,14 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({ isOpen, onClose,
               onChange={csv.setMergeStrategy}
               newCount={csv.duplicateStats.newBooks.length}
               duplicateCount={csv.duplicateStats.duplicates.length}
-              totalCount={csv.analysis.validRows.length}
+              totalCount={csv.finishedRows.length}
             />
-            <CsvPreview rows={csv.analysis.validRows} />
+            {csv.shelfRows.length > 0 && (
+              <p className="text-xs text-muted-foreground" data-testid="csv-shelf-note">
+                Also from this file: {[toReadCount > 0 ? `${toReadCount} to Want to read` : '', readingCount > 0 ? `${readingCount} to In progress` : ''].filter(Boolean).join(' · ')}. These never count as finished.
+              </p>
+            )}
+            {csv.finishedRows.length > 0 && <CsvPreview rows={csv.finishedRows} />}
             {csv.isImporting && csv.progress && (
               <CsvProgress stage={csv.progressStage} current={csv.progress.current} total={csv.progress.total} title={csv.progressTitle} />
             )}
@@ -89,11 +97,11 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({ isOpen, onClose,
               <button
                 type="button"
                 onClick={handleImport}
-                disabled={csv.isImporting || csv.analysis.validRows.length === 0}
+                disabled={csv.isImporting || importTotal === 0}
                 className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary to-primary-strong hover:from-primary hover:to-primary text-primary-foreground font-bold text-xs sm:text-sm shadow-lg active:scale-95 flex items-center gap-2 disabled:opacity-50"
               >
                 {csv.isImporting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
-                <span>{csv.isImporting ? 'Processing CSV...' : `Import ${csv.analysis.validRows.length} Books to Library`}</span>
+                <span>{csv.isImporting ? 'Processing CSV...' : `Import ${importTotal} Books`}</span>
               </button>
             </div>
           </div>

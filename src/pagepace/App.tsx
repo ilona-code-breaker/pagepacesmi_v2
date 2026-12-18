@@ -20,8 +20,8 @@ import { GoalEditModal } from './components/GoalEditModal';
 import { MonthlyGoalWidget } from './components/MonthlyGoalWidget';
 import { YearlyGoalWidget } from './components/YearlyGoalWidget';
 import { ShareableArchetypeCardModal } from './components/ShareableArchetypeCardModal';
-import { CsvImportModal } from './components/CsvImportModal';
 import { todayIso } from './utils/readingStats';
+import type { NormalizedCsvRow } from './utils/csvParser';
 import { csvReadingToCurrent, csvToReadToQueue, dropMisfiledCsvBooks } from './utils/csvShelves';
 const loadCurrentReadsForImport = () => { try { const d = JSON.parse(localStorage.getItem('pagepace_current_reads') || '[]'); return Array.isArray(d) ? d : []; } catch { return []; } };
 import { ReaderTypeCard } from './components/ReaderTypeCard';
@@ -156,7 +156,6 @@ export default function App() {
   const [unlocked, setUnlocked] = useState<ArchetypeDefinition | null>(null);
 
   const [isShareCardOpen, setIsShareCardOpen] = useState<boolean>(false);
-  const [isCsvModalOpen, setIsCsvModalOpen] = useState<boolean>(false);
 
   // Save books to localStorage
   useEffect(() => {
@@ -295,6 +294,19 @@ export default function App() {
     setBooks((prev) => applyGenres(prev, picks));
   };
 
+  // The one place a CSV import is applied: finished books, In progress and Want to read together.
+  const handleCsvImported = (importedBooks: BookEntry[], shelfRows: NormalizedCsvRow[]) => {
+    const updatedBooks = dropMisfiledCsvBooks(importedBooks, shelfRows);
+    handleDataImported({ books: updatedBooks, goals });
+    const stamp = Date.now();
+    const reading = loadCurrentReadsForImport();
+    const newReads = csvReadingToCurrent(shelfRows, reading, todayIso(), (i) => `csv-cr-${stamp}-${i}`);
+    newReads.forEach((r) => addCurrentRead(r));
+    const nextQueue = csvToReadToQueue(shelfRows, queue, [...reading, ...newReads].map((r) => r.title).concat(updatedBooks.map((b) => b.title)), (i) => `csv-q-${stamp}-${i}`);
+    updateQueue(nextQueue);
+    return { queued: nextQueue.length - queue.length, reading: newReads.length };
+  };
+
   const handleDataImported = (imported: {
     books: BookEntry[];
     goals: Record<string, MonthlyGoal>;
@@ -429,6 +441,7 @@ export default function App() {
               soundEnabled={soundEnabled}
               onAddBookClick={openTrack}
               onDataImported={handleDataImported}
+              onCsvImported={handleCsvImported}
               onOpenShareCard={() => setIsShareCardOpen(true)}
               onEditBook={handleEditBook}
               onApplyGenres={handleApplyGenres}
@@ -568,21 +581,6 @@ export default function App() {
           </div>
         </div>
       )}
-
-      <CsvImportModal
-        isOpen={isCsvModalOpen}
-        onClose={() => setIsCsvModalOpen(false)}
-        existingBooks={books}
-        onImportComplete={(importedBooks, shelfRows) => {
-          const updatedBooks = dropMisfiledCsvBooks(importedBooks, shelfRows);
-          handleDataImported({ books: updatedBooks, goals });
-          const stamp = Date.now();
-          const reading = loadCurrentReadsForImport();
-          const newReads = csvReadingToCurrent(shelfRows, reading, todayIso(), (i) => `csv-cr-${stamp}-${i}`);
-          newReads.forEach((r) => addCurrentRead(r));
-          updateQueue(csvToReadToQueue(shelfRows, queue, [...reading, ...newReads].map((r) => r.title).concat(updatedBooks.map((b) => b.title)), (i) => `csv-q-${stamp}-${i}`));
-        }}
-      />
 
       {/* Footer */}
       <footer className="chapter-rule border-t border-border/80 py-8 text-center text-xs text-foreground-subtle space-y-4">

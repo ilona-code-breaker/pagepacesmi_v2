@@ -9,6 +9,7 @@ interface LibraryToolbarProps {
   showGenreChart: boolean;
   onToggleGenreChart: () => void;
   onDataImported?: (data: { books: BookEntry[]; goals: Record<string, MonthlyGoal> }) => void;
+  onCsvImported?: React.ComponentProps<typeof DataPortabilityToolbar>['onCsvImported'];
   onOpenShareCard?: () => void;
   onClearLibraryClick: () => void;
 }
@@ -19,6 +20,7 @@ export const LibraryToolbar: React.FC<LibraryToolbarProps> = ({
   showGenreChart,
   onToggleGenreChart,
   onDataImported,
+  onCsvImported,
   onOpenShareCard,
   onClearLibraryClick,
 }) => (
@@ -41,7 +43,7 @@ export const LibraryToolbar: React.FC<LibraryToolbarProps> = ({
     </div>
 
     <div className="flex items-center gap-2 flex-wrap">
-      {onDataImported && <DataPortabilityToolbar books={books} goals={goals} onDataImported={onDataImported} />}
+      {onDataImported && <DataPortabilityToolbar books={books} goals={goals} onDataImported={onDataImported} {...(onCsvImported ? { onCsvImported } : {})} />}
       {onOpenShareCard && (
         <button
           type="button"
