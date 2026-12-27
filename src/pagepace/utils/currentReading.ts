@@ -1,8 +1,9 @@
 import { calculateElapsedDays } from './calculator';
+import type { AudiobookDetails } from './listeningSessions';
 
 export type ProgressUnit = 'pages' | 'percent' | 'audiobook';
 
-export interface CurrentRead {
+export interface CurrentRead extends AudiobookDetails {
   id: string;
   title: string;
   alternativeTitle?: string;

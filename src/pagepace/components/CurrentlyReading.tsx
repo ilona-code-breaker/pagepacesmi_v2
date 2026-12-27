@@ -3,6 +3,7 @@ import { ChevronDown, BookOpen, Check, Plus, Trash2, CircleStop } from 'lucide-r
 import { Button } from '@/components/ui/button';
 import { RatingInput } from './RatingInput';
 import { ProgressNumberInput } from './ProgressNumberInput';
+import { AudiobookPanel } from './AudiobookPanel';
 import { useReadingLists } from '../hooks/useReadingLists';
 export { addCurrentRead } from '../hooks/useReadingLists';
 import { BookEntry } from '../types/book';
@@ -148,6 +149,10 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
       rating,
       review,
       progressDates: recordProgressDate(r.progressDates, today, r.lastProgressDate),
+      narrator: r.narrator,
+      narratorNotes: r.narratorNotes,
+      playbackSpeed: r.playbackSpeed,
+      listeningSessions: r.listeningSessions,
       createdAt: Date.now(),
     });
     setReads((rs) => rs.filter((x) => x.id !== r.id));
@@ -350,6 +355,7 @@ export const CurrentlyReading: React.FC<{ onFinish: (book: BookEntry) => void; f
               </button>
               <Button variant="secondary" size="sm" className="dark" aria-label={`Mark ${r.title} as Dropped`} onClick={() => drop(r.id)}><CircleStop />Dropped</Button>
             </div>
+            {(p.unit === 'audiobook' || r.format === 'Audiobook') && <AudiobookPanel value={r} read={p.unit === 'audiobook' ? r : undefined} onChange={(patch) => update(r.id, patch)} />}
             {finishing?.id === r.id && (
               <div className="p-3 rounded-xl bg-emerald-500/5 border border-emerald-500/30 space-y-2">
                 <p className="text-sm font-serif font-bold text-emerald-300">🎉 You finished it! How was it?</p>

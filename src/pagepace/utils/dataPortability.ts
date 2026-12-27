@@ -149,6 +149,10 @@ export function validateAndParseImport(jsonContent: string): ValidationResult {
         publisher: b.publisher,
         publishedYear: b.publishedYear,
         celebrationMessage: b.celebrationMessage,
+        narrator: typeof b.narrator === 'string' ? b.narrator : undefined,
+        narratorNotes: typeof b.narratorNotes === 'string' ? b.narratorNotes : undefined,
+        playbackSpeed: typeof b.playbackSpeed === 'number' && b.playbackSpeed >= 0.5 && b.playbackSpeed <= 3 ? b.playbackSpeed : undefined,
+        listeningSessions: Array.isArray(b.listeningSessions) ? b.listeningSessions.filter((s: any) => s && typeof s.id === 'string' && typeof s.date === 'string' && Number.isFinite(s.listeningMinutes) && s.listeningMinutes > 0 && Number.isFinite(s.speed) && s.speed >= 0.5 && s.speed <= 3 && Number.isFinite(s.startMinutes) && Number.isFinite(s.endMinutes) && s.endMinutes >= s.startMinutes && typeof s.notes === 'string') : undefined,
         createdAt: Number(b.createdAt) || Date.now(),
       });
     }

@@ -34,6 +34,10 @@ export function mergeImportedRows(
       shelves: existingBook.shelves,
       notes: existingBook.notes,
       quotes: existingBook.quotes,
+      narrator: existingBook.narrator,
+      narratorNotes: existingBook.narratorNotes,
+      playbackSpeed: existingBook.playbackSpeed,
+      listeningSessions: existingBook.listeningSessions,
     });
   });
   newBooks.forEach((incoming, i) => {

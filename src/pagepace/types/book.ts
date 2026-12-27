@@ -1,3 +1,5 @@
+import type { AudiobookDetails } from '../utils/listeningSessions';
+
 export type ArchetypeId =
   | 'bedtime-taster'
   | 'book-sommelier'
@@ -30,7 +32,7 @@ export type ReadingArchetype = ArchetypeDefinition;
 
 export type { MasterGenre } from '../utils/genreMapper';
 
-export interface BookEntry {
+export interface BookEntry extends AudiobookDetails {
   id: string;
   title: string;
   alternativeTitle?: string;

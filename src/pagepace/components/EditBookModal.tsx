@@ -1,5 +1,7 @@
 import { AlternativeTitleField } from './book-details/AlternativeTitleField';
 import { RereadEditor } from './RereadEditor';
+import { AudiobookPanel } from './AudiobookPanel';
+import type { AudiobookDetails } from '../utils/listeningSessions';
 import React, { useState, useEffect } from 'react';
 import { BookEntry } from '../types/book';
 import {
@@ -61,6 +63,7 @@ export const EditBookModal: React.FC<EditBookModalProps> = ({
   const [notes, setNotes] = useState(book?.notes || '');
   const [quotes, setQuotes] = useState<string[]>(book?.quotes || []);
   const [rereadDates, setRereadDates] = useState<string[]>(book?.rereadDates || []);
+  const [audio, setAudio] = useState<AudiobookDetails>(book ?? {});
 
   // Reset form when book changes
   useEffect(() => {
@@ -80,6 +83,7 @@ export const EditBookModal: React.FC<EditBookModalProps> = ({
       setNotes(book.notes || '');
       setQuotes(book.quotes || []);
       setRereadDates(book.rereadDates || []);
+      setAudio(book);
     }
   }, [book]);
 
@@ -113,6 +117,10 @@ export const EditBookModal: React.FC<EditBookModalProps> = ({
       notes: notes.trim() || undefined,
       quotes: quotes.length ? quotes : undefined,
       rereadDates: rereadDates.length ? rereadDates : undefined,
+      narrator: audio.narrator,
+      narratorNotes: audio.narratorNotes,
+      playbackSpeed: audio.playbackSpeed,
+      listeningSessions: audio.listeningSessions,
       celebrationMessage: generateArchetypeCelebration({
         title: title.trim(),
         author: author.trim(),
@@ -301,6 +309,7 @@ export const EditBookModal: React.FC<EditBookModalProps> = ({
             <RereadEditor book={{ ...(book as any), finishDate, rereadDates }} onChange={setRereadDates} />
           </div>
 
+          {format === 'Audiobook' && <AudiobookPanel key={book?.id} value={audio} onChange={(patch) => setAudio((a) => ({ ...a, ...patch }))} />}
           {/* Review / Notes */}
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-foreground-soft">

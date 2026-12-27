@@ -61,3 +61,8 @@
 # Bookmark accents
 - [x] Add the brass bookmark notch to large panels and pop-ups only; small statistic boxes stay clean without changing form controls or layouts.
 - [x] Verify dashboard, Progress, My Library, Archive, Codex, Track Books, share card, and phone layout.
+
+# Audiobook listening
+- [x] Add manual session logging and narrator/speed details to active audiobooks.
+- [x] Preserve listening records through completion, Archive edits, backups, and CSV updates.
+- [x] Test calculations, persistence, and desktop/phone session flows.

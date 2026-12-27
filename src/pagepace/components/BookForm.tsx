@@ -126,6 +126,9 @@ export const BookForm: React.FC<BookFormProps> = ({
   const [review, setReview] = useState('');
   const [genre, setGenre] = useState<string>(initialBook ? normalizeGenre(initialBook.genre || initialMatch?.genre || '') || 'Unassigned' : 'Fantasy');
   const [format, setFormat] = useState<'Physical' | 'E-Reader' | 'Audiobook' | 'Hybrid'>(initialBook?.format || 'Physical');
+  const [narrator, setNarrator] = useState('');
+  const [narratorNotes, setNarratorNotes] = useState('');
+  const [playbackSpeed, setPlaybackSpeed] = useState('1');
   const [coverUrl, setCoverUrl] = useState<string | undefined>(initialBook?.coverUrl);
   const [isbn, setIsbn] = useState<string | undefined>(initialBook?.isbn);
   const linkedOwned = ownedBooks.find((book) => book.id === linkedOwnedId);
@@ -416,6 +419,7 @@ export const BookForm: React.FC<BookFormProps> = ({
         totalPages: effectivePages,
         currentPage: syncedPage,
         progressUnit,
+        ...(format === 'Audiobook' ? { narrator: narrator.trim(), narratorNotes: narratorNotes.trim(), playbackSpeed: Number(playbackSpeed) } : {}),
         ...(progressUnit === 'audiobook' ? { totalMinutes: totalMin, currentMinutes: curMin } : {}),
         ...(progressUnit === 'percent' ? { percentRead: pct } : {}),
         startDate,
@@ -474,6 +478,7 @@ export const BookForm: React.FC<BookFormProps> = ({
       publisher,
       publishedYear,
       celebrationMessage,
+      ...(format === 'Audiobook' ? { narrator: narrator.trim(), narratorNotes: narratorNotes.trim(), playbackSpeed: Number(playbackSpeed) } : {}),
       createdAt: Date.now(),
     };
 
@@ -903,6 +908,11 @@ export const BookForm: React.FC<BookFormProps> = ({
         />
       )}
 
+      {format === 'Audiobook' && !isWant && <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-foreground-soft">
+        <label>Narrator<input className="w-full mt-1 p-2 rounded-lg bg-background border border-border" value={narrator} onChange={(e) => setNarrator(e.target.value)} /></label>
+        <label>Playback speed (×)<input className="w-full mt-1 p-2 rounded-lg bg-background border border-border" type="number" min="0.5" max="3" step="0.05" required value={playbackSpeed} onChange={(e) => setPlaybackSpeed(e.target.value)} /></label>
+        <label className="sm:col-span-2">Narrator notes<textarea className="w-full mt-1 p-2 rounded-lg bg-background border border-border" rows={2} value={narratorNotes} onChange={(e) => setNarratorNotes(e.target.value)} /></label>
+      </div>}
       {/* Format & Genre row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
