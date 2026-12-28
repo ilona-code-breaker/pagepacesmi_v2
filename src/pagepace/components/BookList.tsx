@@ -1,5 +1,5 @@
 import { DuplicateCleaner } from './library/DuplicateCleaner';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { BookEntry, MonthlyGoal } from '../types/book';
 import { GenrePieChart } from './GenrePieChart';
@@ -74,7 +74,9 @@ export const BookList: React.FC<BookListProps> = ({
   onApplyGenres,
 }) => {
   const [filters, setFilters] = useState<LibraryFilterState>(DEFAULT_FILTERS);
+  const deferredFilters = useDeferredValue(filters);
   const [status, setStatus] = useState<'all' | 'want' | 'reading' | 'done' | 'dropped'>('done');
+  const [finishedLimit, setFinishedLimit] = useState(60);
   const { reads, dropped, removeDropped, error } = useReadingLists();
   const [showGenreChart, setShowGenreChart] = useState(false);
   const [editingBook, setEditingBook] = useState<BookEntry | null>(null);
@@ -95,11 +97,15 @@ export const BookList: React.FC<BookListProps> = ({
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
   }, [books, queue, reads, dropped]);
   const shelves = useMemo(() => countShelves(books).map(([shelf, count]): [string, number] => [shelf, count + (shelf === 'Want to read' ? queue.length : 0)]), [books, queue]);
-  const filtered = useMemo(() => status === 'all' || status === 'done' ? filterAndSortBooks(books, filters) : [], [books, filters, status]);
-  const filteredQueue = useMemo(() => status === 'all' || status === 'want' ? filterReadingQueue(queue, filters) : [], [queue, filters, status]);
-  const visibleReads = filterReadingQueue(reads, filters).map((r) => r.id);
-  const visibleDroppedIds = new Set(filterReadingQueue(dropped, filters).map((r) => r.id));
-  const visibleDropped = dropped.filter((r) => visibleDroppedIds.has(r.id));
+  const filtered = useMemo(() => status === 'all' || status === 'done' ? filterAndSortBooks(books, deferredFilters) : [], [books, deferredFilters, status]);
+  const filteredQueue = useMemo(() => status === 'all' || status === 'want' ? filterReadingQueue(queue, deferredFilters) : [], [queue, deferredFilters, status]);
+  const visibleReads = useMemo(() => filterReadingQueue(reads, deferredFilters).map((r) => r.id), [reads, deferredFilters]);
+  const visibleDropped = useMemo(() => {
+    const ids = new Set(filterReadingQueue(dropped, deferredFilters).map((r) => r.id));
+    return dropped.filter((r) => ids.has(r.id));
+  }, [dropped, deferredFilters]);
+  const visibleBooks = useMemo(() => filtered.slice(0, finishedLimit), [filtered, finishedLimit]);
+  useEffect(() => setFinishedLimit(60), [deferredFilters, status]);
   const click = () => soundEnabled && playSoftClick();
 
   // Drop selections for books that no longer exist
@@ -229,7 +235,7 @@ export const BookList: React.FC<BookListProps> = ({
         <EmptyLibrary filters={filters} onResetFilters={() => setFilters(DEFAULT_FILTERS)} onAddBookClick={onAddBookClick} />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filtered.map((book) => (
+          {visibleBooks.map((book) => (
             <BookCard
               key={book.id}
               book={book}
@@ -246,6 +252,11 @@ export const BookList: React.FC<BookListProps> = ({
             />
           ))}
         </div>
+      )}
+      {visibleBooks.length < filtered.length && (
+        <Button type="button" variant="outline" className="w-full" onClick={() => setFinishedLimit((n) => n + 60)}>
+          Show more books ({filtered.length - visibleBooks.length} remaining)
+        </Button>
       )}
 
       {undo.activeUndo && (

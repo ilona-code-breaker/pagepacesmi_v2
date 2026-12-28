@@ -6,27 +6,15 @@ import { withRereads, originalBook } from './utils/rereads';
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useMemo } from 'react';
 import { BookEntry, MonthlyGoal } from './types/book';
 import { INITIAL_SAMPLE_BOOKS, ARCHETYPES } from './constants/archetypes';
 import { Navbar } from './components/Navbar';
-import { BookForm } from './components/BookForm';
-import { BookList } from './components/BookList';
-import { ArchetypeCodex } from './components/ArchetypeCodex';
-import { CompletionSummaryCard } from './components/CompletionSummaryCard';
-import { EditBookModal } from './components/EditBookModal';
-import { MonthlyGoalTracker } from './components/MonthlyGoalTracker';
-import { GoalEditModal } from './components/GoalEditModal';
-import { MonthlyGoalWidget } from './components/MonthlyGoalWidget';
-import { YearlyGoalWidget } from './components/YearlyGoalWidget';
-import { ShareableArchetypeCardModal } from './components/ShareableArchetypeCardModal';
 import { todayIso } from './utils/readingStats';
 import type { NormalizedCsvRow } from './utils/csvParser';
 import { csvReadingToCurrent, csvToReadToQueue, dropMisfiledCsvBooks } from './utils/csvShelves';
 const loadCurrentReadsForImport = () => { try { const d = JSON.parse(localStorage.getItem('pagepace_current_reads') || '[]'); return Array.isArray(d) ? d : []; } catch { return []; } };
-import { ReaderTypeCard } from './components/ReaderTypeCard';
 import { isNewUnlock, currentReaderType, greeting } from './utils/archetypeProgress';
-import { ReadingSeasons } from './components/ReadingSeasons';
 import type { ArchetypeDefinition } from './types/book';
 import { applyGenres, fetchGenres, isUnassigned } from './utils/genreFill';
 import { StreakWidget } from './components/StreakWidget';
@@ -34,12 +22,8 @@ import { CurrentlyReading, addCurrentRead } from './components/CurrentlyReading'
 import { Recommendations } from './components/Recommendations';
 import { QUEUE_KEY, saveToQueue, removeFromQueue, type QueuedBook } from './utils/readingQueue';
 import { Button } from '@/components/ui/button';
-import { BookCorner } from './components/BookCorner';
-import { OWNED_KEY, addOwned, findOwned, toggleOwned, type OwnedBook } from './utils/ownedBooks';
-import { YearInReview } from './components/YearInReview';
-import { ReadingBadgeWatcher, ReadingBadgesGuide } from './components/ReadingBadges';
-import { LibraryAchievementsGuide } from './components/LibraryAchievementBar';
-import { PaceSimulator } from './components/PaceSimulator';
+import { OWNED_KEY, addOwned, createBookMatchIndex, findOwned, findOwnedWithIndex, toggleOwned, type OwnedBook } from './utils/ownedBooks';
+import { ReadingBadgeWatcher } from './components/ReadingBadges';
 import { loadBirthday, loadTbrStarted, loadYearlyGoals, recordTbrStart, type ReadingContext } from './utils/readingAchievements';
 import { useReadingLists } from './hooks/useReadingLists';
 import { useReadingTheme } from './hooks/useReadingTheme';
@@ -61,6 +45,25 @@ import {
   FileSpreadsheet,
   X,
 } from 'lucide-react';
+
+// Secondary screens and pop-ups load on demand so the first Track screen stays light.
+const BookForm = lazy(() => import('./components/BookForm').then((m) => ({ default: m.BookForm })));
+const BookList = lazy(() => import('./components/BookList').then((m) => ({ default: m.BookList })));
+const ArchetypeCodex = lazy(() => import('./components/ArchetypeCodex').then((m) => ({ default: m.ArchetypeCodex })));
+const CompletionSummaryCard = lazy(() => import('./components/CompletionSummaryCard').then((m) => ({ default: m.CompletionSummaryCard })));
+const EditBookModal = lazy(() => import('./components/EditBookModal').then((m) => ({ default: m.EditBookModal })));
+const MonthlyGoalTracker = lazy(() => import('./components/MonthlyGoalTracker').then((m) => ({ default: m.MonthlyGoalTracker })));
+const GoalEditModal = lazy(() => import('./components/GoalEditModal').then((m) => ({ default: m.GoalEditModal })));
+const MonthlyGoalWidget = lazy(() => import('./components/MonthlyGoalWidget').then((m) => ({ default: m.MonthlyGoalWidget })));
+const YearlyGoalWidget = lazy(() => import('./components/YearlyGoalWidget').then((m) => ({ default: m.YearlyGoalWidget })));
+const ShareableArchetypeCardModal = lazy(() => import('./components/ShareableArchetypeCardModal').then((m) => ({ default: m.ShareableArchetypeCardModal })));
+const ReaderTypeCard = lazy(() => import('./components/ReaderTypeCard').then((m) => ({ default: m.ReaderTypeCard })));
+const ReadingSeasons = lazy(() => import('./components/ReadingSeasons').then((m) => ({ default: m.ReadingSeasons })));
+const ReadingBadgesGuide = lazy(() => import('./components/ReadingBadges').then((m) => ({ default: m.ReadingBadgesGuide })));
+const BookCorner = lazy(() => import('./components/BookCorner').then((m) => ({ default: m.BookCorner })));
+const YearInReview = lazy(() => import('./components/YearInReview').then((m) => ({ default: m.YearInReview })));
+const LibraryAchievementsGuide = lazy(() => import('./components/LibraryAchievementBar').then((m) => ({ default: m.LibraryAchievementsGuide })));
+const PaceSimulator = lazy(() => import('./components/PaceSimulator').then((m) => ({ default: m.PaceSimulator })));
 
 const STORAGE_KEY = 'pagepace_books_v1';
 const SOUND_KEY = 'pagepace_sound_v1';
@@ -122,6 +125,7 @@ export default function App() {
   });
 
   const [owned, setOwned] = useState<OwnedBook[]>([]);
+  const ownedIndex = useMemo(() => createBookMatchIndex(owned), [owned]);
   useEffect(() => {
     try { setOwned(JSON.parse(localStorage.getItem(OWNED_KEY) || '[]')); } catch { /* ignore */ }
   }, []);
@@ -346,6 +350,7 @@ export default function App() {
       />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
+      <Suspense fallback={<div role="status" className="py-12 text-center text-sm text-muted-foreground">Loading…</div>}>
         {/* Highlighted Completion Summary Card (When a book is active or just logged) */}
 
         {/* TAB 1: Track Book Form */}
@@ -423,7 +428,7 @@ export default function App() {
             </div>
 
             <BookList
-              isOwned={(b) => !!findOwned(owned, b)}
+              isOwned={(b) => !!findOwnedWithIndex(b, ownedIndex)}
               onToggleOwned={(b) => saveOwned(toggleOwned(owned, { title: b.title, author: b.author, totalPages: b.totalPages, genre: b.genre, coverUrl: b.coverUrl, isbn: b.isbn, format: b.format }, new Date().toLocaleDateString('en-CA')))}
               onFinishReading={handleBookCreated}
               queue={queue}
@@ -545,25 +550,32 @@ export default function App() {
                 </div>
           </div>
         )}
+      </Suspense>
       </main>
 
       {editingGoalMonth && createPortal(
+        <Suspense fallback={null}>
         <GoalEditModal
           key={editingGoalMonth}
           monthKey={editingGoalMonth}
           goal={goals[editingGoalMonth] ?? { monthKey: editingGoalMonth, targetType: 'both', targetBooks: 3, targetPages: 1000 }}
           onSave={(updated) => { handleUpdateGoal(updated); setEditingGoalMonth(null); }}
           onClose={() => setEditingGoalMonth(null)}
-        />,
+        />
+        </Suspense>,
         document.body,
       )}
 
       {/* Shareable Reading Archetype Card Modal */}
-      <ShareableArchetypeCardModal
-        books={books}
-        isOpen={isShareCardOpen}
-        onClose={() => setIsShareCardOpen(false)}
-      />
+      {isShareCardOpen && (
+        <Suspense fallback={null}>
+          <ShareableArchetypeCardModal
+            books={books}
+            isOpen
+            onClose={() => setIsShareCardOpen(false)}
+          />
+        </Suspense>
+      )}
 
       {/* Client-Side CSV Import Modal (Goodreads & Custom Spreadsheets) */}
       {unlocked && (
@@ -605,13 +617,17 @@ export default function App() {
                 <button type="button" aria-label="Close certificate" onClick={() => setSelectedBook(null)} className="px-2 py-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary">✕</button>
               </div>
             </div>
-            <CompletionSummaryCard key={selectedBook.id} book={selectedBook} onClose={() => setSelectedBook(null)} onEdit={handleEditBook} onDelete={handleDeleteBook} />
+            <Suspense fallback={<div role="status" className="py-8 text-center text-sm text-muted-foreground">Loading certificate…</div>}>
+              <CompletionSummaryCard key={selectedBook.id} book={selectedBook} onClose={() => setSelectedBook(null)} onEdit={handleEditBook} onDelete={handleDeleteBook} />
+            </Suspense>
           </div>
         </div>,
         document.body,
       )}
       {selectedBook && certEditing && (
-        <EditBookModal book={selectedBook} isOpen onClose={() => setCertEditing(false)} onSave={(updated) => { handleEditBook(updated); setSelectedBook(updated); setCertEditing(false); }} />
+        <Suspense fallback={null}>
+          <EditBookModal book={selectedBook} isOpen onClose={() => setCertEditing(false)} onSave={(updated) => { handleEditBook(updated); setSelectedBook(updated); setCertEditing(false); }} />
+        </Suspense>
       )}
 
       {trackOpen && createPortal(
@@ -625,6 +641,7 @@ export default function App() {
               <button type="button" aria-label="Close" onClick={() => setTrackOpen(false)} className="p-2 -m-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary"><X className="w-5 h-5" /></button>
             </div>
             {queuedStart && <div className="dark flex items-center justify-between gap-2 text-sm text-muted-foreground"><span className="min-w-0 break-words">Starting {queuedStart.title}</span><Button variant="ghost" size="sm" onClick={() => setQueuedStart(undefined)}>Cancel</Button></div>}
+                <Suspense fallback={<div role="status" className="py-8 text-center text-sm text-muted-foreground">Loading book form…</div>}>
                 <BookForm
                   key={`${trackStatus}-${queuedStart?.id || ''}`}
                   onWantToRead={(b) => {
@@ -655,7 +672,7 @@ export default function App() {
                   }}
                   soundEnabled={soundEnabled}
                   ownedBooks={owned}
-                  isOwned={(b) => !!findOwned(owned, b)}
+                  isOwned={(b) => !!findOwnedWithIndex(b, ownedIndex)}
                   onOwn={(b, status) => saveOwned(syncTrackedOwnedBook(owned, b, status, todayIso()))}
                   onReadingStarted={(r) => {
                     const match = { ...r, addedAt: todayIso() };
@@ -668,6 +685,7 @@ export default function App() {
                     setTrackOpen(false);
                   }}
                 />
+                </Suspense>
                 
           </div>
         </div>,

@@ -34,3 +34,18 @@ describe('owned duplicates', () => {
     expect(out.map((b) => b.id)).toEqual(['b', 'c']);
   });
 });
+
+describe('indexed owned-book matching', () => {
+  it('keeps exact, typo, volume and ISBN behaviour without rescanning normalized data', async () => {
+    const { createBookMatchIndex, isOwnedReadWithIndex, findOwnedWithIndex } = await import('./ownedBooks');
+    const completed = [
+      { id: 'done-1', title: 'Heartstopper: Volume Two (Heartstopper, #2)', author: 'Alice Oseman' },
+      { id: 'done-2', title: 'Emma', author: 'Jane Austen', isbn: '9780141439587' },
+    ];
+    const index = createBookMatchIndex(completed);
+    expect(isOwnedReadWithIndex(o({ title: 'Hearstopper 2', author: 'Alice Oselman' }), index)).toBe(true);
+    expect(isOwnedReadWithIndex(o({ title: 'Heartstopper 3', author: 'Alice Oseman' }), index)).toBe(false);
+    expect(isOwnedReadWithIndex(o({ title: 'Different title', author: '', isbn: '0141439580' }), index)).toBe(true);
+    expect(findOwnedWithIndex({ title: 'Emma', author: 'Jane Austen' }, createBookMatchIndex([o({ id: 'owned-emma', title: 'Emma', author: 'Jane Austen' })]))?.id).toBe('owned-emma');
+  });
+});

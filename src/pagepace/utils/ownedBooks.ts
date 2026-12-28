@@ -80,20 +80,98 @@ const lev = (a: string, b: string) => {
 const near = (a: string, b: string) => a === b || (Math.min(a.length, b.length) >= 5 && lev(a, b) <= (Math.min(a.length, b.length) >= 20 ? 2 : 1));
 
 /** An owned book counts as read when a completed book has the same ISBN, or a near-identical title (subtitles, series tags and small typos ignored), the same volume number when both have one, and a near-identical author. */
-type BookIdentity = Pick<BookEntry, 'title' | 'author' | 'isbn' | 'alternativeTitle' | 'ownedBookId'> & { id?: string };
+export type BookIdentity = Pick<BookEntry, 'title' | 'author' | 'isbn' | 'alternativeTitle' | 'ownedBookId'> & { id?: string };
+
+interface PreparedTitle { core: string; volume?: number }
+export interface PreparedBookIdentity {
+  source: BookIdentity;
+  titles: PreparedTitle[];
+  author: string;
+  isbn: string;
+  primaryCore: string;
+}
+export interface BookMatchIndex {
+  entries: PreparedBookIdentity[];
+  byId: Map<string, PreparedBookIdentity[]>;
+  byOwnedBookId: Map<string, PreparedBookIdentity[]>;
+  byIsbn: Map<string, PreparedBookIdentity[]>;
+  byCoreTitle: Map<string, PreparedBookIdentity[]>;
+}
+
+const prepareIdentity = (book: BookIdentity): PreparedBookIdentity => ({
+  source: book,
+  titles: [book.title, book.alternativeTitle].filter((t): t is string => !!t).map((title) => ({ core: coreTitle(title), volume: volumeOf(title) })),
+  author: authorTokens(book.author).replace(/ /g, ''),
+  isbn: isbnKey(book.isbn),
+  primaryCore: coreTitle(book.title),
+});
+
+const matchesPrepared = (owned: PreparedBookIdentity, completed: PreparedBookIdentity): boolean => {
+  const o = owned.source;
+  const c = completed.source;
+  if ((o.id && c.ownedBookId === o.id) || (c.id && o.ownedBookId === c.id) || (o.ownedBookId && o.ownedBookId === c.ownedBookId)) return true;
+  if (owned.isbn && owned.isbn === completed.isbn) return true;
+  if (!owned.titles.some((a) => completed.titles.some((b) =>
+    !!a.core && near(a.core, b.core) && !(a.volume !== undefined && b.volume !== undefined && a.volume !== b.volume)
+  ))) return false;
+  return !o.author || !c.author || near(owned.author, completed.author);
+};
+
 export function isOwnedRead(owned: BookIdentity, completed: BookIdentity[]): boolean {
-  const oi = isbnKey(owned.isbn);
-  return completed.some((c) => {
-    if ((owned.id && c.ownedBookId === owned.id) || (c.id && owned.ownedBookId === c.id) || (owned.ownedBookId && owned.ownedBookId === c.ownedBookId)) return true;
-    if (oi && oi === isbnKey(c.isbn)) return true;
-    const titles = [owned.title, owned.alternativeTitle].filter((t): t is string => !!t);
-    const otherTitles = [c.title, c.alternativeTitle].filter((t): t is string => !!t);
-    if (!titles.some((a) => otherTitles.some((b) => {
-      const av = volumeOf(a); const bv = volumeOf(b);
-      return !!coreTitle(a) && near(coreTitle(a), coreTitle(b)) && !(av !== undefined && bv !== undefined && av !== bv);
-    }))) return false;
-    return !owned.author || !c.author || near(authorTokens(owned.author).replace(/ /g, ''), authorTokens(c.author).replace(/ /g, ''));
-  });
+  const prepared = prepareIdentity(owned);
+  return completed.some((c) => matchesPrepared(prepared, prepareIdentity(c)));
+}
+
+/** Precomputes normalized titles/authors and exact ISBN/title lookups once per shelf. */
+export function createBookMatchIndex(completed: BookIdentity[]): BookMatchIndex {
+  const index: BookMatchIndex = { entries: [], byId: new Map(), byOwnedBookId: new Map(), byIsbn: new Map(), byCoreTitle: new Map() };
+  const add = (map: Map<string, PreparedBookIdentity[]>, key: string, entry: PreparedBookIdentity) => {
+    if (!key) return;
+    const existing = map.get(key);
+    if (existing) existing.push(entry); else map.set(key, [entry]);
+  };
+  for (const book of completed) {
+    const entry = prepareIdentity(book);
+    index.entries.push(entry);
+    if (book.id) add(index.byId, book.id, entry);
+    if (book.ownedBookId) add(index.byOwnedBookId, book.ownedBookId, entry);
+    add(index.byIsbn, entry.isbn, entry);
+    for (const title of entry.titles) add(index.byCoreTitle, title.core, entry);
+  }
+  return index;
+}
+
+const findPreparedMatch = (ownedBook: BookIdentity, index: BookMatchIndex): PreparedBookIdentity | undefined => {
+  const owned = prepareIdentity(ownedBook);
+  const source = owned.source;
+  const candidates = new Set<PreparedBookIdentity>();
+  const add = (entries?: PreparedBookIdentity[]) => entries?.forEach((entry) => candidates.add(entry));
+  if (source.id) add(index.byOwnedBookId.get(source.id));
+  if (source.ownedBookId) {
+    add(index.byId.get(source.ownedBookId));
+    add(index.byOwnedBookId.get(source.ownedBookId));
+  }
+  add(index.byIsbn.get(owned.isbn));
+  for (const title of owned.titles) add(index.byCoreTitle.get(title.core));
+  for (const candidate of candidates) if (matchesPrepared(owned, candidate)) return candidate;
+  // Typo-tolerant fallback keeps the original matching behaviour; expensive normalization
+  // has already been done once instead of for every owned/completed pair.
+  for (const candidate of index.entries) {
+    if (!candidates.has(candidate) && matchesPrepared(owned, candidate)) return candidate;
+  }
+  return undefined;
+};
+
+export function isOwnedReadWithIndex(owned: BookIdentity, index: BookMatchIndex): boolean {
+  return !!findPreparedMatch(owned, index);
+}
+
+export function findBookWithIndex<T extends BookIdentity>(book: BookIdentity, index: BookMatchIndex): T | undefined {
+  return findPreparedMatch(book, index)?.source as T | undefined;
+}
+
+export function findOwnedWithIndex(book: BookIdentity, index: BookMatchIndex): OwnedBook | undefined {
+  return findBookWithIndex<OwnedBook>(book, index);
 }
 
 /** Splits books into bookcases of BOOKCASE_SIZE; always at least one (possibly empty) bookcase. */
@@ -118,9 +196,17 @@ export function toggleOwned(list: OwnedBook[], book: Omit<OwnedBook, 'id' | 'add
 export function findOwnedDuplicates(list: OwnedBook[]): OwnedBook[][] {
   const used = new Set<string>();
   const groups: OwnedBook[][] = [];
+  const prepared = list.map(prepareIdentity);
   list.forEach((a, i) => {
     if (used.has(a.id)) return;
-    const g = [a, ...list.slice(i + 1).filter((b) => !used.has(b.id) && near(coreTitle(a.title), coreTitle(b.title)) && isOwnedRead(a, [b]) && isOwnedRead(b, [a]))];
+    const pa = prepared[i];
+    const g = [a];
+    for (let j = i + 1; j < list.length; j++) {
+      const b = list[j];
+      if (used.has(b.id)) continue;
+      const pb = prepared[j];
+      if (near(pa.primaryCore, pb.primaryCore) && matchesPrepared(pa, pb) && matchesPrepared(pb, pa)) g.push(b);
+    }
     if (g.length > 1) { g.forEach((b) => used.add(b.id)); groups.push(g); }
   });
   return groups;
@@ -153,16 +239,18 @@ export function removeOwnedDuplicates(list: OwnedBook[]): OwnedBook[] {
  * - Library books missing a format take the owned copy's format.
  */
 export function syncCornerLibrary(owned: OwnedBook[], library: BookEntry[], makeBook: (o: OwnedBook) => BookEntry) {
-  const newBooks = owned.filter((o) => o.markedRead === true && !isOwnedRead(o, library)).map(makeBook);
+  const libraryIndex = createBookMatchIndex(library);
+  const ownedIndex = createBookMatchIndex(owned);
+  const newBooks = owned.filter((o) => o.markedRead === true && !isOwnedReadWithIndex(o, libraryIndex)).map(makeBook);
   let markedRead = 0;
   const nextOwned: OwnedBook[] = owned.map((o): OwnedBook => {
-    if (o.markedRead === false && isOwnedRead(o, library)) { markedRead++; const { markedRead: _m, ...rest } = o; return rest; }
+    if (o.markedRead === false && isOwnedReadWithIndex(o, libraryIndex)) { markedRead++; const { markedRead: _m, ...rest } = o; return rest; }
     return o;
   });
   let formats = 0;
   const nextLibrary = library.map((b) => {
     if (b.format) return b;
-    const o = owned.find((x) => isOwnedRead(x, [b]));
+    const o = findOwnedWithIndex(b, ownedIndex);
     if (!o?.format) return b;
     formats++;
     return { ...b, format: o.format };
